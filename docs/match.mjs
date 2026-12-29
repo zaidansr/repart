@@ -19,8 +19,3 @@ export function match(row,q){
  }
  return {hits,maybe,score:hits.length*3+maybe.length}
 }
-export function parse(issue){
- const m=issue.title.match(/^\[(Offer|Wanted)\] (.+)$/)
- const b=issue.body?.replaceAll('\r','').match(/^Area: (.+)\n\n([\s\S]+)/)
- if(!issue.pull_request&&m&&b)return {wanted:m[1]==='Wanted',item:m[2],area:b[1],details:b[2],id:issue.number}
-}
