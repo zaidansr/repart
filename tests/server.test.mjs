@@ -5,7 +5,7 @@ import { api } from '../server/api.mjs'
 import { Exchange } from '../server/board.mjs'
 import { hashSessionToken } from '../server/auth.mjs'
 import { support, Problem } from '../server/validate.mjs'
-import { legacyOrigin, lifetime } from '../shared/rules.mjs'
+import { siteOrigin, wwwOrigin, legacyOrigin, lifetime } from '../shared/rules.mjs'
 
 function makeExchange() {
   const db = new DatabaseSync(':memory:')
@@ -64,7 +64,7 @@ function makeEnv(overrides = {}) {
 
 test('production CORS allows exact production and Capacitor origins', async () => {
   const env = makeEnv()
-  for (const origin of [legacyOrigin, 'https://localhost', 'capacitor://localhost']) {
+  for (const origin of [siteOrigin, wwwOrigin, legacyOrigin, 'https://localhost', 'capacitor://localhost']) {
     const preflight = await api(
       new Request('https://api.example/v2', { method: 'OPTIONS', headers: { Origin: origin } }),
       env,

@@ -1,6 +1,6 @@
 # RePart Singapore Launch Checklist
 
-This checklist covers every step to complete before inviting real visitors in Singapore to use RePart at [https://zaidansr.github.io/repart/](https://zaidansr.github.io/repart/). Native app store preparation lives in [MOBILE.md](MOBILE.md).
+This checklist covers every step to complete before inviting real visitors in Singapore to use RePart at [https://findhardware.xyz/](https://findhardware.xyz/). Native app store preparation lives in [MOBILE.md](MOBILE.md).
 
 ## 1. Singapore Web Pilot vs Broader Launch
 
@@ -11,10 +11,10 @@ Start with a small Singapore web pilot before opening to wider sharing.
 
 ## 2. Owner Dry Runs on Production
 
-Run every flow yourself on [https://zaidansr.github.io/repart/](https://zaidansr.github.io/repart/) before inviting anyone else.
+Run every flow yourself on [https://findhardware.xyz/](https://findhardware.xyz/) before inviting anyone else.
 
-- [ ] Open [https://zaidansr.github.io/repart/#/welcome](https://zaidansr.github.io/repart/#/welcome) in a fresh private window and confirm the onboarding flow loads cleanly.
-- [ ] Open and read [https://zaidansr.github.io/repart/#/privacy](https://zaidansr.github.io/repart/#/privacy), [https://zaidansr.github.io/repart/#/terms](https://zaidansr.github.io/repart/#/terms), [https://zaidansr.github.io/repart/#/support](https://zaidansr.github.io/repart/#/support), and [https://zaidansr.github.io/repart/#/delete](https://zaidansr.github.io/repart/#/delete) to verify every route renders and matches current behavior.
+- [ ] Open [https://findhardware.xyz/#/welcome](https://findhardware.xyz/#/welcome) in a fresh private window and confirm the onboarding flow loads cleanly.
+- [ ] Open and read [https://findhardware.xyz/#/privacy](https://findhardware.xyz/#/privacy), [https://findhardware.xyz/#/terms](https://findhardware.xyz/#/terms), [https://findhardware.xyz/#/support](https://findhardware.xyz/#/support), and [https://findhardware.xyz/#/delete](https://findhardware.xyz/#/delete) to verify every route renders and matches current behavior.
 - [ ] Publish one real test offer via **Give hardware** (`#/give`) with a photo (JPG, PNG, or WebP under 15 MB) and verify the image renders after upload.
 - [ ] Try submitting a listing or message containing a Singapore phone number, email address, unit number, or URL and confirm the server rejects it.
 - [ ] Open a second browser or private window, message your test listing, and confirm the thread appears in **Inbox** (`#/inbox`) on both sides.
@@ -26,7 +26,7 @@ Run every flow yourself on [https://zaidansr.github.io/repart/](https://zaidansr
 
 Confirm these technical boundaries before sharing the link.
 
-- **HTTPS and CORS** — The production site is served over HTTPS on `https://zaidansr.github.io/repart/` and calls `https://repart-board.osmo-acks.workers.dev/v2`. Production CORS allows only `https://zaidansr.github.io`. Local dev ports work only when `LOCAL_ONLY=true`.
+- **HTTPS and CORS** — The production site is served over HTTPS on `https://findhardware.xyz/` and calls `https://repart-board.osmo-acks.workers.dev/v2`. Production CORS allows only `https://findhardware.xyz`. Local dev ports work only when `LOCAL_ONLY=true`.
 - **Health check** — Confirm `https://repart-board.osmo-acks.workers.dev/v2/health` returns `{"version":2}` before onboarding.
 - **Payload and photo limits** — The `/v2` endpoint caps JSON bodies at 360 KB. Client-side photo processing re-encodes uploads to baseline JPEG (max 1200 px, up to 340 KB base64) and strips EXIF, ICC profiles, thumbnails, and comments.
 - **Production rate limits** — The Worker enforces 100 write requests per minute per network, 35 per minute per guest key, 25 new listings per hour per network, and 10 reports per hour per guest key. Shared school Wi-Fi networks share the per-network bucket, so avoid asking an entire classroom to post at the exact same minute.
@@ -134,8 +134,8 @@ Replace the bracketed area or part details before sending.
 
 ### Builder Invitation
 
-> Hey, I am running a small Singapore web pilot for RePart, a free local hardware exchange and project parts planner at https://zaidansr.github.io/repart/#/welcome. No account is needed, and your browser creates a private guest key you can back up from Inbox. If you are building something right now, could you try picking a project in Planner, checking the free local offers, and messaging a donor if a part fits your build? Keep all coordination inside RePart Inbox and arrange pickups at a public MRT station or campus makerspace. Let me know anything that feels confusing or broken.
+> Hey, I am running a small Singapore web pilot for RePart, a free local hardware exchange and project parts planner at https://findhardware.xyz/#/welcome. No account is needed, and your browser creates a private guest key you can back up from Inbox. If you are building something right now, could you try picking a project in Planner, checking the free local offers, and messaging a donor if a part fits your build? Keep all coordination inside RePart Inbox and arrange pickups at a public MRT station or campus makerspace. Let me know anything that feels confusing or broken.
 
 ### Donor Invitation
 
-> Hey, I am running a small Singapore web pilot for RePart, a free local hardware exchange for students and makers at https://zaidansr.github.io/repart/#/welcome. No account is needed, and you can back up your private guest key from Inbox. If you have 1 or 2 real spare boards, sensors, motors, or old devices you are happy to give away, could you post them under Give hardware with a photo and your nearest MRT area? Please keep all chat inside RePart Inbox (no phone numbers or links) and meet in a public or campus spot. Let me know if anything feels clunky.
+> Hey, I am running a small Singapore web pilot for RePart, a free local hardware exchange for students and makers at https://findhardware.xyz/#/welcome. No account is needed, and you can back up your private guest key from Inbox. If you have 1 or 2 real spare boards, sensors, motors, or old devices you are happy to give away, could you post them under Give hardware with a photo and your nearest MRT area? Please keep all chat inside RePart Inbox (no phone numbers or links) and meet in a public or campus spot. Let me know if anything feels clunky.

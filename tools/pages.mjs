@@ -1,7 +1,7 @@
 // Publish only built resources, never local keys, prompts, or a copy of the repository.
 import { cp, mkdir, readdir, readFile, writeFile, unlink } from 'node:fs/promises'
 const index = await readFile('dist/index.html', 'utf8')
-if (!index.includes('/repart/assets/')) throw new Error('Build the site for /repart/ first')
+if (!index.includes('/assets/')) throw new Error('Build the site first')
 await mkdir('docs', { recursive: true })
 for (const path of ['assets', 'images', 'icon.svg', 'photo-licenses.txt']) {
   await cp('dist/' + path, 'docs/' + path, {
@@ -10,6 +10,7 @@ for (const path of ['assets', 'images', 'icon.svg', 'photo-licenses.txt']) {
   })
 }
 await writeFile('docs/.nojekyll', '')
+await writeFile('docs/CNAME', 'findhardware.xyz\n')
 await writeFile('docs/index.html', index)
 for (const file of await readdir('docs/assets')) {
   if (

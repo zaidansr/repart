@@ -5,7 +5,7 @@ import { Clipboard } from '@capacitor/clipboard'
 import { Share } from '@capacitor/share'
 
 export const isNative = Capacitor.isNativePlatform()
-export const PUBLIC_URL = 'https://zaidansr.github.io/repart/'
+export const PUBLIC_URL = 'https://findhardware.xyz/'
 
 export async function copyText(text: string): Promise<void> {
   if (isNative) {

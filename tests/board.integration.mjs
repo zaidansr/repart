@@ -156,6 +156,8 @@ try {
 for (const allowedOrigin of [
   'https://localhost',
   'capacitor://localhost',
+  'https://findhardware.xyz',
+  'https://www.findhardware.xyz',
   'https://zaidansr.github.io',
   origin,
 ]) {

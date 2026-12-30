@@ -11,7 +11,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   use: {
-    baseURL: 'http://127.0.0.1:5190/repart/',
+    baseURL: 'http://127.0.0.1:5190/',
     channel: 'msedge',
     headless: true,
     trace: 'retain-on-failure',

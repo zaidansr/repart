@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { webkit, devices } from 'playwright'
 
-const BASE_URL = 'http://127.0.0.1:5190/repart/'
+const BASE_URL = 'http://127.0.0.1:5190/'
 const runId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
 
 async function assertNoOverflow(page, label) {

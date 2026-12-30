@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
 
-const base = 'https://zaidansr.github.io/repart/'
+const base = 'https://findhardware.xyz/'
 const api = 'https://repart-board.osmo-acks.workers.dev/v2'
 const expected = (await readFile('docs/index.html','utf8')).match(/assets\/index-[\w-]+\.js/)[0]
 const browser = await chromium.launch({ channel: 'msedge' })

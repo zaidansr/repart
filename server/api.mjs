@@ -1,5 +1,11 @@
-import { legacyOrigin } from '../shared/rules.mjs'
-const allowedOrigins = new Set([legacyOrigin, 'https://localhost', 'capacitor://localhost'])
+import { siteOrigin, wwwOrigin, legacyOrigin } from '../shared/rules.mjs'
+const allowedOrigins = new Set([
+  siteOrigin,
+  wwwOrigin,
+  legacyOrigin,
+  'https://localhost',
+  'capacitor://localhost',
+])
 const enc = new TextEncoder()
 async function hash(text) {
   const bytes = await crypto.subtle.digest('SHA-256', enc.encode(text))

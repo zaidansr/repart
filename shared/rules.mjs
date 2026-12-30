@@ -61,4 +61,6 @@ export const projectIds = [
   'synth',
   'fan',
 ]
+export const siteOrigin = 'https://findhardware.xyz'
+export const wwwOrigin = 'https://www.findhardware.xyz'
 export const legacyOrigin = 'https://zaidansr.github.io'
