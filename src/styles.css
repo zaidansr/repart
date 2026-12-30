@@ -789,11 +789,14 @@ dialog::backdrop {
     width: 19px;
   }
   nav {
-    gap: 22px;
+    gap: 15px;
     height: 48px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
   nav a {
-    font-size: 0.88rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
   .hero {
     background-size: auto 100%;

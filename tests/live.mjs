@@ -39,7 +39,7 @@ try {
   await check()
   await page.locator('header .brand').click()
   await page.locator('.grid .card img').first().waitFor()
-  assert.equal(await page.locator('.grid .card img').count(),12)
+  assert.equal(await page.locator('.grid .card img').count(),60)
   await page.locator('.grid .card img').evaluateAll(els=>Promise.all(els.map(img=> {img.loading='eager';return img.decode()})))
   await check()
   await page.getByRole('button',{name:/^Filters/}).click()
@@ -49,7 +49,7 @@ try {
   await page.locator('header a[href="/exchange"]').click()
   assert.equal((await got).status(),200)
   await check()
-  for (const path of ['give','guides','terms','support','privacy','delete','photos','inbox','login','signup','account']) {
+  for (const path of ['tutorials','give','guides','terms','support','privacy','delete','photos','inbox','login','signup','account']) {
     await page.goto(base+path+'?build='+expected.split('/')[1])
     await page.waitForFunction(path=>location.pathname==='/'+path,path)
     await page.locator('main h1').first().waitFor()

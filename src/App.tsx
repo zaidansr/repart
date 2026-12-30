@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import {
+  Activity,
   Bookmark,
   Plus,
   SlidersHorizontal,
@@ -10,6 +11,7 @@ import {
   AudioLines,
   Cpu,
   Wrench,
+  Sparkles,
   ArrowRight,
   Layers,
   LogIn,
@@ -56,8 +58,36 @@ import { Trust } from './Trust'
 import Onboarding from './Onboarding'
 import Planner from './Planner'
 import Exchange from './Exchange'
+import Tutorials from './Tutorials'
 
-const icons = [LayoutGrid, Bot, House, AudioLines, Cpu, Wrench]
+const icons = [LayoutGrid, Bot, House, AudioLines, Cpu, Wrench, Activity, Sparkles]
+const platforms = [
+  ['', 'All platforms'],
+  ['arduino', 'Arduino (Uno / Nano)'],
+  ['esp', 'ESP32 / ESP8266'],
+  ['pico', 'Raspberry Pi Pico'],
+  ['pi', 'Raspberry Pi'],
+  ['none', 'No microcontroller'],
+] as const
+function matchesPlatform(p: Project, platform: string) {
+  if (!platform) return true
+  const keys = new Set(p.items.map((i) => i.key))
+  if (platform === 'arduino') return keys.has('uno') || keys.has('nano')
+  if (platform === 'esp') return keys.has('esp') || keys.has('esp8266')
+  if (platform === 'pico') return keys.has('pico')
+  if (platform === 'pi') return keys.has('pi') || keys.has('pizero')
+  if (platform === 'none')
+    return (
+      !keys.has('uno') &&
+      !keys.has('nano') &&
+      !keys.has('esp') &&
+      !keys.has('esp8266') &&
+      !keys.has('pico') &&
+      !keys.has('pi') &&
+      !keys.has('pizero')
+    )
+  return true
+}
 const emptyLibrary: Library = { saved: [], plans: {}, offers: [] }
 function readLibrary(storageKey: string): Library {
   try {
@@ -286,6 +316,7 @@ export default function App() {
         ? (devices.find((d) => d.id === id)?.title || 'Device') + ' salvage guide — FindHardware'
         : 'Salvage guide — FindHardware',
       exchange: 'Hardware exchange — FindHardware',
+      tutorials: 'Robotics & hardware tutorials — FindHardware',
       give: 'Give hardware — FindHardware',
       listing: 'Hardware listing — FindHardware',
       edit: 'Edit listing — FindHardware',
@@ -311,6 +342,7 @@ export default function App() {
   }
   const links = [
     ['', 'Projects'],
+    ['tutorials', 'Tutorials'],
     ['guides', 'Salvage guide'],
     ['exchange', 'Exchange'],
   ]
@@ -425,6 +457,8 @@ export default function App() {
           <Help />
         ) : page === 'guides' ? (
           <Guides id={id} />
+        ) : page === 'tutorials' ? (
+          <Tutorials />
         ) : (
           <Exchange
             key={pathname}
@@ -495,7 +529,7 @@ export default function App() {
     </>
   )
 }
-let last = { q: '', group: 0, level: '', order: '', small: false }
+let last = { q: '', group: 0, level: '', platform: '', order: '', small: false }
 function Catalog({
   lib,
   saved,
@@ -511,11 +545,12 @@ function Catalog({
   const [group, select] = useState(saved ? 0 : last.group)
   const [filter, open] = useState(false)
   const [level, difficulty] = useState(saved ? '' : last.level)
+  const [platform, setPlatform] = useState(saved ? '' : last.platform)
   const [order, sort] = useState(saved ? '' : last.order)
   const [small, limit] = useState(saved ? false : last.small)
   useEffect(() => {
-    if (!saved) last = { q, group, level, order, small }
-  }, [saved, q, group, level, order, small])
+    if (!saved) last = { q, group, level, platform, order, small }
+  }, [saved, q, group, level, platform, order, small])
   const all = projects.filter((p) => !saved || lib.saved.includes(p.id) || lib.plans[p.id])
   const foundDevices = q.trim()
     ? devices.filter((d) => matches(q, d.title) || matches(q, d.finds.map((f) => f[0]).join(' ')))
@@ -524,6 +559,7 @@ function Catalog({
     (p) =>
       (!group || groups[group] === p.category) &&
       (!level || p.level === level) &&
+      matchesPlatform(p, platform) &&
       (!small || p.items.length <= 6) &&
       (matches(
         q,
@@ -533,15 +569,17 @@ function Catalog({
   )
   if (order === 'name') rows.sort((a, b) => a.title.localeCompare(b.title))
   if (order === 'parts') rows.sort((a, b) => a.items.length - b.items.length)
+  if (order === 'level') rows.sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level))
   const plans = Object.values(lib.plans).filter((p) => !p.template)
   const reset = () => {
     query('')
     select(0)
     difficulty('')
+    setPlatform('')
     sort('')
     limit(false)
   }
-  const filters = Number(!!level) + Number(small) + Number(!!order)
+  const filters = Number(!!level) + Number(!!platform) + Number(small) + Number(!!order)
   return (
     <>
       {!saved && (
@@ -572,7 +610,13 @@ function Catalog({
       {!saved && <Onboarding start={start} />}
       <div className="wrap catalog">
         <div className="between titleline">
-          <h2>{saved ? 'Saved projects' : q ? 'Search results' : 'Explore projects'}</h2>
+          <h2>
+            {saved
+              ? 'Saved projects'
+              : q || group || filters
+                ? `${rows.length} matching projects`
+                : `Explore ${projects.length} projects`}
+          </h2>
           <button className="text" onClick={start}>
             <Plus />
             Start from scratch
@@ -678,9 +722,20 @@ function Catalog({
               </select>
             </label>
             <label>
+              Platform / controller
+              <select value={platform} onChange={(e) => setPlatform(e.target.value)}>
+                {platforms.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
               Sort by
               <select value={order} onChange={(e) => sort(e.target.value)}>
                 <option value="">Featured</option>
+                <option value="level">Beginner first</option>
                 <option value="parts">Fewest parts</option>
                 <option value="name">Name (A–Z)</option>
               </select>
@@ -693,6 +748,7 @@ function Catalog({
               <button
                 onClick={() => {
                   difficulty('')
+                  setPlatform('')
                   limit(false)
                   sort('')
                 }}
@@ -725,7 +781,7 @@ function ProjectCard({
     <article className="card">
       <a href={'/plan/' + p.id}>
         <div className={'picture shot-' + p.id}>
-          <img src={img(p.id)} alt="" width="762" height="506" />
+          <img src={img(p.id)} alt="" width="762" height="506" loading="lazy" />
         </div>
         <h3>{p.title}</h3>
         <div className="meta">
