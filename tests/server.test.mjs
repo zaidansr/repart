@@ -635,3 +635,117 @@ test('Account auth supports signup, guest migration, login, library sync, passwo
   assert.equal(db.prepare('SELECT count(*) AS n FROM user_library').get().n, 0)
   assert.equal(db.prepare('SELECT count(*) AS n FROM listings').get().n, 0)
 })
+
+test('Security hardening: weak passwords, forum anti-impersonation, postId allowlist, erasure, and headers', async () => {
+  const { db, exchange } = makeExchange()
+  const guest = 'guest-sec-1'
+  const net = 'net-sec-1'
+
+  // Weak password rejected on register
+  assert.equal(
+    (
+      await exchange.dispatch({
+        input: { action: 'register', username: 'sec_user', password: 'password123' },
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
+    400,
+  )
+
+  // Guest cannot impersonate @handles or reserved names in forum posts
+  const created = await exchange.dispatch({
+    input: {
+      action: 'forumCreate',
+      category: 'Wiring & Power',
+      title: 'Testing servo power supply setup',
+      body: 'Should I use a separate 5V 2A adapter for four SG90 servos?',
+      author: '@admin',
+    },
+    identity: guest,
+    network: net,
+    admin: false,
+    local: true,
+  })
+  assert.equal(created.status, undefined)
+  assert.equal(created.result.author, 'Maker')
+
+  const stripped = await exchange.dispatch({
+    input: {
+      action: 'forumReply',
+      postId: created.result.id,
+      body: 'Yes use a separate 5V supply with shared GND.',
+      author: '@real_user',
+    },
+    identity: guest,
+    network: net,
+    admin: false,
+    local: true,
+  })
+  assert.equal(stripped.status, undefined)
+  assert.equal(stripped.result.author, 'real_user')
+
+  // Orphan/non-existent forum postId rejected on reply and vote
+  assert.equal(
+    (
+      await exchange.dispatch({
+        input: { action: 'forumReply', postId: 'nonexistent-id', body: 'spam' },
+        identity: guest,
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
+    404,
+  )
+  assert.equal(
+    (
+      await exchange.dispatch({
+        input: { action: 'forumVote', postId: 'nonexistent-id' },
+        identity: guest,
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
+    404,
+  )
+
+  // Voting on valid seeded thread succeeds
+  const vote = await exchange.dispatch({
+    input: { action: 'forumVote', postId: 'seed-sg90-twitch' },
+    identity: guest,
+    network: net,
+    admin: false,
+    local: true,
+  })
+  assert.deepEqual(vote.result, { votes: 1, voted: true })
+
+  // deleteGuest erases forum posts, replies, and votes completely
+  const del = await exchange.dispatch({
+    input: { action: 'deleteGuest', confirm: 'DELETE' },
+    identity: guest,
+    network: net,
+    admin: false,
+    local: true,
+  })
+  assert.deepEqual(del.result, { deleted: true })
+  assert.equal(db.prepare('SELECT count(*) AS n FROM forum_posts WHERE owner=?').get(guest).n, 0)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM forum_replies WHERE owner=?').get(guest).n, 0)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM forum_votes WHERE voter=?').get(guest).n, 0)
+
+  // Security headers present on API responses
+  const env = makeEnv()
+  const res = await api(
+    new Request('https://api.example/v2/health', {
+      method: 'GET',
+      headers: { Origin: siteOrigin },
+    }),
+    env,
+  )
+  assert.equal(res.headers.get('X-Frame-Options'), 'DENY')
+  assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff')
+  assert.ok(res.headers.get('Strict-Transport-Security')?.includes('max-age=31536000'))
+  assert.ok(res.headers.get('Permissions-Policy')?.includes('camera=()'))
+})

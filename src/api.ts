@@ -79,6 +79,9 @@ export async function api<T>(
     throw Error('Couldn’t reach the exchange. Check your connection and try again.')
   }
   const json = await r.json().catch(() => null)
+  if (r.status === 401 && sessionToken() && json?.error?.includes('session has expired')) {
+    clearSessionToken()
+  }
   if (!r.ok || !json)
     throw Error(json?.error || 'The exchange is temporarily unavailable. Try again soon.')
   return json as T

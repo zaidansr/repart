@@ -618,6 +618,12 @@ function Catalog({
                 />
                 <button className="primary">Search</button>
               </form>
+              <div className="hero-shortcuts">
+                <a href="/build">Match parts I own →</a>
+                <a href="/tutorials">Robotics tutorials →</a>
+                <a href="/forum">Ask the forum →</a>
+                <a href="/exchange">Free SG exchange →</a>
+              </div>
             </div>
             <div className="hero-mascot">
               <Mascot size={172} />

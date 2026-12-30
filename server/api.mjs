@@ -1,4 +1,5 @@
 import { siteOrigin, wwwOrigin, legacyOrigin } from '../shared/rules.mjs'
+import { constantTimeEqual } from './auth.mjs'
 const allowedOrigins = new Set([
   siteOrigin,
   wwwOrigin,
@@ -19,7 +20,10 @@ function common(origin) {
     'Cache-Control': 'no-store',
     Vary: 'Origin',
     'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'no-referrer',
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
     'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
   }
 }
@@ -29,7 +33,7 @@ export async function api(req, env) {
   const auth = req.headers.get('Authorization') || ''
   const authorized =
     Boolean(env.REPART_MODERATOR) &&
-    (await hash(auth)) === (await hash('Bearer ' + env.REPART_MODERATOR))
+    constantTimeEqual(await hash(auth), await hash('Bearer ' + env.REPART_MODERATOR))
   const isLocal = env.LOCAL_ONLY === 'true'
   const local = isLocal && /^http:\/\/(?:localhost|127\.0\.0\.1):(?:8000|5190|5191|4173)$/.test(origin)
   const publicGet =

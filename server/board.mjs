@@ -15,6 +15,7 @@ import {
   libraryPayload,
   forumPost,
   forumReply,
+  seededForumIds,
 } from './validate.mjs'
 import { setup } from './schema.mjs'
 import {
@@ -100,6 +101,9 @@ export class Exchange {
     this.run('DELETE FROM listings WHERE owner=?', me)
     this.run('DELETE FROM blocks WHERE owner=? OR peer=?', me, me)
     this.run('DELETE FROM tickets WHERE owner=?', me)
+    this.run('DELETE FROM forum_votes WHERE voter=? OR post_id IN (SELECT id FROM forum_posts WHERE owner=?)', me, me)
+    this.run('DELETE FROM forum_replies WHERE owner=? OR post_id IN (SELECT id FROM forum_posts WHERE owner=?)', me, me)
+    this.run('DELETE FROM forum_posts WHERE owner=?', me)
   }
   migrateGuest(guestId, accountId) {
     if (!guestId || guestId === accountId || guestId.startsWith('acct:')) return false
@@ -114,6 +118,10 @@ export class Exchange {
     moved += this.run('UPDATE OR IGNORE blocks SET peer=? WHERE peer=?', accountId, guestId)
     this.run('DELETE FROM blocks WHERE owner=? OR peer=?', guestId, guestId)
     moved += this.run('UPDATE tickets SET owner=? WHERE owner=?', accountId, guestId)
+    moved += this.run('UPDATE forum_posts SET owner=? WHERE owner=?', accountId, guestId)
+    moved += this.run('UPDATE forum_replies SET owner=? WHERE owner=?', accountId, guestId)
+    moved += this.run('UPDATE OR IGNORE forum_votes SET voter=? WHERE voter=?', accountId, guestId)
+    this.run('DELETE FROM forum_votes WHERE voter=?', guestId)
     return moved > 0
   }
   async register(input, guestId, network, local) {
@@ -349,6 +357,11 @@ export class Exchange {
       }
       if (action === 'forumCreate') {
         this.limit('forum:' + network, local ? 100 : 12, 3600000)
+        insist(
+          this.one('SELECT count(*) AS n FROM forum_posts WHERE owner=?', identity).n < 30,
+          409,
+          'You have reached the 30 forum post limit.',
+        )
         const data = forumPost(input)
         const id = 'fp-' + crypto.randomUUID()
         const author = account ? '@' + account.username : data.author
@@ -382,6 +395,15 @@ export class Exchange {
       if (action === 'forumReply') {
         this.limit('forum:' + network, local ? 200 : 25, 3600000)
         const data = forumReply(input)
+        const validPost =
+          seededForumIds.has(data.postId) ||
+          !!this.one('SELECT 1 FROM forum_posts WHERE id=?', data.postId)
+        insist(validPost, 404, 'This forum thread does not exist.')
+        insist(
+          this.one('SELECT count(*) AS n FROM forum_replies WHERE post_id=?', data.postId).n < 200,
+          409,
+          'This thread has reached the 200 reply limit.',
+        )
         const id = 'fr-' + crypto.randomUUID()
         const author = account ? '@' + account.username : data.author
         this.store.transactionSync(() => {
@@ -401,6 +423,9 @@ export class Exchange {
       if (action === 'forumVote') {
         const postId = typeof input.postId === 'string' ? input.postId.trim() : ''
         insist(postId.length >= 2 && postId.length <= 80, 400, 'Invalid thread.')
+        const validPost =
+          seededForumIds.has(postId) || !!this.one('SELECT 1 FROM forum_posts WHERE id=?', postId)
+        insist(validPost, 404, 'This forum thread does not exist.')
         const exists = this.one('SELECT 1 FROM forum_votes WHERE post_id=? AND voter=?', postId, identity)
         if (exists) {
           this.run('DELETE FROM forum_votes WHERE post_id=? AND voter=?', postId, identity)

@@ -41,6 +41,22 @@ export function username(value) {
   insist(!reservedUsernames.has(s.toLowerCase()), 400, 'That username is reserved.')
   return s
 }
+const weakPasswords = new Set([
+  'password',
+  'password1',
+  'password123',
+  '12345678',
+  '123456789',
+  '1234567890',
+  'qwerty123',
+  'qwertyuiop',
+  'letmein1',
+  'welcome1',
+  'admin123',
+  'findhardware',
+  'aaaaaaaa',
+  '00000000',
+])
 export function password(value) {
   insist(
     typeof value === 'string' && !value.includes('\u0000'),
@@ -48,6 +64,11 @@ export function password(value) {
     'Password must be 8 to 128 characters.',
   )
   insist(value.length >= 8 && value.length <= 128, 400, 'Password must be 8 to 128 characters.')
+  insist(
+    !weakPasswords.has(value.trim().toLowerCase()),
+    400,
+    'Choose a stronger password that is harder to guess.',
+  )
   return value
 }
 export function displayName(value, fallback) {
@@ -91,24 +112,36 @@ export const forumCategories = [
   'CAD & 3D Printing',
   'Show & Tell',
 ]
+export const seededForumIds = new Set([
+  'seed-sg90-twitch',
+  'seed-simlim-standoffs',
+  'seed-esp32-dht22',
+  'seed-printer-salvage',
+  'seed-l298n-vs-tb6612',
+  'seed-lta-bus-board',
+  'seed-3dp-tolerance',
+  'seed-pico-macropad',
+])
+function sanitizeGuestAuthor(raw) {
+  if (typeof raw !== 'string') return 'Maker'
+  const stripped = raw.replace(/^@+/, '').trim()
+  if (!stripped) return 'Maker'
+  const cleaned = clean(stripped, 32, 2)
+  if (reservedUsernames.has(cleaned.toLowerCase())) return 'Maker'
+  return cleaned
+}
 export function forumPost(input) {
   const category = choose(input.category, forumCategories)
   const title = clean(input.title, 120, 5)
   const body = clean(input.body, 2000, 10)
-  const author =
-    typeof input.author === 'string' && input.author.trim()
-      ? clean(input.author, 32, 2)
-      : 'Maker'
+  const author = sanitizeGuestAuthor(input.author)
   return { category, title, body, author }
 }
 export function forumReply(input) {
   const postId = typeof input.postId === 'string' ? input.postId.trim() : ''
   insist(postId.length >= 2 && postId.length <= 80, 400, 'Invalid thread.')
   const body = clean(input.body, 1200, 2)
-  const author =
-    typeof input.author === 'string' && input.author.trim()
-      ? clean(input.author, 32, 2)
-      : 'Maker'
+  const author = sanitizeGuestAuthor(input.author)
   return { postId, body, author }
 }
 export function clean(value, max, min = 1) {
