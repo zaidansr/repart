@@ -61,7 +61,7 @@ export async function api<T>(
   key = token(),
   extraHeaders?: Record<string, string>,
 ): Promise<T> {
-  if (!key && !['browse', 'read', 'me', 'login', 'register'].includes(action))
+  if (!key && !['browse', 'read', 'me', 'login', 'register', 'forumList', 'forumRead'].includes(action))
     throw Error('Sign in or enable site storage so you can return to your posts and messages.')
   let r: Response
   try {

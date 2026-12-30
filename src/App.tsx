@@ -59,6 +59,8 @@ import Onboarding from './Onboarding'
 import Planner from './Planner'
 import Exchange from './Exchange'
 import Tutorials from './Tutorials'
+import Forum from './Forum'
+import Matcher from './Matcher'
 import { Mascot } from './Mascot'
 
 const icons = [LayoutGrid, Bot, House, AudioLines, Cpu, Wrench, Activity, Sparkles]
@@ -317,6 +319,8 @@ export default function App() {
         ? (devices.find((d) => d.id === id)?.title || 'Device') + ' salvage guide — FindHardware'
         : 'Salvage guide — FindHardware',
       exchange: 'Hardware exchange — FindHardware',
+      build: 'Plan a project from your parts — FindHardware',
+      forum: 'Maker forum — FindHardware',
       tutorials: 'Robotics & hardware tutorials — FindHardware',
       give: 'Give hardware — FindHardware',
       listing: 'Hardware listing — FindHardware',
@@ -343,8 +347,10 @@ export default function App() {
   }
   const links = [
     ['', 'Projects'],
+    ['build', 'Plan a project'],
+    ['forum', 'Forum'],
     ['tutorials', 'Tutorials'],
-    ['guides', 'Salvage guide'],
+    ['guides', 'Salvage'],
     ['exchange', 'Exchange'],
   ]
   return (
@@ -458,6 +464,10 @@ export default function App() {
           <Help />
         ) : page === 'guides' ? (
           <Guides id={id} />
+        ) : page === 'build' ? (
+          <Matcher save={save} existingPlans={lib.plans} />
+        ) : page === 'forum' ? (
+          <Forum id={id} user={user} />
         ) : page === 'tutorials' ? (
           <Tutorials />
         ) : (

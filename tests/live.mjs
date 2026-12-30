@@ -15,7 +15,7 @@ try {
   page.on('response',res=> {if(res.status()>=400 && !(res.status()===404 && res.request().resourceType()==='document'))errors.push(String(res.status())+' '+new URL(res.url()).pathname)})
   await page.route('**/*',route=>{
     const r = route.request()
-    if (r.method()==='POST' && (r.url()!==api || !['inbox','browse','me'].includes(r.postDataJSON().action))) {
+    if (r.method()==='POST' && (r.url()!==api || !['inbox','browse','me','forumList','forumRead'].includes(r.postDataJSON().action))) {
       errors.push('Blocked unexpected write')
       return route.abort()
     }
@@ -49,7 +49,7 @@ try {
   await page.locator('header a[href="/exchange"]').click()
   assert.equal((await got).status(),200)
   await check()
-  for (const path of ['tutorials','give','guides','terms','support','privacy','delete','photos','inbox','login','signup','account']) {
+  for (const path of ['build','forum','tutorials','give','guides','terms','support','privacy','delete','photos','inbox','login','signup','account']) {
     await page.goto(base+path+'?build='+expected.split('/')[1])
     await page.waitForFunction(path=>location.pathname==='/'+path,path)
     await page.locator('main h1').first().waitFor()

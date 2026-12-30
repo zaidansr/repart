@@ -84,6 +84,33 @@ export function libraryPayload(value) {
   insist(serialized.length <= 120000, 413, 'Saved projects data is too large to sync.')
   return serialized
 }
+export const forumCategories = [
+  'Wiring & Power',
+  'Code & Firmware',
+  'Salvage & Parts',
+  'CAD & 3D Printing',
+  'Show & Tell',
+]
+export function forumPost(input) {
+  const category = choose(input.category, forumCategories)
+  const title = clean(input.title, 120, 5)
+  const body = clean(input.body, 2000, 10)
+  const author =
+    typeof input.author === 'string' && input.author.trim()
+      ? clean(input.author, 32, 2)
+      : 'Maker'
+  return { category, title, body, author }
+}
+export function forumReply(input) {
+  const postId = typeof input.postId === 'string' ? input.postId.trim() : ''
+  insist(postId.length >= 2 && postId.length <= 80, 400, 'Invalid thread.')
+  const body = clean(input.body, 1200, 2)
+  const author =
+    typeof input.author === 'string' && input.author.trim()
+      ? clean(input.author, 32, 2)
+      : 'Maker'
+  return { postId, body, author }
+}
 export function clean(value, max, min = 1) {
   insist(typeof value === 'string')
   const s = value.replace(control, '').trim()

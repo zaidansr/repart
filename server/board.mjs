@@ -13,6 +13,8 @@ import {
   optionalEmail,
   loginIdentifier,
   libraryPayload,
+  forumPost,
+  forumReply,
 } from './validate.mjs'
 import { setup } from './schema.mjs'
 import {
@@ -236,6 +238,8 @@ export class Exchange {
         return { result: await this.login(input, network, local) }
       }
       if (action === 'browse' || action === 'read') return { result: this.read(input, identity) }
+      if (action === 'forumList') return { result: this.forumList(identity) }
+      if (action === 'forumRead') return { result: this.forumRead(input.id, identity) }
       if (action === 'admin' && admin) return { result: this.moderate(input) }
       insist(
         identity,
@@ -343,6 +347,69 @@ export class Exchange {
         })
         return { result: { deleted: true } }
       }
+      if (action === 'forumCreate') {
+        this.limit('forum:' + network, local ? 100 : 12, 3600000)
+        const data = forumPost(input)
+        const id = 'fp-' + crypto.randomUUID()
+        const author = account ? '@' + account.username : data.author
+        this.run(
+          'INSERT INTO forum_posts(id,owner,author,category,title,body,created,updated) VALUES(?,?,?,?,?,?,?,?)',
+          id,
+          identity,
+          author,
+          data.category,
+          data.title,
+          data.body,
+          now,
+          now,
+        )
+        return {
+          result: {
+            id,
+            author,
+            category: data.category,
+            title: data.title,
+            body: data.body,
+            created: now,
+            updated: now,
+            replies: 0,
+            votes: 0,
+            voted: false,
+            mine: true,
+          },
+        }
+      }
+      if (action === 'forumReply') {
+        this.limit('forum:' + network, local ? 200 : 25, 3600000)
+        const data = forumReply(input)
+        const id = 'fr-' + crypto.randomUUID()
+        const author = account ? '@' + account.username : data.author
+        this.store.transactionSync(() => {
+          this.run(
+            'INSERT INTO forum_replies(id,post_id,owner,author,body,created) VALUES(?,?,?,?,?,?)',
+            id,
+            data.postId,
+            identity,
+            author,
+            data.body,
+            now,
+          )
+          this.run('UPDATE forum_posts SET updated=? WHERE id=?', now, data.postId)
+        })
+        return { result: { id, postId: data.postId, author, body: data.body, created: now, mine: true } }
+      }
+      if (action === 'forumVote') {
+        const postId = typeof input.postId === 'string' ? input.postId.trim() : ''
+        insist(postId.length >= 2 && postId.length <= 80, 400, 'Invalid thread.')
+        const exists = this.one('SELECT 1 FROM forum_votes WHERE post_id=? AND voter=?', postId, identity)
+        if (exists) {
+          this.run('DELETE FROM forum_votes WHERE post_id=? AND voter=?', postId, identity)
+        } else {
+          this.run('INSERT OR IGNORE INTO forum_votes(post_id,voter) VALUES(?,?)', postId, identity)
+        }
+        const votes = this.one('SELECT count(*) AS n FROM forum_votes WHERE post_id=?', postId).n
+        return { result: { votes, voted: !exists } }
+      }
       if (action === 'create') this.limit('new:' + network, local ? 500 : 25, 3600000)
       if (action === 'report') this.limit('report:' + identity, local ? 100 : 10, 3600000)
       if (action === 'support') this.limit('support:' + identity, local ? 50 : 5, 3600000)
@@ -359,6 +426,63 @@ export class Exchange {
       id,
       Date.now() - lifetime,
     )?.jpeg
+  }
+  forumList(me) {
+    const posts = this.all(
+      `SELECT p.*,
+        (SELECT count(*) FROM forum_replies r WHERE r.post_id=p.id) AS replies,
+        (SELECT count(*) FROM forum_votes v WHERE v.post_id=p.id) AS votes,
+        (SELECT count(*) FROM forum_votes v WHERE v.post_id=p.id AND v.voter=?) AS voted
+       FROM forum_posts p ORDER BY p.updated DESC LIMIT 100`,
+      me || '',
+    )
+    const extraReplies = this.all(
+      'SELECT post_id, count(*) AS n FROM forum_replies WHERE post_id NOT IN (SELECT id FROM forum_posts) GROUP BY post_id',
+    )
+    const extraVotes = this.all(
+      `SELECT post_id, count(*) AS n, SUM(CASE WHEN voter=? THEN 1 ELSE 0 END) AS mine
+       FROM forum_votes WHERE post_id NOT IN (SELECT id FROM forum_posts) GROUP BY post_id`,
+      me || '',
+    )
+    return {
+      posts: posts.map((p) => ({
+        id: p.id,
+        author: p.author,
+        category: p.category,
+        title: p.title,
+        body: p.body,
+        created: p.created,
+        updated: p.updated,
+        replies: p.replies,
+        votes: p.votes,
+        voted: !!p.voted,
+        mine: p.owner === me,
+      })),
+      extraReplies: Object.fromEntries(extraReplies.map((r) => [r.post_id, r.n])),
+      extraVotes: Object.fromEntries(
+        extraVotes.map((v) => [v.post_id, { n: v.n, voted: !!v.mine }]),
+      ),
+    }
+  }
+  forumRead(id, me) {
+    const postId = String(id || '')
+    const replies = this.all(
+      'SELECT id, post_id, owner, author, body, created FROM forum_replies WHERE post_id=? ORDER BY created ASC LIMIT 200',
+      postId,
+    )
+    const votes = this.one('SELECT count(*) AS n FROM forum_votes WHERE post_id=?', postId).n
+    const voted = !!this.one('SELECT 1 FROM forum_votes WHERE post_id=? AND voter=?', postId, me || '')
+    return {
+      replies: replies.map((r) => ({
+        id: r.id,
+        author: r.author,
+        body: r.body,
+        created: r.created,
+        mine: r.owner === me,
+      })),
+      votes,
+      voted,
+    }
   }
   visible(l, me) {
     const mine = l.owner === me

@@ -50,5 +50,19 @@ export function setup(sql) {
   account_id TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
   data TEXT NOT NULL, updated INTEGER NOT NULL
  );
+ CREATE TABLE IF NOT EXISTS forum_posts(
+  id TEXT PRIMARY KEY, owner TEXT NOT NULL, author TEXT NOT NULL,
+  category TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL,
+  created INTEGER NOT NULL, updated INTEGER NOT NULL
+ );
+ CREATE INDEX IF NOT EXISTS forum_by_updated ON forum_posts(updated DESC);
+ CREATE TABLE IF NOT EXISTS forum_replies(
+  id TEXT PRIMARY KEY, post_id TEXT NOT NULL, owner TEXT NOT NULL,
+  author TEXT NOT NULL, body TEXT NOT NULL, created INTEGER NOT NULL
+ );
+ CREATE INDEX IF NOT EXISTS replies_by_post ON forum_replies(post_id, created ASC);
+ CREATE TABLE IF NOT EXISTS forum_votes(
+  post_id TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY(post_id, voter)
+ );
  `)
 }
