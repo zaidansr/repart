@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T11:03:00+08:00",
+  "title": "Design System: RePart",
+  "extensions": {
+    "colorMeta": {
+      "bottle-green": {
+        "role": "primary",
+        "displayName": "Bottle Green",
+        "canonical": "#006957",
+        "tonalRamp": ["#04261f", "#053b31", "#064f43", "#006957", "#14826f", "#3ea391", "#8fd1c4", "#e3f5f1"]
+      },
+      "bottle-green-deep": {
+        "role": "primary",
+        "displayName": "Bottle Green Deep",
+        "canonical": "#064f43",
+        "tonalRamp": ["#031f1a", "#04332b", "#064f43", "#0b6859", "#248777", "#53aa9b", "#9ad2c8", "#e6f5f2"]
+      },
+      "pine-active": {
+        "role": "primary",
+        "displayName": "Pine Active",
+        "canonical": "#193b33",
+        "tonalRamp": ["#0b1c18", "#122c26", "#193b33", "#275449", "#427367", "#6f9b90", "#aac7bf", "#e8f1ef"]
+      },
+      "focus-teal": {
+        "role": "primary",
+        "displayName": "Focus Teal",
+        "canonical": "#127568",
+        "tonalRamp": ["#072b26", "#0b453d", "#0e5e53", "#127568", "#2d9284", "#5cb3a7", "#a0d6cf", "#e7f6f4"]
+      },
+      "workshop-ink": {
+        "role": "neutral",
+        "displayName": "Workshop Ink",
+        "canonical": "#172321",
+        "tonalRamp": ["#0d1413", "#172321", "#283835", "#3f514e", "#5d6f6c", "#849491", "#b8c4c2", "#eef2f1"]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#556560",
+        "tonalRamp": ["#19201e", "#2b3532", "#3e4c48", "#556560", "#71827d", "#93a39e", "#c0cbc8", "#eff3f2"]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1f2423", "#38403e", "#57615e", "#7a8582", "#a2aba8", "#c8cfcd", "#e8eceb", "#ffffff"]
+      },
+      "surface-tint": {
+        "role": "neutral",
+        "displayName": "Surface Tint",
+        "canonical": "#f4f8f6",
+        "tonalRamp": ["#1b2421", "#303d39", "#4c5c57", "#6c7e78", "#93a49e", "#bcc9c4", "#dce6e2", "#f4f8f6"]
+      },
+      "mint-wash": {
+        "role": "neutral",
+        "displayName": "Mint Wash",
+        "canonical": "#edf8f3",
+        "tonalRamp": ["#14261f", "#244035", "#385e50", "#548271", "#79a897", "#a8cdc0", "#d1e9e0", "#edf8f3"]
+      },
+      "mint-hero": {
+        "role": "neutral",
+        "displayName": "Mint Hero",
+        "canonical": "#dbf7e8",
+        "tonalRamp": ["#10291c", "#1d4530", "#2f674a", "#478e69", "#6cb78f", "#9cd8b8", "#c3ebd5", "#dbf7e8"]
+      },
+      "sage-line": {
+        "role": "neutral",
+        "displayName": "Sage Line",
+        "canonical": "#dae2df",
+        "tonalRamp": ["#1c2421", "#323d39", "#4e5b56", "#6f7e78", "#94a39d", "#b8c4bf", "#dae2df", "#f2f5f4"]
+      },
+      "input-border": {
+        "role": "neutral",
+        "displayName": "Input Border",
+        "canonical": "#aabbb4",
+        "tonalRamp": ["#18231f", "#2c3d37", "#445a52", "#627a71", "#859c93", "#aabbb4", "#d0dcd7", "#f0f4f2"]
+      },
+      "amber-caution": {
+        "role": "semantic",
+        "displayName": "Amber Caution",
+        "canonical": "#8a4f08",
+        "tonalRamp": ["#2e1902", "#4d2b04", "#6b3d06", "#8a4f08", "#b06c1a", "#d19345", "#e8c28c", "#fff8eb"]
+      },
+      "amber-bg": {
+        "role": "semantic",
+        "displayName": "Amber Wash",
+        "canonical": "#fff8eb",
+        "tonalRamp": ["#33240a", "#543d14", "#785a22", "#9e7c3a", "#c4a360", "#e0c892", "#f3e4c2", "#fff8eb"]
+      },
+      "terracotta-alert": {
+        "role": "semantic",
+        "displayName": "Terracotta Alert",
+        "canonical": "#932e20",
+        "tonalRamp": ["#330f0a", "#541911", "#752318", "#932e20", "#b84b3c", "#d6776a", "#ebb0a8", "#fff0ee"]
+      },
+      "terracotta-bg": {
+        "role": "semantic",
+        "displayName": "Terracotta Wash",
+        "canonical": "#fff0ee",
+        "tonalRamp": ["#331512", "#542520", "#783a33", "#9e564e", "#c47d75", "#e0aba5", "#f4d3cf", "#fff0ee"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline on the catalogue landing band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Top-level page titles across project detail, exchange, and guides."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings and catalogue title lines."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Project card titles and expandable part rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, guide prose, and form values with tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, navigation links, and form labels."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Card metadata, part counts, difficulty indicators, and timestamps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "search-float",
+        "value": "0 6px 22px #194e3814, 0 2px 4px #194e3810",
+        "purpose": "Lifts the white pill search bar off the mint hero band."
+      },
+      {
+        "name": "bookmark-float",
+        "value": "0 2px 7px #0d2b1814",
+        "purpose": "Separates the translucent white circular bookmark button from project photography."
+      },
+      {
+        "name": "dialog-backdrop",
+        "value": "rgb(9 32 24 / 0.43)",
+        "purpose": "Dims the page behind modal dialogs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "170ms cubic-bezier(0.22, 0.85, 0.34, 1)",
+        "purpose": "Color, background, and box-shadow transitions on buttons and links."
+      },
+      {
+        "name": "image-zoom",
+        "value": "300ms ease",
+        "purpose": "Subtle 1.035x hover scale on 3:2 project and listing thumbnails."
+      }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1050px" },
+      { "name": "md", "value": "950px" },
+      { "name": "sm", "value": "820px" },
+      { "name": "xs", "value": "650px" },
+      { "name": "xxs", "value": "380px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast bottle-green CTA for primary actions such as offering hardware or sharing a wishlist.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>Offer hardware</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #006957; color: #ffffff; font: 650 0.94rem/1.2 DM, system-ui, sans-serif; cursor: pointer; transition: background-color 170ms cubic-bezier(0.22, 0.85, 0.34, 1); } .ds-btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; } .ds-btn-primary:hover { background: #064f43; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 3px solid #127568; outline-offset: 4px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action button with hairline sage border on white canvas.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"4\" x2=\"20\" y1=\"21\" y2=\"21\"/><line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/><line x1=\"4\" x2=\"20\" y1=\"3\" y2=\"3\"/></svg>Filters</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid #dae2df; border-radius: 10px; background: #ffffff; color: #172321; font: 650 0.94rem/1.2 DM, system-ui, sans-serif; cursor: pointer; transition: background-color 170ms cubic-bezier(0.22, 0.85, 0.34, 1); } .ds-btn-outline svg { width: 18px; height: 18px; flex-shrink: 0; } .ds-btn-outline:hover { background: #f1f6f4; } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 3px solid #127568; outline-offset: 4px; }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip-category",
+      "description": "Scrollable filter pill that inverts to Pine Active when selected.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip ds-chip-active\" type=\"button\" aria-pressed=\"true\">All projects</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Robotics</button></div>",
+      "css": ".ds-chip-row { display: flex; gap: 10px; align-items: center; } .ds-chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 41px; padding: 0 16px; border: 1px solid #dae2df; border-radius: 24px; background: #ffffff; color: #172321; font: 550 0.91rem/1.2 DM, system-ui, sans-serif; cursor: pointer; transition: background-color 170ms cubic-bezier(0.22, 0.85, 0.34, 1), color 170ms cubic-bezier(0.22, 0.85, 0.34, 1); } .ds-chip:hover { background: #f1f6f4; } .ds-chip-active { background: #193b33; color: #ffffff; border-color: #193b33; } .ds-chip-active:hover { background: #193b33; } .ds-chip:focus-visible { outline: 3px solid #127568; outline-offset: 4px; }"
+    },
+    {
+      "name": "Hero Search Bar",
+      "kind": "input",
+      "refersTo": "search-bar",
+      "description": "Floating pill search bar centered on the mint hero band with embedded submit button.",
+      "html": "<form class=\"ds-search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"Search projects or parts (e.g. servo, ESP32)\" aria-label=\"Search projects\" /><button type=\"submit\">Search</button></form>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 12px; max-width: 520px; background: #ffffff; border-radius: 40px; padding: 7px 7px 7px 23px; color: #556560; box-shadow: 0 6px 22px #194e3814, 0 2px 4px #194e3810; } .ds-search svg { width: 20px; height: 20px; flex-shrink: 0; } .ds-search input { flex: 1; min-width: 0; min-height: 46px; border: 0; outline: 0; background: transparent; color: #172321; font: 400 1.025rem/1.5 DM, system-ui, sans-serif; } .ds-search input::placeholder { color: #687571; } .ds-search button { min-height: 46px; padding: 0 28px; border: 0; border-radius: 26px; background: #006957; color: #ffffff; font: 650 0.94rem/1.2 DM, system-ui, sans-serif; cursor: pointer; transition: background-color 170ms cubic-bezier(0.22, 0.85, 0.34, 1); } .ds-search button:hover { background: #064f43; } .ds-search:focus-within { outline: 3px solid #006957; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Daylight-legible form input with strengthened sage-slate border.",
+      "html": "<label class=\"ds-field\"><span>Part name</span><input type=\"text\" placeholder=\"e.g. MG996R servo motor\" /></label>",
+      "css": ".ds-field { display: grid; gap: 7px; font: 650 0.93rem/1.2 DM, system-ui, sans-serif; color: #172321; max-width: 340px; } .ds-field input { width: 100%; padding: 12px 14px; border: 1px solid #aabbb4; border-radius: 9px; background: #ffffff; color: #172321; font: 400 1rem/1.5 DM, system-ui, sans-serif; } .ds-field input::placeholder { color: #687571; } .ds-field input:focus-visible { outline: 3px solid #127568; outline-offset: 3px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "badge-tag",
+      "description": "Borderless 3:2 photographic build card with floating bookmark trigger and difficulty bars.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-picture\"><div class=\"ds-thumb-placeholder\">3:2 Editorial Photo</div></div><button class=\"ds-bookmark\" type=\"button\" aria-label=\"Save project\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/></svg></button><h3>Desktop Robot Arm</h3><div class=\"ds-meta\"><span>8 parts</span><span><span class=\"ds-level\"><b></b><b></b><b></b></span>Intermediate</span></div></article>",
+      "css": ".ds-card { position: relative; max-width: 280px; font-family: DM, system-ui, sans-serif; } .ds-picture { aspect-ratio: 1.5; border-radius: 15px; overflow: hidden; background: #edf8f3; display: grid; place-items: center; color: #064f43; font-size: 0.85rem; font-weight: 600; } .ds-bookmark { position: absolute; right: 12px; top: 12px; width: 35px; height: 35px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.93); color: #172321; box-shadow: 0 2px 7px #0d2b1814; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; } .ds-bookmark svg { width: 18px; height: 18px; } .ds-bookmark:hover { background: #edf8f3; color: #006957; } .ds-bookmark:focus-visible { outline: 3px solid #127568; outline-offset: 3px; } .ds-card h3 { margin: 15px 0 7px; font: 800 1.125rem/1.18 Manrope, DM, sans-serif; letter-spacing: -0.022em; color: #172321; } .ds-card:hover h3 { color: #006957; } .ds-meta { display: flex; align-items: center; gap: 13px; color: #556560; font-size: 0.88rem; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-meta > span { display: inline-flex; align-items: center; gap: 6px; } .ds-level { display: inline-flex; align-items: flex-end; gap: 2px; } .ds-level b { width: 3px; height: 6px; border-radius: 1px; background: #bb7604; } .ds-level b + b { height: 10px; } .ds-level b + b + b { height: 14px; background: #d4ded9; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Compact 77px white header with active bottom indicator bar.",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-brand\">RePart</div><nav><a href=\"#\" aria-current=\"page\">Projects</a><a href=\"#\">Salvage guide</a><a href=\"#\">Exchange</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 40px; height: 77px; padding: 0 20px; background: #ffffff; border-bottom: 1px solid #e4eae7; font-family: DM, system-ui, sans-serif; } .ds-brand { font: 800 1.67rem/1.18 Manrope, DM, sans-serif; letter-spacing: -0.04em; color: #132924; } .ds-nav nav { display: flex; align-items: center; gap: 34px; height: 100%; } .ds-nav a { position: relative; display: flex; align-items: center; height: 100%; font-size: 0.96rem; font-weight: 600; color: #475551; text-decoration: none; } .ds-nav a:hover, .ds-nav a[aria-current] { color: #006957; } .ds-nav a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #006957; } .ds-nav a:focus-visible { outline: 3px solid #127568; outline-offset: -4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bright Workshop Bench",
+    "overview": "RePart is built for students and hobbyists checking parts lists on a phone under bright campus-workshop lighting. Crisp white surfaces, high-contrast charcoal ink, and saturated bottle-green actions keep every control legible outdoors and on small screens, while a pale mint hero band frames editorial hardware photography without competing with it.\n\nThe interface follows a familiar, utility-first marketplace grammar: compact white navigation, a wide centered search pill, category filters, and a dense photographic catalogue where opening any build yields an actionable parts checklist. Decorative gradients, dark-mode chrome, and visual clutter are intentionally absent so makers can scan components, salvage leads, and local offers at a glance.",
+    "keyCharacteristics": [
+      "High-contrast white canvas paired with deep workshop ink and bottle-green interactive accents.",
+      "Editorial 3:2 project photography with floating circular bookmark triggers rather than text-heavy listing cards.",
+      "Tabular numerals (`tabular-nums`) across part quantities, progress counts, and price estimates.",
+      "Mobile-first touch targets (40–44px minimum height) and 16px mobile inputs to prevent iOS zoom."
+    ],
+    "rules": [
+      {
+        "name": "The Bright-Bench Contrast Rule",
+        "body": "Body text, buttons, and form borders must maintain daylight legibility on white or `#f4f8f6` surfaces; never place pale green text on mint washes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Accent Discipline",
+        "body": "Reserve `#006957` for primary actions, active states, and clickable links so makers immediately spot what can be tapped or checked off.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat-Bench Rule",
+        "body": "Cards, list rows, and panels never carry drop shadows; use `1px solid #dae2df` or a `#f4f8f6` surface shift to define boundaries.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use `Manrope` (800) for headings and `DM` with `tabular-nums` for body text, quantities, and price estimates.",
+      "Do keep interactive controls at least `40–44px` tall on touch screens and keep mobile inputs at `16px` font size.",
+      "Do use `1px solid #dae2df` borders and `#f4f8f6` / `#edf8f3` surface tints for hierarchy instead of drop shadows.",
+      "Do preserve `3px solid #127568` focus rings and honor `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't add drop shadows to catalogue cards, list rows, or form panels.",
+      "Don't introduce secondary brand hues or gradients outside `#006957` / `#064f43` / `#193b33` and the amber/terracotta semantic states.",
+      "Don't use editorial project photography as user-created exchange listings; keep reference builds visually distinct from community offers.",
+      "Don't hide essential actions behind hover-only states on mobile viewports."
+    ]
+  }
+}

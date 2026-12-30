@@ -1,0 +1,252 @@
+/* Scoped styles for Privacy, Terms, Support, and Data Deletion screens */
+
+.trust {
+  max-width: 760px;
+}
+
+.trust-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.trust-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.trust-nav a:hover {
+  background: #f1f6f4;
+  color: var(--green);
+}
+
+.trust-nav a[aria-current='page'] {
+  background: #193b33;
+  border-color: #193b33;
+  color: #fff;
+}
+
+.trust-nav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.trust-head {
+  margin-bottom: 24px;
+}
+
+.trust-head h1 {
+  margin-bottom: 8px;
+}
+
+.trust-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.trust-lead {
+  margin: 12px 0 0;
+  font-size: 1.02rem;
+  color: var(--ink);
+  line-height: 1.58;
+}
+
+.trust-section {
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.trust-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.trust-section p {
+  margin: 0 0 12px;
+  line-height: 1.62;
+}
+
+.trust-section p:last-child {
+  margin-bottom: 0;
+}
+
+.trust-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  line-height: 1.58;
+}
+
+.trust-list strong {
+  color: var(--ink);
+}
+
+.trust-card {
+  background: #f6faf8;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.trust-card p {
+  margin: 0;
+}
+
+.trust-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--pale);
+  color: #12372f;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.trust-notice svg {
+  width: 19px;
+  height: 19px;
+  color: var(--green);
+  margin-top: 2px;
+}
+
+.trust-warn {
+  background: #fff4f2;
+  border: 1px solid #f2cbc5;
+  color: #7d2519;
+}
+
+.trust-warn svg {
+  color: #b43222;
+}
+
+.trust-danger-box {
+  background: #fff8f7;
+  border: 1px solid #efc6c0;
+  border-radius: 14px;
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.trust-danger-box h2 {
+  font-size: 1.2rem;
+  color: #7d2519;
+  margin: 0;
+}
+
+.trust-danger-box p {
+  margin: 0;
+}
+
+.trust-danger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 650;
+  background: #b43222;
+  color: #fff;
+}
+
+.trust-danger-btn:hover:not(:disabled) {
+  background: #922518;
+}
+
+.trust-danger-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.trust-field-hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.trust-ref {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.trust-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.trust-inline {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trust-inline:hover {
+  color: var(--dark);
+}
+
+@media (max-width: 650px) {
+  .trust-nav {
+    gap: 6px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+  }
+
+  .trust-nav a {
+    min-height: 35px;
+    padding: 0 11px;
+    font-size: 0.84rem;
+  }
+
+  .trust-section {
+    padding-block: 16px;
+  }
+
+  .trust-card,
+  .trust-danger-box {
+    padding: 15px;
+  }
+
+  .trust-field-hint {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

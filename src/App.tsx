@@ -1,0 +1,642 @@
+import { useState, useEffect, useRef } from 'react'
+import {
+  Bookmark,
+  Plus,
+  SlidersHorizontal,
+  Search,
+  LayoutGrid,
+  Bot,
+  House,
+  AudioLines,
+  Cpu,
+  Wrench,
+  ArrowRight,
+  Layers,
+  MapPin,
+  MessageCircle,
+  X,
+} from 'lucide-react'
+import { projects, groups, levels, devices } from './catalog'
+import {
+  type Library,
+  type Inbox,
+  type Project,
+  type Plan,
+  type Listing,
+  planFor,
+  img,
+  go,
+  uid,
+} from './model'
+import { api, token, dataKey, browse } from './api'
+import Guides from './Guides'
+import { matches } from '../shared/match.mjs'
+import { Modal, Save } from './ui'
+import { Access } from './Account'
+import { Photos } from './Photos'
+import { Trust } from './Trust'
+import Onboarding from './Onboarding'
+import Planner from './Planner'
+import Exchange from './Exchange'
+
+const icons = [LayoutGrid, Bot, House, AudioLines, Cpu, Wrench]
+const key = dataKey(token())
+function initial(): Library {
+  try {
+    const x = JSON.parse(localStorage.getItem(key) || 'null')
+    if (x?.plans && x?.saved && x?.offers) return x
+  } catch {}
+  return { saved: [], plans: {}, offers: [] }
+}
+export default function App() {
+  const [hash, setHash] = useState(location.hash)
+  const [lib, set] = useState(initial)
+  const [posts, setPosts] = useState<Listing[]>([])
+  const [inbox, setInbox] = useState<Inbox>()
+  const [mailError, setMailError] = useState('')
+  const [loading, setLoading] = useState(true)
+  const sequence = useRef(0)
+  async function refresh() {
+    const current = ++sequence.current
+    try {
+      const result = await api<Inbox>('inbox')
+      if (current === sequence.current) {
+        setInbox(result)
+        setMailError('')
+      }
+    } catch (e) {
+      if (current === sequence.current) setMailError((e as Error).message)
+    }
+  }
+  const unread = inbox?.threads.reduce((n, t) => n + t.unread, 0) || 0
+  const [failure, error] = useState('')
+  const [creating, create] = useState(false)
+  const [title, setTitle] = useState('')
+  const [route, id] = hash.slice(2).split('/')
+  const page = route === 'welcome' ? '' : route
+  useEffect(() => {
+    if (route === 'welcome') {
+      window.dispatchEvent(new Event('repart-onboard'))
+      history.replaceState(null, '', '#/')
+      setHash('#/')
+    }
+  }, [route])
+  function update(data: Partial<Library>) {
+    const next = { ...lib, ...data }
+    set(next)
+    try {
+      localStorage.setItem(key, JSON.stringify(next))
+    } catch {
+      error('Saving is unavailable. Enable browser storage to keep your changes.')
+    }
+  }
+  function save(plan: Plan) {
+    update({ plans: { ...lib.plans, [plan.id]: { ...plan, updated: Date.now() } } })
+  }
+  function toggle(id: string) {
+    update({ saved: lib.saved.includes(id) ? lib.saved.filter((s) => s !== id) : [id, ...lib.saved] })
+  }
+  useEffect(() => {
+    const move = () => {
+      setHash(location.hash)
+      create(false)
+      window.scrollTo(0, 0)
+      document.getElementById('main')?.focus({ preventScroll: true })
+    }
+    window.addEventListener('hashchange', move)
+    return () => window.removeEventListener('hashchange', move)
+  }, [])
+  useEffect(() => {
+    let active = true
+    const reload = () => {
+      refresh()
+      if (['plan', 'exchange'].includes(page))
+        browse()
+          .then((list) => {
+            if (active) {
+              setPosts(list)
+              error('')
+            }
+          })
+          .catch((e) => {
+            if (active) error(e.message)
+          })
+          .finally(() => {
+            if (active) setLoading(false)
+          })
+    }
+    setLoading(true)
+    reload()
+    const timer = setInterval(
+      () => {
+        if (!document.hidden) reload()
+      },
+      page === 'inbox' ? 12000 : 60000,
+    )
+    window.addEventListener('focus', reload)
+    return () => {
+      active = false
+      clearInterval(timer)
+      window.removeEventListener('focus', reload)
+    }
+  }, [hash])
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === key) set(initial())
+      if (event.key === 'repart-guest-v2' || event.key === null) location.reload()
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+  const project = projects.find((p) => p.id === id)
+  const plan = (Object.hasOwn(lib.plans, id) && lib.plans[id]) || (project && planFor(project))
+  const start = () => {
+    setTitle('')
+    create(true)
+  }
+  const links = [
+    ['', 'Projects'],
+    ['guides', 'Salvage guide'],
+    ['exchange', 'Exchange'],
+  ]
+  return (
+    <>
+      <a
+        href="#main"
+        className="skip"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+      >
+        Skip to content
+      </a>
+      <header>
+        <div className="wrap top">
+          <a className="brand" href="#/">
+            <img alt="" src={import.meta.env.BASE_URL + 'icon.svg'} />
+            RePart
+          </a>
+          <nav>
+            {links.map(([path, label]) => (
+              <a
+                key={path}
+                href={'#/' + path}
+                aria-current={
+                  page === path ||
+                  (!path && page === 'plan') ||
+                  (path === 'exchange' && ['give', 'listing', 'edit'].includes(page))
+                    ? 'page'
+                    : undefined
+                }
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="actions">
+            <a
+              aria-current={page === 'saved' ? 'page' : undefined}
+              className="icon"
+              href="#/saved"
+              title="Saved projects"
+              aria-label="Saved projects"
+            >
+              <Bookmark />
+            </a>
+            <a
+              aria-current={page === 'inbox' ? 'page' : undefined}
+              className="icon"
+              href="#/inbox"
+              title="Inbox"
+              aria-label="Inbox"
+            >
+              <MessageCircle />
+              {unread > 0 && <span className="unread">{unread > 99 ? '99+' : unread}</span>}
+            </a>
+            <a className="primary" href="#/give">
+              <Plus />
+              Give hardware
+            </a>
+          </div>
+        </div>
+      </header>
+      <main id="main" tabIndex={-1}>
+        {failure && (
+          <div className="wrap error" role="alert">
+            {failure}
+            <button onClick={() => error('')} aria-label="Dismiss">
+              <X />
+            </button>
+          </div>
+        )}
+        {!page || page === 'saved' ? (
+          <Catalog key={page} lib={lib} toggle={toggle} saved={page === 'saved'} start={start} />
+        ) : page === 'plan' && plan ? (
+          <Planner
+            key={plan.id}
+            plan={plan}
+            save={save}
+            posts={posts}
+            toggle={() => toggle(plan.id)}
+            saved={lib.saved.includes(plan.id)}
+          />
+        ) : ['privacy', 'terms', 'support', 'delete'].includes(page) ? (
+          <Trust page={page} />
+        ) : page === 'photos' ? (
+          <Photos />
+        ) : page === 'help' ? (
+          <Help />
+        ) : page === 'guides' ? (
+          <Guides id={id} />
+        ) : (
+          <Exchange
+            key={hash}
+            page={page}
+            id={id}
+            posts={posts}
+            start={start}
+            refresh={refresh}
+            inbox={inbox}
+            error={mailError}
+            loading={loading}
+          />
+        )}
+      </main>
+      <footer>
+        <div className="wrap between">
+          <span>
+            <MapPin size={16} />
+            Singapore
+          </span>
+
+          <button
+            onClick={() => {
+              if (!page) window.dispatchEvent(new Event('repart-onboard'))
+              else go('welcome')
+            }}
+          >
+            Quick tour
+          </button>
+          <a href="#/help">How it works</a>
+          <a href="#/photos">Photo credits</a>
+          <a href="#/terms">Community rules</a>
+          <a href="#/privacy">Privacy</a>
+          <a href="#/support">Support</a>
+          <a href="#/delete">Delete data</a>
+        </div>
+      </footer>
+      {creating && (
+        <Modal title="Start a project" close={() => create(false)}>
+          <form
+            className="stack"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (!title.trim()) return
+              const id = uid()
+              save({ id, title: title.trim(), template: null, links: {}, items: [], updated: 0 })
+              create(false)
+              go('plan/' + id)
+            }}
+          >
+            <label>
+              Project name
+              <input
+                required
+                maxLength={70}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Bike light"
+              />
+            </label>
+            <button className="primary" disabled={!title.trim()}>
+              Create parts list <ArrowRight />
+            </button>
+          </form>
+        </Modal>
+      )}
+    </>
+  )
+}
+let last = { q: '', group: 0, level: '', order: '', small: false }
+function Catalog({
+  lib,
+  saved,
+  toggle,
+  start,
+}: {
+  lib: Library
+  saved: boolean
+  toggle: (id: string) => void
+  start: () => void
+}) {
+  const [q, query] = useState(saved ? '' : last.q)
+  const [group, select] = useState(saved ? 0 : last.group)
+  const [filter, open] = useState(false)
+  const [level, difficulty] = useState(saved ? '' : last.level)
+  const [order, sort] = useState(saved ? '' : last.order)
+  const [small, limit] = useState(saved ? false : last.small)
+  useEffect(() => {
+    if (!saved) last = { q, group, level, order, small }
+  }, [saved, q, group, level, order, small])
+  const all = projects.filter((p) => !saved || lib.saved.includes(p.id) || lib.plans[p.id])
+  const foundDevices = q.trim()
+    ? devices.filter((d) => matches(q, d.title) || matches(q, d.finds.map((f) => f[0]).join(' ')))
+    : []
+  const rows = all.filter(
+    (p) =>
+      (!group || groups[group] === p.category) &&
+      (!level || p.level === level) &&
+      (!small || p.items.length <= 6) &&
+      (matches(
+        q,
+        [p.title, p.tags, p.category, ...p.items.flatMap((i) => [i.name, i.term])].join(' '),
+      ) ||
+        foundDevices.some((d) => d.finds.some((f) => p.items.some((i) => f[2].includes(i.key))))),
+  )
+  if (order === 'name') rows.sort((a, b) => a.title.localeCompare(b.title))
+  if (order === 'parts') rows.sort((a, b) => a.items.length - b.items.length)
+  const plans = Object.values(lib.plans).filter((p) => !p.template)
+  const reset = () => {
+    query('')
+    select(0)
+    difficulty('')
+    sort('')
+    limit(false)
+  }
+  const filters = Number(!!level) + Number(small) + Number(!!order)
+  return (
+    <>
+      {!saved && (
+        <div className="hero">
+          <h1>What do you want to build?</h1>
+          <p>Plan your project, salvage parts and find free hardware in Singapore.</p>
+          <form
+            className="search"
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (rows.length === 1 && !foundDevices.length) go('plan/' + rows[0].id)
+              else document.querySelector('.catalog')?.scrollIntoView({ behavior: 'smooth' })
+            }}
+          >
+            <Search />
+            <input
+              type="search"
+              aria-label="Search projects and parts"
+              value={q}
+              placeholder="Find a project or part"
+              onChange={(e) => query(e.target.value)}
+            />
+            <button className="primary">Search</button>
+          </form>
+        </div>
+      )}
+      {!saved && <Onboarding start={start} />}
+      <div className="wrap catalog">
+        <div className="between titleline">
+          <h2>{saved ? 'Saved projects' : q ? 'Search results' : 'Explore projects'}</h2>
+          <button className="text" onClick={start}>
+            <Plus />
+            Start from scratch
+          </button>
+        </div>
+        {saved &&
+          plans.map((p) => (
+            <a className="rowlink" key={p.id} href={'#/plan/' + p.id}>
+              <Wrench />
+              {p.title}
+              <span>{p.items.length} parts</span>
+              <ArrowRight />
+            </a>
+          ))}
+        {!saved && (
+          <div className="between toolrow">
+            <label className="mobile-category">
+              <LayoutGrid size={17} />
+              <select
+                aria-label="Project category"
+                value={group}
+                onChange={(e) => select(Number(e.target.value))}
+              >
+                {groups.map((name, i) => (
+                  <option key={name} value={i}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="categories">
+              {groups.map((g, i) => {
+                const Icon = icons[i]
+                return (
+                  <button type="button" key={g} aria-pressed={group === i} onClick={() => select(i)}>
+                    <Icon />
+                    {g}
+                  </button>
+                )
+              })}
+            </div>
+            <button className="outline" onClick={() => open(true)}>
+              <SlidersHorizontal />
+              Filters{filters ? ' (' + filters + ')' : ''}
+            </button>
+          </div>
+        )}
+        {foundDevices.length > 0 && (
+          <div className="found">
+            {foundDevices.map((d) => (
+              <a key={d.id} className="rowlink" href={'#/guides/' + d.id}>
+                <img src={img(d.id)} alt="" />
+                <span>
+                  {d.title}
+                  <small>See reusable parts</small>
+                </span>
+                <ArrowRight />
+              </a>
+            ))}
+          </div>
+        )}
+        <div className="grid">
+          {rows.map((p) => (
+            <ProjectCard
+              key={p.id}
+              p={p}
+              plan={lib.plans[p.id]}
+              saved={lib.saved.includes(p.id)}
+              toggle={() => toggle(p.id)}
+            />
+          ))}
+        </div>
+        {!rows.length && !(saved && plans.length > 0) && (
+          <div className="empty">
+            <h3>{saved ? 'No saved projects yet' : 'No projects match'}</h3>
+            <p>
+              {saved
+                ? 'Bookmark a project or start a parts list to find it here.'
+                : 'Try a different part or start your own list.'}
+            </p>
+            {saved ? (
+              <a className="primary" href="#/">
+                Explore projects
+              </a>
+            ) : (
+              <button className="outline" onClick={reset}>
+                Reset search
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+      {filter && (
+        <Modal title="Filter projects" close={() => open(false)}>
+          <div className="stack">
+            <label>
+              Difficulty
+              <select value={level} onChange={(e) => difficulty(e.target.value)}>
+                <option value="">All levels</option>
+                {levels.map((l) => (
+                  <option key={l}>{l}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Sort by
+              <select value={order} onChange={(e) => sort(e.target.value)}>
+                <option value="">Featured</option>
+                <option value="parts">Fewest parts</option>
+                <option value="name">Name (A–Z)</option>
+              </select>
+            </label>
+            <label className="horizontal">
+              <input type="checkbox" checked={small} onChange={(e) => limit(e.target.checked)} />
+              Six parts or fewer
+            </label>
+            <div className="between">
+              <button
+                onClick={() => {
+                  difficulty('')
+                  limit(false)
+                  sort('')
+                }}
+              >
+                Clear filters
+              </button>
+              <button className="primary" onClick={() => open(false)}>
+                Show {rows.length} projects
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
+    </>
+  )
+}
+function ProjectCard({
+  p,
+  plan,
+  saved,
+  toggle,
+}: {
+  p: Project
+  plan?: Plan
+  saved: boolean
+  toggle: () => void
+}) {
+  const items = plan?.items || p.items
+  return (
+    <article className="card">
+      <a href={'#/plan/' + p.id}>
+        <div className={'picture shot-' + p.id}>
+          <img src={img(p.id)} alt="" width="762" height="506" />
+        </div>
+        <h3>{p.title}</h3>
+        <div className="meta">
+          <span>
+            <i className={'level l' + levels.indexOf(p.level)}>
+              <b />
+              <b />
+              <b />
+            </i>
+            {p.level}
+          </span>
+          <span>
+            <Layers />
+            {items.length} parts
+          </span>
+        </div>
+        {plan && (
+          <progress
+            aria-label="Parts collected"
+            max={items.length || 1}
+            value={items.filter((i) => i.qty === i.have).length}
+          />
+        )}
+      </a>
+      <Save active={saved} onClick={toggle} name={p.title} />
+    </article>
+  )
+}
+function Help() {
+  return (
+    <div className="wrap page help">
+      <h1>How RePart works</h1>
+      <h2>Find parts for a build</h2>
+      <p>
+        Open a project and tick what you already own. Choose Find for each missing part to see free
+        offers, potential salvage sources and searches on four marketplaces. Compare prices in Singapore
+        dollars by saving links and entering unit prices.
+      </p>
+      <p>
+        Project photos show example builds. A device guide describes possible parts, not a guarantee of
+        fit. Check the actual model, specifications and condition. Shop links go to third parties.
+        Prices and availability can change.
+      </p>
+      <h2>Share a wishlist or give hardware</h2>
+      <p>
+        Publish your missing parts or a free offer with a general pickup area. Posts, photos and notes
+        are public for up to 30 days. Keep names, addresses and contact details out of posts and photos.
+        If your needs change, choose Update wishlist to refresh the public list.
+      </p>
+      <h2>Get replies and arrange pickup</h2>
+      <p>
+        Check your{' '}
+        <a href="#/inbox" className="text">
+          inbox
+        </a>{' '}
+        for messages. There are no email alerts. Reserve an offer from the chat, meet at a supervised
+        public location, and close the listing after pickup. If you are under 18, involve a trusted
+        adult.
+      </p>
+      <p>
+        Never send payment for a RePart offer. Report inappropriate content or block someone in chat.
+        For unusable devices, see{' '}
+        <a
+          href="https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/where-to-recycle-e-waste"
+          target="_blank"
+          rel="noreferrer"
+          className="text"
+        >
+          Singapore e-waste collection options
+        </a>
+        .
+      </p>
+      <h2>Guest access and privacy</h2>
+      <p>
+        Your guest key stays on this device. Save a private copy before switching devices. Anyone who
+        has that key can read your chats and manage your posts. We cannot recover a lost key for you.
+        Drafts, bookmarks and price comparisons stay on this device.
+      </p>
+      <Access />
+      <p>
+        Messages are stored on the server and hidden from other guests. Moderators can review reported
+        conversations. Posts and linked messages are scheduled for deletion within a day of expiry or
+        seven days after closing, whichever comes first. A daily network identifier helps limit spam. A
+        record of confirmed handoffs is kept for up to 90 days.
+      </p>
+      <a className="text" href="#/">
+        Explore projects <ArrowRight />
+      </a>
+    </div>
+  )
+}

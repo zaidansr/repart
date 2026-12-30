@@ -1,0 +1,74 @@
+{
+  "weather": {
+    "author": "Kota Morishita (kotamorishi)",
+    "source": "https://github.com/kotamorishi/weather-crow5.7",
+    "license": "MIT License",
+    "link": "https://github.com/kotamorishi/weather-crow5.7/blob/main/LICENSE"
+  },
+  "plant": {
+    "author": "Lev (Levon24)",
+    "source": "https://github.com/Levon24/ch32-auto-watering",
+    "license": "MIT License",
+    "link": "https://github.com/Levon24/ch32-auto-watering/blob/master/LICENSE"
+  },
+  "clock": {
+    "author": "Noah Williamsson (noahwilliamsson)",
+    "source": "https://github.com/noahwilliamsson/lamatrix",
+    "license": "MIT License",
+    "link": "https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE"
+  },
+  "speaker": {
+    "author": "pockethifi",
+    "source": "https://www.flickr.com/photos/31667440@N04/51994026883",
+    "license": "CC BY 2.0",
+    "link": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "synth": {
+    "author": "Doctor Popular",
+    "source": "https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg",
+    "license": "CC BY-SA 2.0",
+    "link": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "fan": {
+    "author": "Dmytro",
+    "source": "https://www.printables.com/model/72449-120mm-desk-fan",
+    "license": "CC BY 4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "server": {
+    "author": "Gareth Halfacree",
+    "source": "https://commons.wikimedia.org/wiki/File:Nextcloud_Box_(30968328210).png",
+    "license": "CC BY-SA 2.0",
+    "link": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "arcade": {
+    "author": "Xeoteam2",
+    "source": "https://commons.wikimedia.org/wiki/File:Arcade_bartop.jpg",
+    "license": "CC BY-SA 4.0",
+    "link": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "keypad": {
+    "author": "Adafruit Industries / Kattni Rembor",
+    "source": "https://learn.adafruit.com/assets/103261",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "arm": {
+    "author": "Nicolò Bertuccioli",
+    "source": "https://commons.wikimedia.org/wiki/File:Braccio_robotico_con_Arduino_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "link": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "rover": {
+    "author": "Marcmccomb",
+    "source": "https://commons.wikimedia.org/wiki/File:Line_follower.jpg",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "plotter": {
+    "author": "Daniel (DAguirreAg)",
+    "source": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg",
+    "license": "MIT",
+    "link": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENSE"
+  }
+}

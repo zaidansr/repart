@@ -1,0 +1,8 @@
+{
+  "origin": "https://raw.githubusercontent.com/DAguirreAg/CNC-pen-plotter/master/images/img1.jpg",
+  "author": "Daniel (DAguirreAg)",
+  "source": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg",
+  "license": "MIT",
+  "link": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENSE",
+  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+}

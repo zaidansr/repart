@@ -1,0 +1,526 @@
+import { useState, type FormEvent } from 'react'
+import { AlertTriangle, CheckCircle2, FileText, LifeBuoy, Send, Shield, Trash2 } from 'lucide-react'
+import { api, dataKey, token } from './api'
+import { labelOf } from './model'
+import { termsKey } from './Agreement'
+import { Access } from './Account'
+import { Back } from './ui'
+import './trust.css'
+
+const UPDATED = '30 December 2026'
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const TABS = [
+  { id: 'privacy', label: 'Privacy', href: '#/privacy', icon: Shield },
+  { id: 'terms', label: 'Terms & rules', href: '#/terms', icon: FileText },
+  { id: 'support', label: 'Support', href: '#/support', icon: LifeBuoy },
+  { id: 'delete', label: 'Delete data', href: '#/delete', icon: Trash2 },
+] as const
+
+function clearGuestStorage(currentKey: string) {
+  try {
+    if (currentKey) localStorage.removeItem(dataKey(currentKey))
+    localStorage.removeItem('repart-guest-v2')
+    localStorage.removeItem(termsKey(currentKey))
+  } catch {
+    // Ignore storage errors if browser storage is restricted.
+  }
+}
+
+export function Trust({ page }: { page: string }) {
+  const active = TABS.some((t) => t.id === page) ? page : 'privacy'
+  return (
+    <div className="wrap page trust">
+      <Back to="#/" text="All projects" />
+      <nav className="trust-nav" aria-label="Trust and support">
+        {TABS.map(({ id, label, href, icon: Icon }) => (
+          <a key={id} href={href} aria-current={active === id ? 'page' : undefined}>
+            <Icon />
+            {label}
+          </a>
+        ))}
+      </nav>
+      {active === 'privacy' && <Privacy />}
+      {active === 'terms' && <Terms />}
+      {active === 'support' && <Support />}
+      {active === 'delete' && <DeleteData />}
+    </div>
+  )
+}
+
+function Privacy() {
+  return (
+    <>
+      <div className="trust-head">
+        <h1>Privacy notice</h1>
+        <span className="trust-meta">Updated {UPDATED}</span>
+        <p className="trust-lead">
+          RePart is built for makers in Singapore to plan builds and share spare hardware without
+          creating an account or password. Here is what stays on your device, what is sent to the
+          server, and how long it is kept.
+        </p>
+      </div>
+
+      <section className="trust-section">
+        <h2>No login or password — how guest access works</h2>
+        <p>
+          You do not need an account, email address, or password to use RePart. When you use the app or
+          website, your device generates a random 64-character guest access key and saves it in browser
+          or app storage.
+        </p>
+        <p>
+          When the site checks for replies or you interact with the exchange or support, your device
+          sends that key over HTTPS so the server can identify your guest session using a SHA-256 hash.
+          The server does not store your raw key. Anyone who has your key can manage your posts and read
+          your messages, so keep backups private.
+        </p>
+        <div className="trust-actions">
+          <Access />
+        </div>
+      </section>
+
+      <section className="trust-section">
+        <h2>What stays on your device</h2>
+        <ul className="trust-list">
+          <li>
+            <strong>Local project library:</strong> saved projects, custom parts lists, ticked items,
+            and price comparison links stay in local storage on your device and are not synced to the
+            server.
+          </li>
+          <li>
+            <strong>Guest key and preferences:</strong> your guest access key, onboarding dismissal, and
+            terms acceptance are stored locally.
+          </li>
+        </ul>
+      </section>
+
+      <section className="trust-section">
+        <h2>What is public on the community exchange</h2>
+        <p>
+          If you publish a hardware offer or a parts wishlist, its title, description, general Singapore
+          pickup area, parts list, category, condition, quantity, and any uploaded offer photo are
+          visible to anyone browsing RePart for up to 30 days.
+        </p>
+        <p>
+          Uploaded photos are converted to baseline JPEG and stripped of EXIF, ICC profile, thumbnail,
+          and comment metadata before being stored. Keep personal names, phone numbers, emails, unit
+          numbers, and links out of posts and photos.
+        </p>
+      </section>
+
+      <section className="trust-section">
+        <h2>Messages, reports, and moderation</h2>
+        <p>
+          Exchange messages are stored on the server and hidden from other guests, but they are not
+          end-to-end encrypted. If a listing or conversation is reported, moderators can review the
+          listing and the reported conversation’s messages to handle abuse or safety issues.
+        </p>
+      </section>
+
+      <section className="trust-section">
+        <h2>Hosting, network hashes, and analytics</h2>
+        <ul className="trust-list">
+          <li>
+            <strong>Hosting:</strong> the web app is served via GitHub Pages. The community exchange
+            API, listings, photos, and messages run on Cloudflare Workers and Durable Objects.
+            Cloudflare processes standard connection metadata (such as IP address) to deliver requests.
+          </li>
+          <li>
+            <strong>Spam and rate limiting:</strong> the exchange creates a daily SHA-256 hash of the
+            date and your network IP address to enforce short-term rate limits.
+          </li>
+          <li>
+            <strong>Analytics:</strong> RePart does not use third-party analytics trackers, ad networks,
+            or advertising cookies.
+          </li>
+          <li>
+            <strong>External shops and links:</strong> marketplace search links and e-waste recycling
+            links open third-party websites that have their own privacy practices.
+          </li>
+        </ul>
+      </section>
+
+      <section className="trust-section">
+        <h2>How long data is kept</h2>
+        <ul className="trust-list">
+          <li>
+            <strong>Listings and linked messages:</strong> automatically removed within a day after 30
+            days of posting, or 7 days after a listing is closed, whichever comes first. Closing a
+            listing removes its photo immediately.
+          </li>
+          <li>
+            <strong>Reports:</strong> removed after 30 days, or when the reported listing or
+            conversation is deleted.
+          </li>
+          <li>
+            <strong>Confirmed handoffs:</strong> a minimal record (listing ID and timestamp) is kept for
+            up to 90 days.
+          </li>
+          <li>
+            <strong>Support messages:</strong> kept privately for the operator for up to 30 days.
+          </li>
+          <li>
+            <strong>Rate-limit counters:</strong> expire automatically after their short window.
+          </li>
+        </ul>
+      </section>
+
+      <section className="trust-section">
+        <h2>Deleting your data &amp; contact</h2>
+        <p>
+          You can delete your current guest data directly from{' '}
+          <a href="#/delete" className="trust-inline">
+            Delete data
+          </a>
+          . If you lost your guest key, we cannot automatically verify ownership of an old guest
+          identity; you can still reach the operator via the{' '}
+          <a href="#/support" className="trust-inline">
+            Support form
+          </a>
+          .
+        </p>
+      </section>
+    </>
+  )
+}
+
+function Terms() {
+  return (
+    <>
+      <div className="trust-head">
+        <h1>Terms &amp; community rules</h1>
+        <span className="trust-meta">Updated {UPDATED}</span>
+        <p className="trust-lead">
+          RePart is a community tool for Singapore makers to plan projects, salvage reusable parts, and
+          give away spare hardware for free. By posting or messaging on the exchange, you agree to
+          follow these practical rules.
+        </p>
+      </div>
+
+      <section className="trust-section">
+        <h2>Free hardware sharing only</h2>
+        <ul className="trust-list">
+          <li>
+            <strong>No selling or payments:</strong> all offers on RePart must be free. Never ask for or
+            send payment, deposits, or delivery fees.
+          </li>
+          <li>
+            <strong>No spam or commercial ads:</strong> keep posts focused on genuine spare parts,
+            devices for salvage, and maker wishlists.
+          </li>
+        </ul>
+      </section>
+
+      <section className="trust-section">
+        <h2>Keep personal details private</h2>
+        <p>
+          Do not post phone numbers, email addresses, home or unit numbers, or external links in public
+          listings, photos, or chat. Use a general Singapore area (such as an MRT area) and arrange
+          pickup inside RePart chat.
+        </p>
+      </section>
+
+      <section className="trust-section">
+        <h2>Meet safely and check hardware yourself</h2>
+        <ul className="trust-list">
+          <li>
+            <strong>Public handoffs:</strong> meet at a well-lit, supervised public spot (like an MRT
+            station concourse or community centre). If you are under 18, involve a trusted adult.
+          </li>
+          <li>
+            <strong>Inspect before use:</strong> RePart does not inspect, test, or vouch for any
+            hardware. Check parts, voltages, mains wiring, and batteries (especially lithium cells)
+            yourself before powering anything on.
+          </li>
+          <li>
+            <strong>Guides and external shops:</strong> project photos show example builds, and salvage
+            guides only describe parts you might find inside a device. External shop links go to
+            third-party sites whose prices and stock can change.
+          </li>
+        </ul>
+      </section>
+
+      <section className="trust-section">
+        <h2>What is not allowed</h2>
+        <p>
+          Do not post unsafe, illegal, hazardous, or stolen items, or harass other makers. You can
+          report listings or chats and block someone in chat at any time. Moderators may remove reported
+          listings or conversations to keep the exchange safe.
+        </p>
+      </section>
+
+      <section className="trust-section">
+        <h2>As-is service</h2>
+        <p>
+          RePart is provided as-is without warranties or guarantees of uptime, availability, or pickup
+          outcomes. You are responsible for backing up your guest access key if you want to keep access
+          across devices. For questions or to flag a problem, use the{' '}
+          <a href="#/support" className="trust-inline">
+            Support form
+          </a>
+          .
+        </p>
+      </section>
+    </>
+  )
+}
+
+function Support() {
+  const [message, setMessage] = useState('')
+  const [email, setEmail] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [refId, setRefId] = useState('')
+
+  const trimmed = message.trim()
+  const trimmedEmail = email.trim()
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault()
+    setError('')
+    if (trimmed.length < 10) {
+      setError('Please write at least 10 characters so we know how to help.')
+      return
+    }
+    if (trimmed.length > 2000) {
+      setError('Please keep your message under 2,000 characters.')
+      return
+    }
+    if (trimmedEmail) {
+      if (trimmedEmail.length > 254 || !EMAIL_RE.test(trimmedEmail)) {
+        setError('Enter a valid email address, or leave the email field blank.')
+        return
+      }
+    }
+    setBusy(true)
+    try {
+      const payload: { message: string; email?: string } = { message: trimmed }
+      if (trimmedEmail) payload.email = trimmedEmail
+      const res = await api<{ id: string }>('support', payload)
+      setRefId(res.id)
+      setMessage('')
+      setEmail('')
+    } catch (err) {
+      setError(labelOf(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <div className="trust-head">
+        <h1>Support</h1>
+        <span className="trust-meta">Updated {UPDATED}</span>
+        <p className="trust-lead">
+          Send a private note to the RePart operator about a bug, safety concern, or question.
+        </p>
+      </div>
+
+      <div className="trust-notice">
+        <Shield />
+        <span>
+          Messages go privately to the operator and are kept for up to 30 days. We cannot promise a
+          reply or response time. Never paste your private guest access key here.
+        </span>
+      </div>
+
+      <section className="trust-section">
+        {refId ? (
+          <div className="trust-card" role="status">
+            <div className="horizontal">
+              <CheckCircle2 size={20} color="var(--green)" />
+              <strong>Support message received</strong>
+            </div>
+            <p>Keep this reference if you need to follow up:</p>
+            <code className="trust-ref">{refId}</code>
+            <p>
+              Your message is stored privately for up to 30 days. There is no guarantee of a response.
+            </p>
+            <div className="trust-actions">
+              <button type="button" className="outline" onClick={() => setRefId('')}>
+                Send another message
+              </button>
+              <a href="#/" className="text">
+                Back to projects
+              </a>
+            </div>
+          </div>
+        ) : (
+          <form className="stack" onSubmit={onSubmit} noValidate>
+            {error && (
+              <div className="error" role="alert">
+                {error}
+              </div>
+            )}
+            <label>
+              How can we help?
+              <textarea
+                required
+                minLength={10}
+                maxLength={2000}
+                rows={5}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Describe the issue, listing title, or question…"
+                disabled={busy}
+              />
+              <span className="trust-field-hint">
+                <span>10 to 2,000 characters. Do not include your guest key.</span>
+                <span>{trimmed.length}/2000</span>
+              </span>
+            </label>
+            <label>
+              Email (optional)
+              <input
+                type="email"
+                maxLength={254}
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Optional — only if you want to leave a contact"
+                disabled={busy}
+              />
+            </label>
+            <div className="trust-actions">
+              <button type="submit" className="primary" disabled={busy || trimmed.length < 10}>
+                <Send />
+                {busy ? 'Sending…' : 'Send support message'}
+              </button>
+            </div>
+          </form>
+        )}
+      </section>
+
+      <section className="trust-section">
+        <h2>Lost your guest key?</h2>
+        <p>
+          If you still have access on this device, you can delete your data immediately on the{' '}
+          <a href="#/delete" className="trust-inline">
+            Delete data
+          </a>{' '}
+          page. If you lost your guest key, you can describe the old listing here, but we cannot
+          automatically verify that you are the original poster.
+        </p>
+      </section>
+    </>
+  )
+}
+
+function DeleteData() {
+  const [confirmText, setConfirmText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const ready = confirmText.trim() === 'DELETE'
+
+  async function onDelete(e: FormEvent) {
+    e.preventDefault()
+    if (!ready || busy) return
+    setError('')
+    setBusy(true)
+    const currentKey = token()
+    try {
+      await api('deleteGuest', { confirm: 'DELETE' })
+      clearGuestStorage(currentKey)
+      location.hash = '#/'
+      location.reload()
+    } catch (err) {
+      setError(labelOf(err))
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <div className="trust-head">
+        <h1>Delete guest data</h1>
+        <span className="trust-meta">Updated {UPDATED}</span>
+        <p className="trust-lead">
+          Permanently remove the exchange data tied to your current guest key and clear this guest’s
+          local data from this device.
+        </p>
+      </div>
+
+      <section className="trust-section">
+        <h2>What gets deleted</h2>
+        <ul className="trust-list">
+          <li>
+            <strong>Listings &amp; photos:</strong> all active and closed offers and wishlists created
+            with this guest key, including uploaded photos.
+          </li>
+          <li>
+            <strong>Message threads:</strong> all conversations you are part of, including the other
+            participants’ copies.
+          </li>
+          <li>
+            <strong>Reports, blocks, and support tickets:</strong> records associated with your guest
+            identity.
+          </li>
+          <li>
+            <strong>This device’s local data:</strong> saved projects, parts lists, and price links for
+            this guest only, your guest access key, and your terms consent. RePart will then reload to
+            the home screen with a fresh guest identity.
+          </li>
+        </ul>
+      </section>
+
+      <section className="trust-section">
+        <div className="trust-danger-box">
+          <h2>Delete current guest permanently</h2>
+          <div className="trust-notice trust-warn">
+            <AlertTriangle />
+            <span>
+              This cannot be undone. No password or login is required — your current guest key in this
+              browser or app authorizes the deletion.
+            </span>
+          </div>
+          {error && (
+            <div className="error" role="alert">
+              {error}
+            </div>
+          )}
+          <form className="stack" onSubmit={onDelete}>
+            <label>
+              Type DELETE to confirm
+              <input
+                type="text"
+                autoComplete="off"
+                spellCheck={false}
+                value={confirmText}
+                onChange={(e) => setConfirmText(e.target.value)}
+                placeholder="DELETE"
+                disabled={busy}
+              />
+            </label>
+            <div className="trust-actions">
+              <button type="submit" className="trust-danger-btn" disabled={!ready || busy}>
+                <Trash2 />
+                {busy ? 'Deleting…' : 'Delete my guest data'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section className="trust-section">
+        <h2>Lost your guest key or using another device?</h2>
+        <p>
+          If you backed up your key, you can restore it first using Guest access below and then return
+          here to delete it.
+        </p>
+        <div className="trust-actions">
+          <Access />
+        </div>
+        <p style={{ marginTop: 12 }}>
+          If you no longer have your guest key, RePart cannot automatically verify that you own an old
+          guest identity. You can contact the operator via the{' '}
+          <a href="#/support" className="trust-inline">
+            Support form
+          </a>{' '}
+          with details of the listing, though manual removal is not guaranteed without verification.
+        </p>
+      </section>
+    </>
+  )
+}

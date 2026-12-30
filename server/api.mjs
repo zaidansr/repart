@@ -1,0 +1,82 @@
+import { legacyOrigin } from '../shared/rules.mjs'
+const allowedOrigins = new Set([legacyOrigin, 'https://localhost', 'capacitor://localhost'])
+const enc = new TextEncoder()
+async function hash(text) {
+  const bytes = await crypto.subtle.digest('SHA-256', enc.encode(text))
+  return Array.from(new Uint8Array(bytes), (x) => x.toString(16).padStart(2, '0')).join('')
+}
+function common(origin) {
+  return {
+    ...(origin ? { 'Access-Control-Allow-Origin': origin } : {}),
+    'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Cache-Control': 'no-store',
+    Vary: 'Origin',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  }
+}
+export async function api(req, env) {
+  const origin = req.headers.get('Origin') || ''
+  const path = new URL(req.url).pathname
+  const auth = req.headers.get('Authorization') || ''
+  const authorized =
+    Boolean(env.REPART_MODERATOR) &&
+    (await hash(auth)) === (await hash('Bearer ' + env.REPART_MODERATOR))
+  const isLocal = env.LOCAL_ONLY === 'true'
+  const local = isLocal && /^http:\/\/(?:localhost|127\.0\.0\.1):(?:8000|5190|5191|4173)$/.test(origin)
+  const publicGet =
+    req.method === 'GET' && (path === '/v2/health' || /^\/v2\/photos\/[a-f0-9-]{36}$/.test(path))
+  if (!allowedOrigins.has(origin) && !local && !(!origin && (authorized || publicGet)))
+    return new Response(null, { status: 403 })
+  const headers = common(origin)
+  const send = (value, status = 200) => Response.json(value, { headers, status })
+  const fail = (error, status) => send({ error }, status)
+  if (req.method === 'OPTIONS') return send({})
+  if (path === '/v2/health') return send({ version: 2 })
+  const board = env.BOARD.getByName('public')
+  if (req.method === 'GET') {
+    if (path === '/') return send(await board.list())
+    if (/^\/v2\/photos\/[a-f0-9-]{36}$/.test(path)) {
+      const bytes = await board.image(path.split('/').pop())
+      return bytes
+        ? new Response(bytes, {
+            headers: {
+              ...headers,
+              'Content-Type': 'image/jpeg',
+              'Cross-Origin-Resource-Policy': 'cross-origin',
+            },
+          })
+        : fail('Photo not found.', 404)
+    }
+    return fail('Unknown path.', 404)
+  }
+  if (req.method !== 'POST' || !['/', '/v2'].includes(path)) return fail('Unknown request.', 405)
+  if (req.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json')
+    return fail('Use JSON.', 415)
+  const maxBytes = path === '/' ? 4096 : 360000
+  const cl = req.headers.get('Content-Length')
+  if (cl !== null && (!/^\d+$/.test(cl) || Number(cl) > maxBytes))
+    return fail('Choose a smaller photo.', 413)
+  const text = await req.text()
+  if (enc.encode(text).byteLength > maxBytes) return fail('Choose a smaller photo.', 413)
+  let input
+  try {
+    input = JSON.parse(text)
+  } catch {
+    return fail('Invalid JSON.', 400)
+  }
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return fail('Invalid request.', 400)
+  const ip = req.headers.get('CF-Connecting-IP') || 'local'
+  const network = await hash(Math.floor(Date.now() / 86400000) + '|' + ip)
+  if (path === '/') {
+    const result = await board.write(input, network)
+    return send(result, result.status || 200)
+  }
+  const raw = auth.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
+  const identity = raw ? await hash('repart-v2/' + raw) : ''
+  if (input.action === 'admin' && !authorized) return fail('Access denied.', 403)
+  const outcome = await board.handle({ input, identity, network, admin: !!authorized, local: isLocal })
+  return outcome.status ? fail(outcome.error, outcome.status) : send(outcome.result)
+}

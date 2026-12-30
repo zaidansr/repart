@@ -1,0 +1,145 @@
+RePart project photos
+weather — Kota Morishita (kotamorishi) — MIT License
+https://github.com/kotamorishi/weather-crow5.7
+https://github.com/kotamorishi/weather-crow5.7/blob/main/LICENSE
+
+plant — Lev (Levon24) — MIT License
+https://github.com/Levon24/ch32-auto-watering
+https://github.com/Levon24/ch32-auto-watering/blob/master/LICENSE
+
+clock — Noah Williamsson (noahwilliamsson) — MIT License
+https://github.com/noahwilliamsson/lamatrix
+https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE
+
+speaker — pockethifi — CC BY 2.0
+https://www.flickr.com/photos/31667440@N04/51994026883
+https://creativecommons.org/licenses/by/2.0/
+
+synth — Doctor Popular — CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+fan — Dmytro — CC BY 4.0
+https://www.printables.com/model/72449-120mm-desk-fan
+https://creativecommons.org/licenses/by/4.0/
+
+server — Gareth Halfacree — CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Nextcloud_Box_(30968328210).png
+https://creativecommons.org/licenses/by-sa/2.0/
+
+arcade — Xeoteam2 — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Arcade_bartop.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+keypad — Adafruit Industries / Kattni Rembor — CC BY-SA 3.0
+https://learn.adafruit.com/assets/103261
+https://creativecommons.org/licenses/by-sa/3.0/
+
+arm — Nicolò Bertuccioli — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Braccio_robotico_con_Arduino_01.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+rover — Marcmccomb — CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Line_follower.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+plotter — Daniel (DAguirreAg) — MIT
+https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg
+https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENSE
+
+Converted to WebP and resized, displayed cropped in thumbnails. Each photo remains under the licence shown above.
+
+weather — https://github.com/kotamorishi/weather-crow5.7
+MIT License
+
+Copyright (c) 2025 Kota Morishita
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+plant — https://github.com/Levon24/ch32-auto-watering
+MIT License
+
+Copyright (c) 2025 Lev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+clock — https://github.com/noahwilliamsson/lamatrix
+The MIT License (MIT)
+
+Copyright (c) 2018
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+plotter — https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg
+MIT License
+
+Copyright (c) 2019 Daniel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

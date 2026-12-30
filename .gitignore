@@ -3,3 +3,24 @@
 .env*
 node_modules/
 *Participant Perks.pdf
+dist/
+.env
+.env.*
+*.log
+playwright-report/
+test-results/
+.impeccable/review/
+.impeccable/assets/
+.impeccable/brief.txt
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/reference/
+.impeccable/config.local.json
+dist-native/
+*.aab
+*.apk
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.ipa

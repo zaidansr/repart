@@ -1,0 +1,150 @@
+{
+  "uno": [
+    {
+      "title": "Uno robotics kit with motors and sensors",
+      "url": "https://www.carousell.sg/p/arduino-uno-robot-diy-starter-kit-with-motors-and-sensors-1480934137/"
+    },
+    {
+      "title": "Cytron Maker Uno compatible board",
+      "url": "https://www.carousell.sg/p/cytron-maker-uno-rev1-1-arduino-compatible-board-1477818788/"
+    },
+    {
+      "title": "Uno R3 development board",
+      "url": "https://www.carousell.sg/p/arduino-uno-r3-development-board-1480967516/"
+    }
+  ],
+  "servo": [
+    {
+      "title": "Micro hobby servos · check the rotation type",
+      "url": "https://www.carousell.sg/p/ready-stock-sg90-mg90-sg92r-micro-digital-servo-9g-2-5kg-180-360-degree-for-rc-arduino-iot-optional-plastic-gear-metal-gear-1158541238/"
+    },
+    {
+      "title": "Tower Pro servo · confirm the exact model",
+      "url": "https://www.carousell.sg/p/tower-pro-mg996r-servo-1014520413/"
+    }
+  ],
+  "switch": [
+    {
+      "title": "Cherry MX Red switches",
+      "url": "https://www.carousell.sg/p/cherry-mx-red-mechanical-keyboard-switches-1119815004/"
+    }
+  ],
+  "fan": [
+    {
+      "title": "Arctic P12 120 mm fan",
+      "url": "https://www.carousell.sg/p/arctic-p12-pwm-pst-120mm-case-fan-1453731915/"
+    }
+  ],
+  "ssd": [
+    {
+      "title": "Samsung T7 external SSD · 500 GB",
+      "url": "https://www.carousell.sg/p/samsung-t7-500gb-external-ssd-solid-state-drive-1464486622/"
+    }
+  ],
+  "wires": [
+    {
+      "title": "Jumper wire assortment",
+      "url": "https://www.carousell.sg/p/assorted-jumper-wires-for-electronics-projects-1464291466/"
+    },
+    {
+      "title": "MB102 breadboard kit with wires",
+      "url": "https://www.carousell.sg/p/ready-stock-diy-pack-mb-102-mb102-solderless-breadboard-power-supply-jumper-cable-kits-1158541438/"
+    }
+  ],
+  "board": [
+    {
+      "title": "MB102 breadboard kit",
+      "url": "https://www.carousell.sg/p/ready-stock-diy-pack-mb-102-mb102-solderless-breadboard-power-supply-jumper-cable-kits-1158541438/"
+    }
+  ],
+  "humidity": [
+    {
+      "title": "DHT11 sensor pack · alternative to DHT22",
+      "url": "https://www.carousell.sg/p/dht11-temperature-humidity-sensor-module-sen-tem-020-pack-of-5-1458061453/"
+    }
+  ],
+  "oled": [
+    {
+      "title": "SSD1309 128 × 64 OLED · check library support",
+      "url": "https://www.carousell.sg/p/1-54-oled-display-module-blue-i2c-128x64-ssd1309-driver-1455992488/"
+    }
+  ],
+  "sd": [
+    {
+      "title": "MakerDisk 32 GB microSD",
+      "url": "https://www.carousell.sg/p/makerdisk-32gb-microsd-card-raspberry-pi-approved-1473206881/"
+    }
+  ],
+  "esp": [
+    {
+      "title": "ESP32 board with CP2102",
+      "url": "https://www.carousell.sg/p/esp32-development-board-cp2102-1476809927/"
+    },
+    {
+      "title": "ESP32 Wi-Fi development board",
+      "url": "https://www.carousell.sg/p/esp-32-development-board-wifi-bluetooth-module-1451698731/"
+    }
+  ],
+  "dc": [
+    {
+      "title": "Set of four yellow gear motors",
+      "url": "https://www.carousell.sg/p/yellow-dc-gear-motor-4-pcs-with-connector-cable-1479933484/"
+    },
+    {
+      "title": "Rover chassis with wheels and motors",
+      "url": "https://www.carousell.sg/p/robot-chassis-with-wheels-and-motors-1435644193/"
+    }
+  ],
+  "base": [
+    {
+      "title": "Robot chassis and wheels",
+      "url": "https://www.carousell.sg/p/robot-chassis-with-wheels-and-motors-1435644193/"
+    }
+  ],
+  "wheel": [
+    {
+      "title": "Wheels with robot chassis",
+      "url": "https://www.carousell.sg/p/robot-chassis-with-wheels-and-motors-1435644193/"
+    }
+  ],
+  "stepper": [
+    {
+      "title": "DVD drive · possible carriage source",
+      "url": "https://www.carousell.sg/p/slim-internal-dvd-rw-optical-drive-%E2%80%93-sata-%E2%80%93-dell-desktop-pc-1477155785/"
+    }
+  ],
+  "pi-power": [
+    {
+      "title": "Pi power supply · check connector",
+      "url": "https://www.carousell.sg/p/official-raspberry-pi-charger-1459996484/"
+    }
+  ],
+  "pi": [
+    {
+      "title": "Raspberry Pi 4 Model B",
+      "url": "https://www.carousell.sg/p/raspberry-pi-4-model-b-1480708684/"
+    },
+    {
+      "title": "Raspberry Pi 4 Model B · 4 GB",
+      "url": "https://www.carousell.sg/p/raspberry-pi-4-model-b-4gb-ram-1481166923/"
+    }
+  ],
+  "pico": [
+    {
+      "title": "RP2040 Pico board · USB-C",
+      "url": "https://www.carousell.sg/p/raspberry-pi-pico-rp2040-16mb-usb-c-1462379751/"
+    }
+  ],
+  "pwm": [
+    {
+      "title": "16-channel PWM controller shield",
+      "url": "https://www.carousell.sg/p/sg-stock-16-channel-pwm-servo-driver-controller-shield-module-uno-mega-leonardo-arduinos-1297351794/"
+    }
+  ],
+  "dual": [
+    {
+      "title": "TB6612FNG motor driver",
+      "url": "https://www.carousell.sg/p/tb6612fng-dc-motor-driver-module-1172863405/"
+    }
+  ]
+}

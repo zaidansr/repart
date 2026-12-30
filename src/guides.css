@@ -1,0 +1,144 @@
+.guides-header {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.guides-header p {
+  margin: 10px 0 0;
+  max-width: 62ch;
+}
+.guides-search-wrap {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+}
+.guides-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #aabbb4;
+  border-radius: 12px;
+  padding: 4px 8px 4px 14px;
+  color: var(--muted);
+}
+.guides-search:focus-within {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+  border-color: var(--green);
+}
+.guides-search input {
+  border: 0;
+  outline: 0;
+  padding: 8px 0;
+  min-height: 40px;
+  flex: 1;
+  color: var(--ink);
+}
+.guides-clear {
+  width: 34px;
+  min-height: 34px;
+}
+.guides-count {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.guides-card .guides-finds {
+  margin: 0 0 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.guides-overview h1 {
+  margin-bottom: 10px;
+}
+.guides-stats {
+  margin-bottom: 20px;
+}
+.guides-safety {
+  background: #fff8eb;
+  border: 1px solid #f0d7a8;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.guides-safety-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a4f08;
+  margin-bottom: 8px;
+}
+.guides-safety-head h2 {
+  font-size: 1.05rem;
+  color: inherit;
+}
+.guides-safety p {
+  margin: 0;
+  color: #4e3a1c;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.guides-safety .guides-safety-tip {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: #6e5227;
+}
+.guides-ref {
+  display: inline-flex;
+  width: fit-content;
+}
+.guides-section-head p {
+  margin: 6px 0 12px;
+}
+.guides-part h3 {
+  margin-bottom: 4px;
+}
+.guides-part p {
+  margin: 0 0 12px;
+}
+.guides-part-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.guides-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--pale);
+  color: var(--dark);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.guides-pill:hover {
+  background: #d7f1e5;
+  color: var(--dark);
+  text-decoration: none;
+}
+.guides-projects {
+  margin-top: 34px;
+}
+.guides-project-row {
+  gap: 14px;
+}
+.guides-project-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+@media (max-width: 650px) {
+  .guides-header {
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .guides-safety {
+    padding: 14px;
+  }
+  .guides-projects {
+    margin-top: 26px;
+  }
+}

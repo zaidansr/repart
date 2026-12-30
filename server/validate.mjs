@@ -1,0 +1,141 @@
+import { areas, conditions, categories, contactInfo, projectIds, maxLines } from '../shared/rules.mjs'
+export class Problem extends Error {
+  constructor(status, message) {
+    super(message)
+    this.status = status
+  }
+}
+export function insist(value, status = 400, message = 'Check the details and try again.') {
+  if (!value) throw new Problem(status, message)
+}
+export function choose(value, options) {
+  insist(options.includes(value))
+  return value
+}
+const control = /[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g
+const emailPattern = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/
+export function clean(value, max, min = 1) {
+  insist(typeof value === 'string')
+  const s = value.replace(control, '').trim()
+  insist(s.length >= min && s.length <= max, 400, 'Check the length of your text.')
+  insist(
+    !contactInfo(s),
+    400,
+    'Remove phone numbers, email, unit numbers and links. Arrange pickup in RePart.',
+  )
+  return s
+}
+export function support(input) {
+  insist(typeof input.message === 'string', 400, 'Check the length of your message.')
+  const message = input.message.replace(control, '').trim()
+  insist(message.length >= 10 && message.length <= 2000, 400, 'Message must be 10 to 2000 characters.')
+  let email = null
+  if (input.email !== undefined && input.email !== null && input.email !== '') {
+    insist(typeof input.email === 'string', 400, 'Enter a valid email address.')
+    const trimmed = input.email.replace(control, '').trim()
+    if (trimmed) {
+      insist(trimmed.length <= 254 && emailPattern.test(trimmed), 400, 'Enter a valid email address.')
+      email = trimmed
+    }
+  }
+  return { message, email }
+}
+export function listing(input) {
+  const kind = choose(input.kind, ['offer', 'wish'])
+  const parts = []
+  if (kind === 'wish') {
+    insist(
+      Array.isArray(input.parts) && input.parts.length > 0 && input.parts.length <= maxLines,
+      400,
+      'Include at least one missing part.',
+    )
+    for (const line of input.parts) {
+      insist(line && Number.isInteger(line.qty) && line.qty > 0 && line.qty <= 999)
+      const name = clean(line.name, 70)
+      insist(
+        !parts.some((p) => p.name.toLowerCase() === name.toLowerCase()),
+        400,
+        'Combine duplicate parts using the quantity field.',
+      )
+      parts.push({ name, qty: line.qty })
+    }
+  }
+  let quantity = 1
+  if (kind === 'offer' && input.quantity !== undefined) {
+    insist(Number.isInteger(input.quantity) && input.quantity > 0 && input.quantity <= 999)
+    quantity = input.quantity
+  }
+  return {
+    kind,
+    title: clean(input.title, 80, 2),
+    area: choose(input.area, areas),
+    description: clean(input.description, 600, 0),
+    template: kind === 'wish' && input.template ? choose(input.template, projectIds) : null,
+    parts,
+    category: kind === 'offer' ? choose(input.category, categories) : null,
+    condition: kind === 'offer' ? choose(input.condition, conditions) : null,
+    quantity,
+  }
+}
+// Accept only small baseline JPEGs produced by the photo form. Strip EXIF,
+// ICC profiles, thumbnails and comments; reject arbitrary trailing data.
+export function photo(value) {
+  if (!value) return null
+  insist(typeof value === 'string', 400, 'Choose a different photo.')
+  insist(value.length <= 340000, 413, 'Use a smaller photo.')
+  let bytes
+  try {
+    bytes = Uint8Array.from(atob(value), (c) => c.charCodeAt(0))
+  } catch {
+    throw new Problem(400, 'Choose a different photo.')
+  }
+  const check = (ok) => insist(ok, 400, 'Choose a different photo.')
+  check(
+    bytes.length >= 4 &&
+      bytes[0] === 255 &&
+      bytes[1] === 216 &&
+      bytes.at(-2) === 255 &&
+      bytes.at(-1) === 217,
+  )
+  const chunks = [bytes.subarray(0, 2)]
+  let i = 2,
+    sized = false,
+    total = 2
+  while (i < bytes.length - 2) {
+    check(bytes[i] === 255)
+    const marker = bytes[i + 1],
+      n = bytes[i + 2] * 256 + bytes[i + 3]
+    check(n >= 2 && i + 2 + n <= bytes.length - 2)
+    if (marker === 0xda) {
+      check(sized)
+      for (let j = i + 2 + n; j < bytes.length - 2; j++) {
+        if (bytes[j] === 255) check(bytes[j + 1] === 0 || (bytes[j + 1] >= 208 && bytes[j + 1] <= 215))
+      }
+      const tail = bytes.subarray(i)
+      chunks.push(tail)
+      total += tail.length
+      const out = new Uint8Array(total)
+      let offset = 0
+      for (const c of chunks) {
+        out.set(c, offset)
+        offset += c.length
+      }
+      return out.buffer
+    }
+    if (marker === 0xc0) {
+      const h = bytes[i + 5] * 256 + bytes[i + 6],
+        w = bytes[i + 7] * 256 + bytes[i + 8]
+      check(!sized && n >= 8 && w > 0 && h > 0 && w <= 1280 && h <= 1280)
+      sized = true
+      chunks.push(bytes.subarray(i, i + 2 + n))
+      total += 2 + n
+    } else if ((marker === 0xe0 && n === 16) || [0xdb, 0xc4, 0xdd].includes(marker)) {
+      chunks.push(bytes.subarray(i, i + 2 + n))
+      total += 2 + n
+    } else if ((marker >= 0xe0 && marker <= 0xef) || marker === 0xfe) {
+      // Strip APP0 thumbnails, APP1-APP15 (EXIF, ICC_PROFILE, Adobe) and COM metadata
+    } else check(false)
+    i += n + 2
+  }
+  throw new Problem(400, 'The photo is incomplete.')
+}

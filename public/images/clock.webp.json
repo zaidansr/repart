@@ -1,0 +1,8 @@
+{
+  "origin": "https://raw.githubusercontent.com/noahwilliamsson/lamatrix/master/docs/lamatrix.jpg",
+  "author": "Noah Williamsson (noahwilliamsson)",
+  "source": "https://github.com/noahwilliamsson/lamatrix",
+  "license": "MIT License",
+  "link": "https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE",
+  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+}

@@ -1,0 +1,303 @@
+import { useEffect, useState } from 'react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Compass,
+  Gift,
+  KeyRound,
+  Plus,
+  Search,
+  ShieldCheck,
+  Wrench,
+  X,
+} from 'lucide-react'
+import { go, img } from './model'
+import { Modal } from './ui'
+import './onboarding.css'
+
+const STORAGE_KEY = 'repart-onboard-dismissed'
+
+type RoleId = 'build' | 'give' | 'salvage'
+
+function readDismissed(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function writeDismissed() {
+  try {
+    localStorage.setItem(STORAGE_KEY, '1')
+  } catch {}
+}
+
+export default function Onboarding({ start }: { start: () => void }) {
+  const [dismissed, setDismissed] = useState(readDismissed)
+  const [open, setOpen] = useState(false)
+  const [role, setRole] = useState<RoleId | null>(null)
+
+  useEffect(() => {
+    const onReopen = () => {
+      setRole(null)
+      setOpen(true)
+    }
+    window.addEventListener('repart-onboard', onReopen)
+    return () => window.removeEventListener('repart-onboard', onReopen)
+  }, [])
+
+  function dismissStrip() {
+    setDismissed(true)
+    writeDismissed()
+  }
+
+  function closeModal() {
+    setOpen(false)
+    setRole(null)
+    dismissStrip()
+  }
+
+  function navigate(path: string) {
+    closeModal()
+    go(path)
+  }
+
+  function startCustom() {
+    closeModal()
+    start()
+  }
+
+  const roles: {
+    id: RoleId
+    title: string
+    desc: string
+    photo: string
+    alt: string
+    Icon: typeof Wrench
+  }[] = [
+    {
+      id: 'build',
+      title: 'Build a project',
+      desc: 'Plan parts from a template or start a custom list.',
+      photo: 'arm',
+      alt: 'Robotic arm electronics project',
+      Icon: Wrench,
+    },
+    {
+      id: 'give',
+      title: 'Give spare hardware',
+      desc: 'Pass working or broken gear to Singapore makers.',
+      photo: 'computer',
+      alt: 'Desktop computer with reusable parts',
+      Icon: Gift,
+    },
+    {
+      id: 'salvage',
+      title: 'Identify parts in a device',
+      desc: 'See what motors, sensors and boards hide inside old gear.',
+      photo: 'printer',
+      alt: 'Printer hardware for part salvage',
+      Icon: Search,
+    },
+  ]
+
+  const details: Record<
+    RoleId,
+    {
+      heading: string
+      photo: string
+      alt: string
+      steps: string[]
+      primaryLabel: string
+      onPrimary: () => void
+      secondaryLabel: string
+      onSecondary: () => void
+      linkLabel: string
+      linkPath: string
+    }
+  > = {
+    build: {
+      heading: 'Plan your first build',
+      photo: 'arm',
+      alt: 'Robotic arm electronics project',
+      steps: [
+        'Pick a project or start your own parts list.',
+        'Tick what you have. Choose Find to compare salvage options, free offers and shop prices.',
+        'Share a wishlist of only the missing parts. Replies go to your Inbox.',
+      ],
+      primaryLabel: 'Open robotic arm plan',
+      onPrimary: () => navigate('plan/arm'),
+      secondaryLabel: 'Start custom project',
+      onSecondary: startCustom,
+      linkLabel: 'Browse the Exchange',
+      linkPath: 'exchange',
+    },
+    give: {
+      heading: 'Give spare hardware locally',
+      photo: 'computer',
+      alt: 'Desktop computer with reusable parts',
+      steps: [
+        'Add a photo, condition and general pickup area.',
+        'Choose who can collect in your Inbox. Reserve the offer for that person.',
+        'Meet in a supervised public place. Close the listing after pickup.',
+      ],
+      primaryLabel: 'Post spare hardware',
+      onPrimary: () => navigate('give'),
+      secondaryLabel: 'Browse the Exchange',
+      onSecondary: () => navigate('exchange'),
+      linkLabel: 'Open Inbox & Guest access',
+      linkPath: 'inbox',
+    },
+    salvage: {
+      heading: 'Find parts inside old gear',
+      photo: 'printer',
+      alt: 'Printer hardware for part salvage',
+      steps: [
+        'Look up an old printer, speaker, scanner or PC in the Salvage guide.',
+        'Follow any listed part straight into projects that can reuse it.',
+        'Offer leftovers on the Exchange. Leave hazardous or sealed equipment to professionals.',
+      ],
+      primaryLabel: 'Open Salvage guide',
+      onPrimary: () => navigate('guides'),
+      secondaryLabel: 'Try robotic arm plan',
+      onSecondary: () => navigate('plan/arm'),
+      linkLabel: 'Browse Exchange',
+      linkPath: 'exchange',
+    },
+  }
+
+  const active = role ? details[role] : null
+
+  return (
+    <>
+      {!dismissed && (
+        <section className="wrap onboard-wrap" aria-label="Welcome to RePart">
+          <div className="onboard-strip">
+            <p className="onboard-strip-copy">
+              <Compass size={18} aria-hidden="true" />
+              <span>
+                <b>New to RePart?</b>{' '}
+                <span className="onboard-note">
+                  See how to build or give away hardware without an account.
+                </span>
+              </span>
+            </p>
+            <div className="onboard-strip-actions">
+              <button
+                type="button"
+                className="primary"
+                onClick={() => {
+                  setRole(null)
+                  setOpen(true)
+                }}
+              >
+                Get started
+              </button>
+              <button
+                type="button"
+                className="icon"
+                aria-label="Dismiss welcome strip"
+                onClick={dismissStrip}
+              >
+                <X size={18} />
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {open && (
+        <Modal title={active ? active.heading : 'Welcome to RePart'} close={closeModal}>
+          <div className="onboard-dialog">
+            {!active ? (
+              <>
+                <p className="onboard-lead">
+                  What would you like to do? You can start without an account.
+                </p>
+                <div className="onboard-roles">
+                  {roles.map(({ id, title, desc, photo, alt, Icon }) => (
+                    <button key={id} type="button" className="onboard-role" onClick={() => setRole(id)}>
+                      <img className="onboard-role-img" src={img(photo)} alt={alt} />
+                      <span className="onboard-role-body">
+                        <span className="onboard-role-title">
+                          <Icon size={16} aria-hidden="true" />
+                          {title}
+                        </span>
+                        <span className="onboard-role-desc">{desc}</span>
+                      </span>
+                      <ArrowRight size={17} className="onboard-role-arrow" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+                <div className="onboard-footer">
+                  <button type="button" className="text" onClick={() => navigate('inbox')}>
+                    <KeyRound size={15} aria-hidden="true" />
+                    Inbox &amp; Guest key
+                  </button>
+                  <button type="button" className="onboard-skip" onClick={closeModal}>
+                    Skip for now
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="onboard-step-bar">
+                  <button type="button" className="onboard-back" onClick={() => setRole(null)}>
+                    <ArrowLeft size={16} aria-hidden="true" />
+                    Back
+                  </button>
+                  <span className="onboard-step-tag">Step 2 of 2</span>
+                </div>
+
+                <div className="onboard-banner">
+                  <img src={img(active.photo)} alt={active.alt} />
+                </div>
+
+                <ol className="onboard-steps">
+                  {active.steps.map((text, index) => (
+                    <li key={index}>
+                      <span className="onboard-step-num" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="onboard-privacy">
+                  <ShieldCheck size={17} aria-hidden="true" />
+                  <span>
+                    Back up your private key in Inbox → Guest access to keep your posts and replies.
+                    Never share it.
+                  </span>
+                </div>
+
+                <div className="onboard-actions">
+                  <button type="button" className="primary" onClick={active.onPrimary}>
+                    {active.primaryLabel}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="outline" onClick={active.onSecondary}>
+                    {role === 'build' && <Plus size={16} aria-hidden="true" />}
+                    {active.secondaryLabel}
+                  </button>
+                </div>
+
+                <div className="onboard-footer">
+                  <button type="button" className="text" onClick={() => navigate(active.linkPath)}>
+                    {active.linkLabel}
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="onboard-skip" onClick={closeModal}>
+                    Close
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </Modal>
+      )}
+    </>
+  )
+}

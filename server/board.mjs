@@ -1,0 +1,450 @@
+import { reasons, lifetime } from '../shared/rules.mjs'
+import { Problem, insist, choose, clean, photo, listing, support } from './validate.mjs'
+import { setup } from './schema.mjs'
+
+const day = 86400000
+const missing = 'This listing is closed, expired or unavailable.'
+export class Exchange {
+  constructor(ctx) {
+    this.store = ctx.storage
+    this.sql = ctx.storage.sql
+    setup(this.sql)
+  }
+  all(q, ...args) {
+    return this.sql.exec(q, ...args).toArray()
+  }
+  one(q, ...args) {
+    return this.all(q, ...args)[0]
+  }
+  run(q, ...args) {
+    return this.sql.exec(q, ...args).rowsWritten
+  }
+  cleanup(now) {
+    this.run('DELETE FROM listings WHERE created<=? OR closed<=?', now - lifetime, now - 7 * day)
+    this.run(
+      'DELETE FROM reports WHERE created<=? OR (target NOT IN (SELECT id FROM listings) AND target NOT IN (SELECT id FROM conversations))',
+      now - lifetime,
+    )
+    this.run('DELETE FROM throttles WHERE expires<=?', now)
+    this.run('DELETE FROM handoffs WHERE completed<=?', now - 90 * day)
+    this.run('DELETE FROM tickets WHERE created<=?', now - lifetime)
+  }
+  limit(key, max, duration = 60000) {
+    const now = Date.now()
+    const { n } = this.one(
+      `INSERT INTO throttles VALUES(?,1,?)
+    ON CONFLICT(bucket) DO UPDATE SET n=CASE WHEN expires<=? THEN 1 ELSE n+1 END,
+    expires=CASE WHEN expires<=? THEN excluded.expires ELSE expires END RETURNING n`,
+      key,
+      now + duration,
+      now,
+      now,
+    )
+    insist(n <= max, 429, 'Too many requests. Wait a little before trying again.')
+  }
+  dispatch({ input, identity, network, admin, local }) {
+    try {
+      const { action } = input
+      if (action === 'browse' || action === 'read') return { result: this.read(input, identity) }
+      if (action === 'admin' && admin) return { result: this.moderate(input) }
+      insist(identity, 401, 'Restore your access key or enable browser storage to continue.')
+      if (action === 'inbox') return { result: this.inbox(identity) }
+      if (action === 'thread') return { result: this.thread(input.id, identity) }
+      this.limit('net:' + network, local ? 1000 : 100)
+      this.limit('user:' + identity, local ? 350 : 35)
+      if (action === 'create') this.limit('new:' + network, local ? 500 : 25, 3600000)
+      if (action === 'report') this.limit('report:' + identity, local ? 100 : 10, 3600000)
+      if (action === 'support') this.limit('support:' + identity, local ? 50 : 5, 3600000)
+      const result = this.store.transactionSync(() => this.write(input, identity))
+      return { result }
+    } catch (e) {
+      if (e instanceof Problem) return { status: e.status, error: e.message }
+      throw e
+    }
+  }
+  photo(id) {
+    return this.one(
+      'SELECT jpeg FROM photos p JOIN listings l ON p.listing=l.id WHERE l.id=? AND closed IS NULL AND created>?',
+      id,
+      Date.now() - lifetime,
+    )?.jpeg
+  }
+  visible(l, me) {
+    const mine = l.owner === me
+    return {
+      id: l.id,
+      ...JSON.parse(l.data),
+      created: l.created,
+      updated: l.updated,
+      mine,
+      photo: !!l.image,
+      reserved: !!l.reserved,
+      closed: !!l.closed,
+      reservation: mine ? l.reserved : undefined,
+    }
+  }
+  read({ action, id, cursor }, me) {
+    const cutoff = Date.now() - lifetime
+    if (action === 'read') {
+      const l = this.one('SELECT * FROM listings WHERE id=? AND created>?', String(id), cutoff)
+      insist(l && (!l.closed || l.owner === me), 404, missing)
+      return this.visible(l, me)
+    }
+    const before = cursor?.created || Date.now() + 1
+    insist(Number.isSafeInteger(before))
+    const rows = this.all(
+      `SELECT * FROM listings WHERE closed IS NULL AND created>? AND (created<? OR (created=? AND id<?))
+    AND owner NOT IN (SELECT peer FROM blocks WHERE owner=?)
+    AND owner NOT IN (SELECT owner FROM blocks WHERE peer=?)
+    AND id NOT IN (SELECT target FROM reports WHERE reporter=?)
+    ORDER BY created DESC,id DESC LIMIT 61`,
+      cutoff,
+      before,
+      before,
+      String(cursor?.id || ''),
+      me,
+      me,
+      me,
+    )
+    return {
+      list: rows.slice(0, 60).map((l) => this.visible(l, me)),
+      cursor: rows.length > 60 ? { created: rows[59].created, id: rows[59].id } : null,
+    }
+  }
+  inbox(me) {
+    const cutoff = Date.now() - lifetime
+    const threads = this.all(
+      `SELECT c.*,l.data,l.closed,l.reserved,
+    (SELECT body FROM messages WHERE thread=c.id ORDER BY id DESC LIMIT 1) AS last,
+    (SELECT count(*) FROM messages WHERE thread=c.id AND sender<>? AND id>CASE WHEN c.owner=? THEN c.seenOwner ELSE c.seenPeer END) AS unread
+    FROM conversations c JOIN listings l ON l.id=c.listing
+    WHERE (c.peer=? OR c.owner=?) AND l.created>? ORDER BY c.changed DESC LIMIT 200`,
+      me,
+      me,
+      me,
+      me,
+      cutoff,
+    )
+    const posts = this.all(
+      'SELECT * FROM listings WHERE owner=? AND closed IS NULL AND created>? ORDER BY created DESC',
+      me,
+      cutoff,
+    )
+    return {
+      list: posts.map((l) => this.visible(l, me)),
+      threads: threads.map((t) => {
+        const { title, kind, template } = JSON.parse(t.data)
+        return {
+          id: t.id,
+          listing: t.listing,
+          title,
+          kind,
+          template,
+          at: t.changed,
+          last: t.last,
+          unread: t.unread,
+          mine: t.owner === me,
+          closed: !!t.closed,
+        }
+      }),
+    }
+  }
+  conversation(id, me) {
+    const thread = this.one(
+      'SELECT * FROM conversations WHERE id=? AND (peer=? OR owner=?)',
+      String(id),
+      me,
+      me,
+    )
+    insist(thread, 404, 'This conversation is unavailable.')
+    return thread
+  }
+  blocked(a, b) {
+    return !!this.one(
+      'SELECT 1 FROM blocks WHERE (owner=? AND peer=?) OR (owner=? AND peer=?)',
+      a,
+      b,
+      b,
+      a,
+    )
+  }
+  thread(id, me) {
+    const t = this.conversation(id, me)
+    const l = this.one(
+      'SELECT * FROM listings WHERE id=? AND created>?',
+      t.listing,
+      Date.now() - lifetime,
+    )
+    insist(l, 404, missing)
+    const messages = this.all('SELECT id,body,sent,sender FROM messages WHERE thread=? ORDER BY id', id)
+    const mine = me === l.owner
+    const latest = messages.at(-1)?.id || 0
+    if (latest > (mine ? t.seenOwner : t.seenPeer)) {
+      this.run(
+        'UPDATE conversations SET ' + (mine ? 'seenOwner' : 'seenPeer') + '=? WHERE id=?',
+        latest,
+        id,
+      )
+    }
+    return {
+      id,
+      listing: this.visible(l, me),
+      selected: l.reserved === id,
+      blocked: this.blocked(t.owner, t.peer),
+      blockedByMe: !!this.one(
+        'SELECT 1 FROM blocks WHERE owner=? AND peer=?',
+        me,
+        mine ? t.peer : t.owner,
+      ),
+      messages: messages.map((m) => ({ id: m.id, text: m.body, at: m.sent, mine: m.sender === me })),
+    }
+  }
+  write(d, me) {
+    const now = Date.now(),
+      id = String(d.id)
+    if (d.action === 'create' || d.action === 'edit') {
+      const data = listing(d),
+        edit = d.action === 'edit'
+      const old =
+        edit &&
+        this.one(
+          'SELECT * FROM listings WHERE owner=? AND id=? AND closed IS NULL AND created>?',
+          me,
+          id,
+          now - lifetime,
+        )
+      if (edit) {
+        insist(old, 403, 'Only the original poster can edit an open listing.')
+        insist(data.kind === JSON.parse(old.data).kind)
+        insist(old.updated === d.updated, 409, 'This listing has changed. Reload it before editing.')
+      } else {
+        insist(
+          this.one(
+            'SELECT count(*) AS n FROM listings WHERE owner=? AND closed IS NULL AND created>?',
+            me,
+            now - lifetime,
+          ).n < 25,
+          409,
+          'Close an old post first. You can have 25 active posts.',
+        )
+      }
+      const key = edit ? id : crypto.randomUUID()
+      const jpeg = data.kind === 'offer' ? photo(d.jpeg) : null
+      const image = jpeg ? 1 : edit && d.keepPhoto ? old.image : 0
+      if (edit) {
+        this.run(
+          'UPDATE listings SET updated=?,data=?,image=? WHERE id=?',
+          Math.max(now, old.updated + 1),
+          JSON.stringify(data),
+          image,
+          key,
+        )
+      } else {
+        this.run(
+          'INSERT INTO listings(id,owner,created,updated,data,image) VALUES(?,?,?,?,?,?)',
+          key,
+          me,
+          now,
+          now,
+          JSON.stringify(data),
+          image,
+        )
+      }
+      if (jpeg) this.run('INSERT OR REPLACE INTO photos VALUES(?,?)', key, jpeg)
+      else if (!image) this.run('DELETE FROM photos WHERE listing=?', key)
+      return this.read({ action: 'read', id: key }, me)
+    }
+    if (d.action === 'report') {
+      const reason = choose(d.reason, reasons)
+      if (d.thread) {
+        const t = this.conversation(id, me)
+        insist(
+          this.one('SELECT 1 FROM listings WHERE id=? AND created>?', t.listing, now - lifetime),
+          404,
+          missing,
+        )
+      } else
+        insist(
+          this.one(
+            'SELECT 1 FROM listings WHERE id=? AND owner<>? AND closed IS NULL AND created>?',
+            id,
+            me,
+            now - lifetime,
+          ),
+          404,
+          missing,
+        )
+      this.run(
+        'INSERT OR IGNORE INTO reports VALUES(?,?,?,?,?)',
+        crypto.randomUUID(),
+        id,
+        me,
+        reason,
+        now,
+      )
+      return {}
+    }
+    if (d.action === 'block') {
+      insist(typeof d.blocked === 'boolean')
+      const t = this.conversation(id, me)
+      const other = t.owner === me ? t.peer : t.owner
+      if (d.blocked) {
+        this.run('INSERT OR IGNORE INTO blocks VALUES(?,?)', me, other)
+        this.run(
+          'UPDATE listings SET reserved=NULL,updated=? WHERE reserved IN (SELECT id FROM conversations WHERE (owner=? AND peer=?) OR (owner=? AND peer=?))',
+          now,
+          me,
+          other,
+          other,
+          me,
+        )
+      } else this.run('DELETE FROM blocks WHERE owner=? AND peer=?', me, other)
+      return {}
+    }
+    if (d.action === 'support') {
+      const { message, email } = support(d)
+      const ticketId = crypto.randomUUID()
+      this.run(
+        'INSERT INTO tickets(id,owner,message,email,created) VALUES(?,?,?,?,?)',
+        ticketId,
+        me,
+        message,
+        email,
+        now,
+      )
+      return { id: ticketId }
+    }
+    if (d.action === 'deleteGuest') {
+      insist(d.confirm === 'DELETE', 400, 'Confirm deletion with "DELETE".')
+      this.run(
+        'UPDATE listings SET reserved=NULL,updated=? WHERE reserved IN (SELECT id FROM conversations WHERE peer=?)',
+        now,
+        me,
+      )
+      this.run(
+        `DELETE FROM reports WHERE reporter=?
+         OR target IN (SELECT id FROM listings WHERE owner=?)
+         OR target IN (SELECT id FROM conversations WHERE owner=? OR peer=?)`,
+        me,
+        me,
+        me,
+        me,
+      )
+      this.run('DELETE FROM handoffs WHERE listing IN (SELECT id FROM listings WHERE owner=?)', me)
+      this.run('DELETE FROM conversations WHERE owner=? OR peer=?', me, me)
+      this.run('DELETE FROM messages WHERE sender=?', me)
+      this.run('DELETE FROM photos WHERE listing IN (SELECT id FROM listings WHERE owner=?)', me)
+      this.run('DELETE FROM listings WHERE owner=?', me)
+      this.run('DELETE FROM blocks WHERE owner=? OR peer=?', me, me)
+      this.run('DELETE FROM tickets WHERE owner=?', me)
+      return { deleted: true }
+    }
+    const l = this.one(
+      'SELECT * FROM listings WHERE id=? AND closed IS NULL AND created>?',
+      id,
+      now - lifetime,
+    )
+    insist(l, 404, missing)
+    const data = JSON.parse(l.data)
+    if (d.action === 'send') {
+      const body = clean(d.text, 600)
+      let t = d.thread
+        ? this.conversation(d.thread, me)
+        : this.one('SELECT * FROM conversations WHERE listing=? AND peer=?', id, me)
+      insist(t ? t.listing === id : l.owner !== me)
+      if (!t) {
+        insist(!l.reserved, 409, 'This item has already been reserved.')
+        t = { id: crypto.randomUUID(), listing: id, peer: me, owner: l.owner }
+        this.run(
+          'INSERT INTO conversations(id,listing,owner,peer,changed) VALUES(?,?,?,?,?)',
+          t.id,
+          id,
+          l.owner,
+          me,
+          now,
+        )
+      }
+      insist(!this.blocked(t.owner, t.peer), 403, 'Messages are disabled for this conversation.')
+      insist(
+        this.one('SELECT count(*) AS n FROM messages WHERE thread=?', t.id).n < 200,
+        409,
+        'This conversation has reached the 200 message limit.',
+      )
+      this.run('INSERT INTO messages(thread,sender,body,sent) VALUES(?,?,?,?)', t.id, me, body, now)
+      this.run('UPDATE conversations SET changed=? WHERE id=?', now, t.id)
+      return { id: t.id }
+    }
+    insist(l.owner === me, 403, 'Only the original poster can do that.')
+    if (d.action === 'reserve') {
+      insist(data.kind === 'offer' && typeof d.reserve === 'boolean')
+      const t = this.conversation(d.thread, me)
+      insist(t.listing === id && !this.blocked(t.owner, t.peer))
+      insist(!l.reserved || l.reserved === t.id, 409, 'Already reserved in another chat.')
+      this.run('UPDATE listings SET reserved=?,updated=? WHERE id=?', d.reserve ? t.id : null, now, id)
+      return {}
+    }
+    if (d.action === 'close') {
+      this.run('UPDATE listings SET closed=?,updated=?,image=0,reserved=NULL WHERE id=?', now, now, id)
+      this.run('DELETE FROM photos WHERE listing=?', id)
+      if (d.completed) this.run('INSERT INTO handoffs VALUES(?,?,?)', crypto.randomUUID(), id, now)
+      return {}
+    }
+    throw new Problem(400, 'Unknown action.')
+  }
+  moderate(d) {
+    if (d.kind === 'support') {
+      return this.all(
+        'SELECT id,message,email,created FROM tickets WHERE resolved IS NULL AND created>? ORDER BY created LIMIT 100',
+        Date.now() - lifetime,
+      )
+    }
+    if (d.decision === 'resolve') {
+      return this.store.transactionSync(() => {
+        const ticket = this.one(
+          'SELECT id FROM tickets WHERE id=? AND resolved IS NULL AND created>?',
+          String(d.ticket),
+          Date.now() - lifetime,
+        )
+        insist(ticket, 404, 'Ticket not found.')
+        this.run('UPDATE tickets SET resolved=? WHERE id=?', Date.now(), ticket.id)
+        return {}
+      })
+    }
+    if (d.decision) {
+      return this.store.transactionSync(() => {
+        const report = this.one('SELECT * FROM reports WHERE id=?', String(d.report))
+        insist(report, 404, 'Report not found.')
+        if (d.decision === 'remove') {
+          const thread = this.one('SELECT * FROM conversations WHERE id=?', report.target)
+          if (thread) {
+            this.run(
+              'UPDATE listings SET reserved=NULL,updated=? WHERE reserved=?',
+              Date.now(),
+              thread.id,
+            )
+            this.run('DELETE FROM conversations WHERE id=?', thread.id)
+          } else this.run('DELETE FROM listings WHERE id=?', report.target)
+        } else insist(d.decision === 'dismiss')
+        this.run('DELETE FROM reports WHERE target=?', report.target)
+        return {}
+      })
+    }
+    return this.all('SELECT id,target,reason,created FROM reports ORDER BY created LIMIT 100').map(
+      (r) => {
+        const thread = this.one('SELECT listing FROM conversations WHERE id=?', r.target)
+        const raw = this.one(
+          'SELECT data FROM listings WHERE id=?',
+          thread ? thread.listing : r.target,
+        )?.data
+        return {
+          ...r,
+          kind: thread ? 'thread' : 'listing',
+          listing: raw ? JSON.parse(raw) : null,
+          flaggedThread: thread
+            ? this.all('SELECT sent,body FROM messages WHERE thread=? ORDER BY id', r.target)
+            : [],
+        }
+      },
+    )
+  }
+}
