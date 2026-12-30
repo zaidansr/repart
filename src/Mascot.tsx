@@ -182,7 +182,7 @@ export function Mascot({
           <rect x="119" y="19" width="3.2" height="13" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
           <rect x="127" y="20" width="3.2" height="12" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
           <path d="M129 20 C134 11, 143 10, 148 13" fill="none" stroke="#f97316" strokeWidth="2.8" strokeLinecap="round" />
-          <circle cx="149" cy="13" r="3" fill="#ef4444" stroke="#991b1b" strokeWidth="1.4" />
+          <circle cx="149" cy="13" r="3" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.4" />
 
           {/* Silver Frankenstein M3 hex bolts on sides of head */}
           <rect x="54" y="54" width="12" height="13" rx="2.5" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
@@ -198,47 +198,47 @@ export function Mascot({
           <circle cx="71" cy="86" r="2.4" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.5" />
           <circle cx="159" cy="86" r="2.4" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.5" />
 
-          {/* Matte-black 1088AS LED Matrix housing */}
-          <rect x="76" y="34" width="78" height="54" rx="3" fill="#111827" stroke="#334155" strokeWidth="1.6" />
+          {/* Matte-black LED Matrix housing */}
+          <rect x="76" y="34" width="78" height="54" rx="3" fill="#0f172a" stroke="#334155" strokeWidth="1.6" />
 
-          {/* Unlit background 10x6 LED dot grid (classic grey unlit acrylic dots) */}
-          <g fill="#273244">
+          {/* Unlit background 10x6 square pixel grid */}
+          <g fill="#263245">
             {[0, 1, 2, 3, 4, 5].map((row) =>
               [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((col) => (
-                <circle key={`${row}-${col}`} cx={83 + col * 7.1} cy={41 + row * 7.8} r="2.4" />
+                <rect
+                  key={`${row}-${col}`}
+                  x={80.5 + col * 7.1}
+                  y={38.5 + row * 7.8}
+                  width="5"
+                  height="5"
+                  rx="0.7"
+                />
               )),
             )}
           </g>
 
-          {/* Lit glowing RED LED dots — mismatched pixel eyes (blinking) */}
-          <g className="mascot-blink" fill="#ff3b30">
-            {/* Left eye (2x2 block of lit red LEDs) */}
-            <circle cx={83 + 1 * 7.1} cy={41 + 1 * 7.8} r="2.6" />
-            <circle cx={83 + 2 * 7.1} cy={41 + 1 * 7.8} r="2.6" />
-            <circle cx={83 + 1 * 7.1} cy={41 + 2 * 7.8} r="2.6" />
-            <circle cx={83 + 2 * 7.1} cy={41 + 2 * 7.8} r="2.6" />
-            {/* Right eye (slightly smaller 2-dot wink/pixel eye) */}
-            <circle cx={83 + 7 * 7.1} cy={41 + 1 * 7.8} r="2.6" />
-            <circle cx={83 + 8 * 7.1} cy={41 + 1 * 7.8} r="2.6" />
-            <circle cx={83 + 7 * 7.1} cy={41 + 2 * 7.8} r="2.6" />
-            <circle cx={83 + 8 * 7.1} cy={41 + 2 * 7.8} r="2.6" />
-            {/* Bright LED core highlights */}
-            <g fill="#fecaca">
-              <circle cx={83 + 1 * 7.1} cy={41 + 1 * 7.8} r="0.9" />
-              <circle cx={83 + 2 * 7.1} cy={41 + 1 * 7.8} r="0.9" />
-              <circle cx={83 + 7 * 7.1} cy={41 + 1 * 7.8} r="0.9" />
-              <circle cx={83 + 8 * 7.1} cy={41 + 1 * 7.8} r="0.9" />
-            </g>
+          {/* Lit crisp SQUARE WHITE pixel eyes (friendly blinking) */}
+          <g className="mascot-blink" fill="#ffffff">
+            {/* Left eye (2x2 white pixel square) */}
+            <rect x={80.5 + 1 * 7.1} y={38.5 + 1 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 2 * 7.1} y={38.5 + 1 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 1 * 7.1} y={38.5 + 2 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 2 * 7.1} y={38.5 + 2 * 7.8} width="5" height="5" rx="0.7" />
+            {/* Right eye (2x2 white pixel square) */}
+            <rect x={80.5 + 7 * 7.1} y={38.5 + 1 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 8 * 7.1} y={38.5 + 1 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 7 * 7.1} y={38.5 + 2 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 8 * 7.1} y={38.5 + 2 * 7.8} width="5" height="5" rx="0.7" />
           </g>
 
-          {/* Lit glowing RED LED pixel smile */}
-          <g fill="#ff3b30">
-            <circle cx={83 + 2 * 7.1} cy={41 + 4 * 7.8} r="2.5" />
-            <circle cx={83 + 3 * 7.1} cy={41 + 5 * 7.8} r="2.5" />
-            <circle cx={83 + 4 * 7.1} cy={41 + 5 * 7.8} r="2.5" />
-            <circle cx={83 + 5 * 7.1} cy={41 + 5 * 7.8} r="2.5" />
-            <circle cx={83 + 6 * 7.1} cy={41 + 5 * 7.8} r="2.5" />
-            <circle cx={83 + 7 * 7.1} cy={41 + 4 * 7.8} r="2.5" />
+          {/* Lit crisp SQUARE WHITE pixel smile */}
+          <g fill="#ffffff">
+            <rect x={80.5 + 2 * 7.1} y={38.5 + 4 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 3 * 7.1} y={38.5 + 5 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 4 * 7.1} y={38.5 + 5 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 5 * 7.1} y={38.5 + 5 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 6 * 7.1} y={38.5 + 5 * 7.8} width="5" height="5" rx="0.7" />
+            <rect x={80.5 + 7 * 7.1} y={38.5 + 4 * 7.8} width="5" height="5" rx="0.7" />
           </g>
         </g>
       </g>
