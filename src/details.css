@@ -125,14 +125,14 @@ small {
 }
 .found a {
   padding: 10px;
-  background: #f2f7f5;
+  background: #f0f9ff;
   border: 0;
   min-width: 0;
   flex: 1 1 260px;
   border-radius: 12px;
 }
 .found a:hover {
-  background: #e7f4ef;
+  background: #e0f2fe;
 }
 @media (max-width: 950px) {
   .toolrow > .categories {
@@ -177,7 +177,7 @@ small {
   .hero {
     position: relative;
     isolation: isolate;
-    background: #d6f6e5;
+    background: #e0f2fe;
     overflow: hidden;
   }
   .hero:before {

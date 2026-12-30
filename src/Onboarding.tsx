@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { go, img } from './model'
 import { Modal } from './ui'
+import { Mascot } from './Mascot'
 import './onboarding.css'
 
 const STORAGE_KEY = 'repart-onboard-dismissed'
@@ -212,9 +213,12 @@ export default function Onboarding({ start }: { start: () => void }) {
           <div className="onboard-dialog">
             {!active ? (
               <>
-                <p className="onboard-lead">
-                  What would you like to do? You can start without an account.
-                </p>
+                <div className="horizontal" style={{ gap: 14, alignItems: 'center' }}>
+                  <Mascot size={62} />
+                  <p className="onboard-lead" style={{ margin: 0 }}>
+                    What would you like to do? You can start without an account.
+                  </p>
+                </div>
                 <div className="onboard-roles">
                   {roles.map(({ id, title, desc, photo, alt, Icon }) => (
                     <button key={id} type="button" className="onboard-role" onClick={() => setRole(id)}>

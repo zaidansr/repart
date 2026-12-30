@@ -14,7 +14,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  background: #f3f7f5;
+  background: #f0f9ff;
   padding: 5px;
   border-radius: 11px;
   margin-bottom: 22px;
@@ -75,7 +75,7 @@
   color: var(--muted);
 }
 .auth-eye:hover {
-  background: #f1f6f4;
+  background: #f0f9ff;
   color: var(--ink);
 }
 .auth-hint {
@@ -102,7 +102,7 @@
   padding: 12px 14px;
   border-radius: 10px;
   background: var(--pale);
-  color: #0b4a3e;
+  color: #0c4a6e;
   font-size: 0.92rem;
   font-weight: 550;
 }
@@ -113,7 +113,7 @@
   padding: 20px 22px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fafdfb;
+  background: #f8fcff;
   margin-bottom: 22px;
 }
 .account-avatar {
@@ -199,8 +199,8 @@
   max-width: 150px;
 }
 .account-btn:hover {
-  background: #f1f6f4;
-  border-color: #b7cac3;
+  background: #f0f9ff;
+  border-color: #7dd3fc;
 }
 .account-btn[aria-current='page'] {
   border-color: var(--green);

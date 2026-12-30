@@ -1,186 +1,209 @@
-.tut-hero {
-  margin-bottom: 24px;
+.tut-page {
+  max-width: 920px;
 }
-.tut-hero h1 {
-  margin-bottom: 8px;
-}
-.tut-hero p {
-  max-width: 680px;
-}
-.tut-roadmap {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.tut-stage {
+.tut-head {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 12px 13px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: #fff;
-  text-align: left;
-}
-.tut-stage:hover {
-  border-color: #a9c4ba;
-  background: #f7fbf9;
-}
-.tut-stage[aria-pressed='true'] {
-  border-color: var(--green);
-  background: var(--pale);
-  color: var(--dark);
-}
-.tut-stage small {
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--green);
-}
-.tut-stage b {
-  font-size: 0.9rem;
-  line-height: 1.25;
-}
-.tut-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.tut-head h1 {
+  margin-bottom: 6px;
+}
+.tut-head p {
+  max-width: 580px;
+  font-size: 0.98rem;
+}
+.tut-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 .tut-search {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: 1 1 280px;
-  max-width: 440px;
+  gap: 9px;
+  max-width: 420px;
+  width: 100%;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0 12px;
-  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 15px;
+  min-height: 42px;
   background: #fff;
+}
+.tut-search:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
 }
 .tut-search input {
   border: 0;
   outline: none;
   width: 100%;
   background: transparent;
+  font-size: 0.94rem;
 }
 .tut-search svg {
   color: var(--muted);
-  width: 18px;
+  width: 17px;
 }
-.tut-pills {
+.tut-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
 }
-.tut-pills button {
+.tut-tabs button {
+  flex: none;
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--muted);
   background: #fff;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
-.tut-pills button[aria-pressed='true'] {
+.tut-tabs button:hover {
+  background: var(--pale);
+  color: var(--ink);
+}
+.tut-tabs button[aria-pressed='true'] {
   background: var(--green);
   border-color: var(--green);
   color: #fff;
 }
-.tut-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+.tut-group {
+  margin-bottom: 30px;
 }
-.tut-card {
+.tut-group-head {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.tut-group-head h2 {
+  font-size: 1.15rem;
+  color: #0c4a6e;
+}
+.tut-group-head span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.tut-list {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #fff;
+  overflow: hidden;
 }
-.tut-card:hover {
-  border-color: #b4cdc4;
-  box-shadow: 0 6px 20px rgba(17, 36, 32, 0.05);
-}
-.tut-tags {
+.tut-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
   align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 18px;
+  border-top: 1px solid #ebf3fa;
 }
-.tut-tag {
+.tut-row:first-child {
+  border-top: 0;
+}
+.tut-row:hover {
+  background: #f8fcff;
+}
+.tut-row-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+.tut-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--pale);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.tut-row-body {
+  min-width: 0;
+}
+.tut-row-title {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.76rem;
-  font-weight: 650;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #f1f6f4;
+  font-weight: 700;
+  font-size: 0.97rem;
   color: var(--ink);
+  line-height: 1.35;
 }
-.tut-tag.yt {
-  background: #fdf0ef;
-  color: #a6261d;
+.tut-row-title:hover {
+  color: var(--green);
+  text-decoration: underline;
 }
-.tut-tag.docs {
-  background: var(--pale);
-  color: var(--dark);
+.tut-row-body p {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin-top: 3px;
 }
-.tut-card h3 {
-  font-size: 1.05rem;
-  line-height: 1.3;
-}
-.tut-card p {
-  font-size: 0.9rem;
-  line-height: 1.48;
-  flex: 1;
-}
-.tut-source {
-  font-size: 0.82rem;
-  color: var(--muted);
-  font-weight: 600;
-}
-.tut-foot {
+.tut-row-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px 12px;
+  margin-top: 5px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.tut-row-meta a {
+  color: var(--green);
+  font-weight: 600;
+}
+.tut-row-meta a:hover {
+  text-decoration: underline;
+}
+.tut-go {
+  flex-shrink: 0;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 10px;
-  border-top: 1px solid #edf2f0;
-}
-.tut-foot .outline {
+  gap: 5px;
   min-height: 36px;
-  padding: 0 12px;
-  font-size: 0.85rem;
-}
-.tut-foot .text {
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid #bae6fd;
+  background: var(--pale);
+  color: #0369a1;
   font-size: 0.84rem;
+  font-weight: 650;
+  white-space: nowrap;
 }
-@media (max-width: 1020px) {
-  .tut-roadmap {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .tut-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.tut-go:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
 }
 @media (max-width: 650px) {
-  .tut-roadmap {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .tut-head {
+    align-items: flex-start;
   }
-  .tut-grid {
-    grid-template-columns: 1fr;
+  .tut-head .mascot {
+    width: 64px;
+    height: auto;
+  }
+  .tut-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+  .tut-go {
+    margin-left: 46px;
   }
 }

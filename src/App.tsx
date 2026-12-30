@@ -59,6 +59,7 @@ import Onboarding from './Onboarding'
 import Planner from './Planner'
 import Exchange from './Exchange'
 import Tutorials from './Tutorials'
+import { Mascot } from './Mascot'
 
 const icons = [LayoutGrid, Bot, House, AudioLines, Cpu, Wrench, Activity, Sparkles]
 const platforms = [
@@ -584,27 +585,34 @@ function Catalog({
     <>
       {!saved && (
         <div className="hero">
-          <h1>What do you want to build?</h1>
-          <p>Plan your project, salvage parts and find free hardware in Singapore.</p>
-          <form
-            className="search"
-            role="search"
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (rows.length === 1 && !foundDevices.length) go('plan/' + rows[0].id)
-              else document.querySelector('.catalog')?.scrollIntoView({ behavior: 'smooth' })
-            }}
-          >
-            <Search />
-            <input
-              type="search"
-              aria-label="Search projects and parts"
-              value={q}
-              placeholder="Find a project or part"
-              onChange={(e) => query(e.target.value)}
-            />
-            <button className="primary">Search</button>
-          </form>
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <h1>What do you want to build?</h1>
+              <p>Plan your project, salvage parts and find free hardware in Singapore.</p>
+              <form
+                className="search"
+                role="search"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (rows.length === 1 && !foundDevices.length) go('plan/' + rows[0].id)
+                  else document.querySelector('.catalog')?.scrollIntoView({ behavior: 'smooth' })
+                }}
+              >
+                <Search />
+                <input
+                  type="search"
+                  aria-label="Search projects and parts"
+                  value={q}
+                  placeholder="Find a project or part"
+                  onChange={(e) => query(e.target.value)}
+                />
+                <button className="primary">Search</button>
+              </form>
+            </div>
+            <div className="hero-mascot">
+              <Mascot size={172} />
+            </div>
+          </div>
         </div>
       )}
       {!saved && <Onboarding start={start} />}
@@ -691,6 +699,7 @@ function Catalog({
         </div>
         {!rows.length && !(saved && plans.length > 0) && (
           <div className="empty">
+            <Mascot size={92} />
             <h3>{saved ? 'No saved projects yet' : 'No projects match'}</h3>
             <p>
               {saved
