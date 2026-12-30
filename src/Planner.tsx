@@ -1,6 +1,7 @@
 import { useAgreement } from './Agreement'
 import { useEffect, useRef, useState } from 'react'
 import {
+  AlertTriangle,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
@@ -29,6 +30,7 @@ import {
 import { Sources } from './Sources'
 import { total } from '../shared/match.mjs'
 import { projects, part } from './catalog'
+import { projectInstructions } from './instructions'
 import { Back, Modal, CopyLink, Save } from './ui'
 import { Credit } from './Photos'
 import { api } from './api'
@@ -37,6 +39,22 @@ import './planner.css'
 type RemovedEntry = { item: Item; index: number; links?: Lead[] }
 
 const normalizeName = (value: string) => value.trim().replace(/\s+/g, ' ').toLowerCase()
+
+function instructionItem(text: string) {
+  return (
+    <li key={text}>
+      {text.split(/(`[^`]+`|\*\*.+?\*\*)/g).map((piece, index) => {
+        if (piece.startsWith('`') && piece.endsWith('`')) {
+          return <code key={index}>{piece.slice(1, -1)}</code>
+        }
+        if (piece.startsWith('**') && piece.endsWith('**')) {
+          return <strong key={index}>{piece.slice(2, -2)}</strong>
+        }
+        return piece
+      })}
+    </li>
+  )
+}
 
 function QtyControl({
   label,
@@ -177,6 +195,7 @@ export default function Planner({
   saved: boolean
 }) {
   const p = projects.find((x) => x.id === plan.template)
+  const instructions = p && projectInstructions[p.id]
   const [open, setOpen] = useState('')
   const [name, setName] = useState('')
   const [addError, setAddError] = useState('')
@@ -560,6 +579,33 @@ export default function Planner({
           )}
         </div>
       </div>
+
+      {instructions && (
+        <section className="build-guide" aria-labelledby="build-title">
+          <h2 id="build-title">Build instructions</h2>
+          <div className="build-supplies">
+            <div>
+              <h3>What you need</h3>
+              <ul>{instructions.whatYouNeed.map(instructionItem)}</ul>
+            </div>
+            <div>
+              <h3>Tools</h3>
+              <ul>{instructions.tools.map(instructionItem)}</ul>
+            </div>
+          </div>
+          <div className="build-steps">
+            <h3>How to build</h3>
+            <ol>{instructions.howToBuild.map(instructionItem)}</ol>
+          </div>
+          <aside className="build-safety" aria-labelledby="safety-title">
+            <h3 id="safety-title">
+              <AlertTriangle size={21} aria-hidden="true" />
+              Safety precautions
+            </h3>
+            <ul>{instructions.safetyPrecautions.map(instructionItem)}</ul>
+          </aside>
+        </section>
+      )}
 
       {share && (
         <Modal

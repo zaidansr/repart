@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import React, { Suspense, useState, useEffect, useRef } from 'react'
 import {
   Activity,
   Bookmark,
@@ -56,12 +56,14 @@ import { AuthPage, AccountPage } from './Auth'
 import { Photos } from './Photos'
 import { Trust } from './Trust'
 import Onboarding from './Onboarding'
-import Planner from './Planner'
 import Exchange from './Exchange'
 import Tutorials from './Tutorials'
 import Forum from './Forum'
 import Matcher from './Matcher'
 import { Mascot } from './Mascot'
+
+const Mascot3D = React.lazy(() => import('./Mascot3D'))
+const Planner = React.lazy(() => import('./Planner'))
 
 const icons = [LayoutGrid, Bot, House, AudioLines, Cpu, Wrench, Activity, Sparkles]
 const platforms = [
@@ -439,14 +441,16 @@ export default function App() {
         {!page || page === 'saved' ? (
           <Catalog key={page} lib={lib} toggle={toggle} saved={page === 'saved'} start={start} />
         ) : page === 'plan' && plan ? (
-          <Planner
-            key={plan.id}
-            plan={plan}
-            save={save}
-            posts={posts}
-            toggle={() => toggle(plan.id)}
-            saved={lib.saved.includes(plan.id)}
-          />
+          <Suspense fallback={<p className="wrap page" role="status">Loading plan…</p>}>
+            <Planner
+              key={plan.id}
+              plan={plan}
+              save={save}
+              posts={posts}
+              toggle={() => toggle(plan.id)}
+              saved={lib.saved.includes(plan.id)}
+            />
+          </Suspense>
         ) : page === 'login' || page === 'signup' ? (
           <AuthPage mode={page} user={user} onAuth={handleAuth} />
         ) : page === 'account' ? (
@@ -626,7 +630,9 @@ function Catalog({
               </div>
             </div>
             <div className="hero-mascot">
-              <Mascot size={172} />
+              <Suspense fallback={<Mascot size={172} />}>
+                <Mascot3D size={208} interactive />
+              </Suspense>
             </div>
           </div>
         </div>

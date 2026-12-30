@@ -307,13 +307,19 @@ footer button:hover {
 }
 .hero-copy {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   text-align: left;
 }
 .hero-mascot {
   flex: 0 0 auto;
+  width: min(260px, 100%);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.hero-mascot .mascot3d {
+  width: 100%;
 }
 .hero h1 {
   font-size: 2.85rem;
@@ -760,12 +766,6 @@ dialog::backdrop {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .top {
-    gap: 32px;
-  }
-  nav {
-    gap: 18px;
-  }
   .hero h1 {
     font-size: 2.45rem;
   }
@@ -788,7 +788,7 @@ dialog::backdrop {
     gap: 4%;
   }
 }
-@media (max-width: 820px) {
+@media (max-width: 1320px) {
   .top {
     height: auto;
     flex-wrap: wrap;
@@ -801,6 +801,8 @@ dialog::backdrop {
     height: 52px;
     gap: 25px;
   }
+}
+@media (max-width: 820px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -811,6 +813,11 @@ dialog::backdrop {
     flex-direction: column-reverse;
     text-align: center;
     gap: 18px;
+  }
+  .hero-mascot .mascot3d-stage,
+  .hero-mascot .mascot {
+    width: min(172px, 100%);
+    height: auto;
   }
   .hero-copy {
     text-align: center;

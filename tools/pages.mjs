@@ -15,7 +15,7 @@ await writeFile('docs/index.html', index)
 await writeFile('docs/404.html', index)
 for (const file of await readdir('docs/assets')) {
   if (
-    /^(?:index|web)-[\w-]+\.(?:js|css)$/.test(file) &&
+    /^(?:index|web|Mascot3D|Planner)-[\w-]+\.(?:js|css)$/.test(file) &&
     !index.includes('/' + file) &&
     !(await readdir('dist/assets')).includes(file)
   )

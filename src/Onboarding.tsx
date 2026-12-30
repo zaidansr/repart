@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,9 +16,17 @@ import { Modal } from './ui'
 import { Mascot } from './Mascot'
 import './onboarding.css'
 
+const Mascot3D = lazy(() => import('./Mascot3D'))
 const STORAGE_KEY = 'repart-onboard-dismissed'
 
 type RoleId = 'build' | 'give' | 'salvage'
+
+const greetings = {
+  welcome: 'What would you like to do? You can start without an account.',
+  build: 'Let’s find the parts for your first build!',
+  give: 'A spare motor could give someone’s robot a lift!',
+  salvage: 'I bet that old printer has a motor like mine!',
+}
 
 function readDismissed(): boolean {
   try {
@@ -38,10 +46,19 @@ export default function Onboarding({ start }: { start: () => void }) {
   const [dismissed, setDismissed] = useState(readDismissed)
   const [open, setOpen] = useState(false)
   const [role, setRole] = useState<RoleId | null>(null)
+  const [hovered, setHovered] = useState<RoleId | null>(null)
+  const [focused, setFocused] = useState<RoleId | null>(null)
+  const mood = role ?? hovered ?? focused ?? 'welcome'
+
+  function chooseRole(value: RoleId | null) {
+    setHovered(null)
+    setFocused(null)
+    setRole(value)
+  }
 
   useEffect(() => {
     const onReopen = () => {
-      setRole(null)
+      chooseRole(null)
       setOpen(true)
     }
     window.addEventListener('repart-onboard', onReopen)
@@ -55,7 +72,7 @@ export default function Onboarding({ start }: { start: () => void }) {
 
   function closeModal() {
     setOpen(false)
-    setRole(null)
+    chooseRole(null)
     dismissStrip()
   }
 
@@ -189,7 +206,7 @@ export default function Onboarding({ start }: { start: () => void }) {
                 type="button"
                 className="primary"
                 onClick={() => {
-                  setRole(null)
+                  chooseRole(null)
                   setOpen(true)
                 }}
               >
@@ -211,17 +228,46 @@ export default function Onboarding({ start }: { start: () => void }) {
       {open && (
         <Modal title={active ? active.heading : 'Welcome to FindHardware'} close={closeModal}>
           <div className="onboard-dialog">
+            {active && (
+              <div className="onboard-step-bar">
+                <button type="button" className="onboard-back" onClick={() => chooseRole(null)}>
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  Back
+                </button>
+                <span className="onboard-step-tag">Step 2 of 2</span>
+              </div>
+            )}
+            <div className={active ? 'onboard-guide onboard-guide-detail' : 'onboard-guide'}>
+              <Suspense fallback={<Mascot size={156} />}>
+                <Mascot3D
+                  size={active ? 94 : 194}
+                  mood={mood}
+                  speech={greetings[mood]}
+                  hint={active ? '' : undefined}
+                />
+              </Suspense>
+              {active && (
+                <div className="onboard-banner">
+                  <img src={img(active.photo)} alt={active.alt} />
+                </div>
+              )}
+            </div>
             {!active ? (
               <>
-                <div className="horizontal" style={{ gap: 14, alignItems: 'center' }}>
-                  <Mascot size={62} />
-                  <p className="onboard-lead" style={{ margin: 0 }}>
-                    What would you like to do? You can start without an account.
-                  </p>
-                </div>
                 <div className="onboard-roles">
                   {roles.map(({ id, title, desc, photo, alt, Icon }) => (
-                    <button key={id} type="button" className="onboard-role" onClick={() => setRole(id)}>
+                    <button
+                      key={id}
+                      type="button"
+                      className="onboard-role"
+                      onPointerEnter={(event) => {
+                        if (event.pointerType !== 'touch') setHovered(id)
+                      }}
+                      onPointerLeave={() => setHovered(null)}
+                      onFocus={() => setFocused(id)}
+                      onBlur={() => setFocused(null)}
+                      onClick={() => chooseRole(id)}
+                    >
                       <img className="onboard-role-img" src={img(photo)} alt={alt} />
                       <span className="onboard-role-body">
                         <span className="onboard-role-title">
@@ -246,18 +292,6 @@ export default function Onboarding({ start }: { start: () => void }) {
               </>
             ) : (
               <>
-                <div className="onboard-step-bar">
-                  <button type="button" className="onboard-back" onClick={() => setRole(null)}>
-                    <ArrowLeft size={16} aria-hidden="true" />
-                    Back
-                  </button>
-                  <span className="onboard-step-tag">Step 2 of 2</span>
-                </div>
-
-                <div className="onboard-banner">
-                  <img src={img(active.photo)} alt={active.alt} />
-                </div>
-
                 <ol className="onboard-steps">
                   {active.steps.map((text, index) => (
                     <li key={index}>
@@ -272,8 +306,8 @@ export default function Onboarding({ start }: { start: () => void }) {
                 <div className="onboard-privacy">
                   <ShieldCheck size={17} aria-hidden="true" />
                   <span>
-                    Back up your private key in Inbox → Guest access to keep your posts and replies.
-                    Never share it.
+                    Back up your private key in Inbox → Guest access to keep your posts and replies. Never
+                    share it.
                   </span>
                 </div>
 
