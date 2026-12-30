@@ -173,16 +173,16 @@ export function Mascot({
           <rect x="96" y="101" width="36" height="6" rx="1" fill="#111827" />
         </g>
 
-        {/* === HEAD: REAL 0.96" BLUE SSD1306 OLED MODULE + SILVER M3 BOLTS === */}
+        {/* === HEAD: REAL MAX7219 8x8 RED LED MATRIX MODULE + SILVER M3 BOLTS === */}
         <g>
-          {/* 4 metallic header pins sticking out top like spiky hair/antennas + one bent orange wire */}
-          <rect x="99" y="21" width="3.5" height="12" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
-          <rect x="108" y="19" width="3.5" height="14" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
-          <rect x="117" y="21" width="3.5" height="12" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
-          <rect x="126" y="22" width="3.5" height="11" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
-          {/* Bent orange jumper-wire antenna */}
-          <path d="M128 22 C132 12, 141 11, 146 14" fill="none" stroke="#f97316" strokeWidth="2.8" strokeLinecap="round" />
-          <circle cx="147" cy="14" r="3.2" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.4" />
+          {/* 5 metallic header pins sticking out top (VCC GND DIN CS CLK) + bent orange jumper wire */}
+          <rect x="95" y="20" width="3.2" height="12" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          <rect x="103" y="19" width="3.2" height="13" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          <rect x="111" y="18" width="3.2" height="14" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          <rect x="119" y="19" width="3.2" height="13" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          <rect x="127" y="20" width="3.2" height="12" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          <path d="M129 20 C134 11, 143 10, 148 13" fill="none" stroke="#f97316" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="149" cy="13" r="3" fill="#ef4444" stroke="#991b1b" strokeWidth="1.4" />
 
           {/* Silver Frankenstein M3 hex bolts on sides of head */}
           <rect x="54" y="54" width="12" height="13" rx="2.5" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
@@ -190,31 +190,56 @@ export function Mascot({
           <rect x="164" y="54" width="12" height="13" rx="2.5" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
           <line x1="167" y1="60.5" x2="173" y2="60.5" stroke="#334155" strokeWidth="1.8" />
 
-          {/* Iconic blue SSD1306 breakout PCB */}
-          <rect x="65" y="31" width="100" height="60" rx="9" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="2.6" />
-          {/* 4 corner gold mounting holes on OLED breakout */}
-          <circle cx="72" cy="38" r="2.6" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.6" />
-          <circle cx="158" cy="38" r="2.6" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.6" />
-          <circle cx="72" cy="84" r="2.6" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.6" />
-          <circle cx="158" cy="84" r="2.6" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.6" />
+          {/* MAX7219 dark green breakout PCB carrier */}
+          <rect x="65" y="30" width="100" height="62" rx="6" fill="#155e34" stroke="#0c3d21" strokeWidth="2.4" />
+          {/* 4 corner gold mounting holes */}
+          <circle cx="71" cy="36" r="2.4" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.5" />
+          <circle cx="159" cy="36" r="2.4" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.5" />
+          <circle cx="71" cy="86" r="2.4" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.5" />
+          <circle cx="159" cy="86" r="2.4" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.5" />
 
-          {/* Black glass OLED panel */}
-          <rect x="75" y="40" width="80" height="44" rx="4" fill="#090d16" stroke="#334155" strokeWidth="1.6" />
-          {/* Iconic dual-color SSD1306 yellow top header bar */}
-          <rect x="80" y="44" width="22" height="3.2" rx="1.5" fill="#facc15" opacity="0.9" />
-          <rect x="106" y="44" width="10" height="3.2" rx="1.5" fill="#facc15" opacity="0.65" />
-          <rect x="139" y="44" width="11" height="3.2" rx="1.5" fill="#facc15" opacity="0.9" />
+          {/* Matte-black 1088AS LED Matrix housing */}
+          <rect x="76" y="34" width="78" height="54" rx="3" fill="#111827" stroke="#334155" strokeWidth="1.6" />
 
-          {/* Glowing cyan-blue OLED pixel eyes */}
-          <g className="mascot-blink">
-            <rect x="91" y="54" width="11" height="12" rx="2.5" fill="#38bdf8" />
-            <circle cx="94.5" cy="57.5" r="2" fill="#ffffff" />
-            <circle cx="131" cy="60" r="6.5" fill="#38bdf8" />
-            <circle cx="128.5" cy="57.5" r="2" fill="#ffffff" />
+          {/* Unlit background 10x6 LED dot grid (classic grey unlit acrylic dots) */}
+          <g fill="#273244">
+            {[0, 1, 2, 3, 4, 5].map((row) =>
+              [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((col) => (
+                <circle key={`${row}-${col}`} cx={83 + col * 7.1} cy={41 + row * 7.8} r="2.4" />
+              )),
+            )}
           </g>
 
-          {/* Cyan OLED pixel smile */}
-          <path d="M105 73 Q115 79 125 73" fill="none" stroke="#7dd3fc" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Lit glowing RED LED dots — mismatched pixel eyes (blinking) */}
+          <g className="mascot-blink" fill="#ff3b30">
+            {/* Left eye (2x2 block of lit red LEDs) */}
+            <circle cx={83 + 1 * 7.1} cy={41 + 1 * 7.8} r="2.6" />
+            <circle cx={83 + 2 * 7.1} cy={41 + 1 * 7.8} r="2.6" />
+            <circle cx={83 + 1 * 7.1} cy={41 + 2 * 7.8} r="2.6" />
+            <circle cx={83 + 2 * 7.1} cy={41 + 2 * 7.8} r="2.6" />
+            {/* Right eye (slightly smaller 2-dot wink/pixel eye) */}
+            <circle cx={83 + 7 * 7.1} cy={41 + 1 * 7.8} r="2.6" />
+            <circle cx={83 + 8 * 7.1} cy={41 + 1 * 7.8} r="2.6" />
+            <circle cx={83 + 7 * 7.1} cy={41 + 2 * 7.8} r="2.6" />
+            <circle cx={83 + 8 * 7.1} cy={41 + 2 * 7.8} r="2.6" />
+            {/* Bright LED core highlights */}
+            <g fill="#fecaca">
+              <circle cx={83 + 1 * 7.1} cy={41 + 1 * 7.8} r="0.9" />
+              <circle cx={83 + 2 * 7.1} cy={41 + 1 * 7.8} r="0.9" />
+              <circle cx={83 + 7 * 7.1} cy={41 + 1 * 7.8} r="0.9" />
+              <circle cx={83 + 8 * 7.1} cy={41 + 1 * 7.8} r="0.9" />
+            </g>
+          </g>
+
+          {/* Lit glowing RED LED pixel smile */}
+          <g fill="#ff3b30">
+            <circle cx={83 + 2 * 7.1} cy={41 + 4 * 7.8} r="2.5" />
+            <circle cx={83 + 3 * 7.1} cy={41 + 5 * 7.8} r="2.5" />
+            <circle cx={83 + 4 * 7.1} cy={41 + 5 * 7.8} r="2.5" />
+            <circle cx={83 + 5 * 7.1} cy={41 + 5 * 7.8} r="2.5" />
+            <circle cx={83 + 6 * 7.1} cy={41 + 5 * 7.8} r="2.5" />
+            <circle cx={83 + 7 * 7.1} cy={41 + 4 * 7.8} r="2.5" />
+          </g>
         </g>
       </g>
     </svg>
