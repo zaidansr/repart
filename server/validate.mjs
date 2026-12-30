@@ -14,6 +14,76 @@ export function choose(value, options) {
 }
 const control = /[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g
 const emailPattern = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/
+const usernamePattern = /^[a-zA-Z0-9][a-zA-Z0-9._-]{2,23}$/
+const reservedUsernames = new Set([
+  'admin',
+  'administrator',
+  'moderator',
+  'mod',
+  'support',
+  'repart',
+  'system',
+  'guest',
+  'null',
+  'undefined',
+  'help',
+  'staff',
+  'official',
+])
+export function username(value) {
+  insist(typeof value === 'string', 400, 'Enter a username (3 to 24 characters).')
+  const s = value.replace(control, '').trim()
+  insist(
+    usernamePattern.test(s),
+    400,
+    'Username must be 3 to 24 characters using letters, numbers, dots, hyphens, or underscores.',
+  )
+  insist(!reservedUsernames.has(s.toLowerCase()), 400, 'That username is reserved.')
+  return s
+}
+export function password(value) {
+  insist(
+    typeof value === 'string' && !value.includes('\u0000'),
+    400,
+    'Password must be 8 to 128 characters.',
+  )
+  insist(value.length >= 8 && value.length <= 128, 400, 'Password must be 8 to 128 characters.')
+  return value
+}
+export function displayName(value, fallback) {
+  if (value === undefined || value === null || (typeof value === 'string' && !value.trim())) {
+    return fallback
+  }
+  return clean(value, 40, 2)
+}
+export function optionalEmail(value) {
+  if (value === undefined || value === null || value === '') return null
+  insist(typeof value === 'string', 400, 'Enter a valid email address.')
+  const trimmed = value.replace(control, '').trim().toLowerCase()
+  if (!trimmed) return null
+  insist(trimmed.length <= 254 && emailPattern.test(trimmed), 400, 'Enter a valid email address.')
+  return trimmed
+}
+export function loginIdentifier(value) {
+  insist(typeof value === 'string', 400, 'Enter your username or email.')
+  const s = value.replace(control, '').trim()
+  insist(s.length >= 3 && s.length <= 254, 400, 'Enter your username or email.')
+  return s
+}
+export function libraryPayload(value) {
+  insist(value && typeof value === 'object' && !Array.isArray(value), 400, 'Invalid library data.')
+  const saved = Array.isArray(value.saved)
+    ? value.saved.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, 200)
+    : []
+  const offers = Array.isArray(value.offers)
+    ? value.offers.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, 200)
+    : []
+  const plans =
+    value.plans && typeof value.plans === 'object' && !Array.isArray(value.plans) ? value.plans : {}
+  const serialized = JSON.stringify({ saved, plans, offers })
+  insist(serialized.length <= 120000, 413, 'Saved projects data is too large to sync.')
+  return serialized
+}
 export function clean(value, max, min = 1) {
   insist(typeof value === 'string')
   const s = value.replace(control, '').trim()

@@ -9,7 +9,7 @@ function common(origin) {
   return {
     ...(origin ? { 'Access-Control-Allow-Origin': origin } : {}),
     'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Guest-Key',
     'Cache-Control': 'no-store',
     Vary: 'Origin',
     'X-Content-Type-Options': 'nosniff',
@@ -74,9 +74,21 @@ export async function api(req, env) {
     const result = await board.write(input, network)
     return send(result, result.status || 200)
   }
-  const raw = auth.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
-  const identity = raw ? await hash('repart-v2/' + raw) : ''
+  const sessionRaw = auth.match(/^Bearer (s_[a-f0-9]{64})$/)?.[1]
+  const guestRaw = auth.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
+  const headerGuestRaw = (req.headers.get('X-Guest-Key') || '').match(/^([a-f0-9]{64})$/)?.[1]
+  const sessionHash = sessionRaw ? await hash('repart-session/' + sessionRaw) : ''
+  const identity = guestRaw ? await hash('repart-v2/' + guestRaw) : ''
+  const guestIdentity = headerGuestRaw ? await hash('repart-v2/' + headerGuestRaw) : ''
   if (input.action === 'admin' && !authorized) return fail('Access denied.', 403)
-  const outcome = await board.handle({ input, identity, network, admin: !!authorized, local: isLocal })
+  const outcome = await board.handle({
+    input,
+    identity,
+    sessionHash,
+    guestIdentity,
+    network,
+    admin: !!authorized,
+    local: isLocal,
+  })
   return outcome.status ? fail(outcome.error, outcome.status) : send(outcome.result)
 }

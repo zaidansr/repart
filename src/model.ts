@@ -29,6 +29,13 @@ export type Plan = {
   post?: string
 }
 export type Library = { plans: Record<string, Plan>; saved: string[]; offers: string[] }
+export type User = {
+  id: string
+  username: string
+  displayName: string
+  email: string | null
+  created: number
+}
 export type Draft = {
   kind: 'offer' | 'wish'
   title: string

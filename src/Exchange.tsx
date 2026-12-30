@@ -16,7 +16,7 @@ import {
   CalendarDays,
 } from 'lucide-react'
 import './exchange.css'
-import { type Listing, type Inbox, go, img, labelOf, shareUrl, date } from './model'
+import { type Listing, type Inbox, type User, go, img, labelOf, shareUrl, date } from './model'
 import { api, photoUrl, preparePhoto } from './api'
 import { areas, conditions, categories, lifetime, regionsFor, regions } from '../shared/rules.mjs'
 import { matches } from '../shared/match.mjs'
@@ -549,6 +549,7 @@ export default function Exchange({
   refresh,
   error,
   loading,
+  user,
 }: {
   page: string
   id: string
@@ -558,6 +559,7 @@ export default function Exchange({
   refresh: () => void
   error: string
   loading: boolean
+  user?: User | null
 }) {
   const [post, set] = useState<Listing>()
   const [failure, fail] = useState('')
@@ -580,7 +582,11 @@ export default function Exchange({
   if (page === 'give') return <Offer />
   if (page === 'exchange') return <Market posts={posts} start={start} loading={loading} />
   if (page === 'inbox')
-    return id ? <Chat id={id} refresh={refresh} /> : <InboxPage data={inbox} error={error} />
+    return id ? (
+      <Chat id={id} refresh={refresh} />
+    ) : (
+      <InboxPage data={inbox} error={error} user={user} />
+    )
   if (
     failure ||
     !['edit', 'listing'].includes(page) ||

@@ -26,6 +26,7 @@ export class Board extends LegacyBoard {
       this.sql.exec('SELECT 1 FROM listings LIMIT 1').toArray().length ||
       this.sql.exec('SELECT 1 FROM reports LIMIT 1').toArray().length ||
       this.sql.exec('SELECT 1 FROM tickets LIMIT 1').toArray().length ||
+      this.sql.exec('SELECT 1 FROM sessions LIMIT 1').toArray().length ||
       this.sql.exec('SELECT 1 FROM handoffs LIMIT 1').toArray().length ||
       this.sql.exec('SELECT 1 FROM posts LIMIT 1').toArray().length ||
       this.sql.exec('SELECT 1 FROM throttles LIMIT 1').toArray().length ||

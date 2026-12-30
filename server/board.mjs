@@ -1,6 +1,30 @@
 import { reasons, lifetime } from '../shared/rules.mjs'
-import { Problem, insist, choose, clean, photo, listing, support } from './validate.mjs'
+import {
+  Problem,
+  insist,
+  choose,
+  clean,
+  photo,
+  listing,
+  support,
+  username,
+  password,
+  displayName,
+  optionalEmail,
+  loginIdentifier,
+  libraryPayload,
+} from './validate.mjs'
 import { setup } from './schema.mjs'
+import {
+  SESSION_TTL,
+  DUMMY_SALT,
+  DUMMY_HASH,
+  sha256Hex,
+  hashPassword,
+  verifyPassword,
+  generateSessionToken,
+  hashSessionToken,
+} from './auth.mjs'
 
 const day = 86400000
 const missing = 'This listing is closed, expired or unavailable.'
@@ -28,6 +52,7 @@ export class Exchange {
     this.run('DELETE FROM throttles WHERE expires<=?', now)
     this.run('DELETE FROM handoffs WHERE completed<=?', now - 90 * day)
     this.run('DELETE FROM tickets WHERE created<=?', now - lifetime)
+    this.run('DELETE FROM sessions WHERE expires<=?', now)
   }
   limit(key, max, duration = 60000) {
     const now = Date.now()
@@ -42,16 +67,282 @@ export class Exchange {
     )
     insist(n <= max, 429, 'Too many requests. Wait a little before trying again.')
   }
-  dispatch({ input, identity, network, admin, local }) {
+  publicUser(row) {
+    return {
+      id: row.id,
+      username: row.username,
+      displayName: row.display_name,
+      email: row.email || null,
+      created: row.created,
+    }
+  }
+  purgeIdentity(me, now) {
+    this.run(
+      'UPDATE listings SET reserved=NULL,updated=? WHERE reserved IN (SELECT id FROM conversations WHERE peer=?)',
+      now,
+      me,
+    )
+    this.run(
+      `DELETE FROM reports WHERE reporter=?
+       OR target IN (SELECT id FROM listings WHERE owner=?)
+       OR target IN (SELECT id FROM conversations WHERE owner=? OR peer=?)`,
+      me,
+      me,
+      me,
+      me,
+    )
+    this.run('DELETE FROM handoffs WHERE listing IN (SELECT id FROM listings WHERE owner=?)', me)
+    this.run('DELETE FROM conversations WHERE owner=? OR peer=?', me, me)
+    this.run('DELETE FROM messages WHERE sender=?', me)
+    this.run('DELETE FROM photos WHERE listing IN (SELECT id FROM listings WHERE owner=?)', me)
+    this.run('DELETE FROM listings WHERE owner=?', me)
+    this.run('DELETE FROM blocks WHERE owner=? OR peer=?', me, me)
+    this.run('DELETE FROM tickets WHERE owner=?', me)
+  }
+  migrateGuest(guestId, accountId) {
+    if (!guestId || guestId === accountId || guestId.startsWith('acct:')) return false
+    let moved = 0
+    moved += this.run('UPDATE listings SET owner=? WHERE owner=?', accountId, guestId)
+    moved += this.run('UPDATE conversations SET owner=? WHERE owner=?', accountId, guestId)
+    moved += this.run('UPDATE conversations SET peer=? WHERE peer=?', accountId, guestId)
+    moved += this.run('UPDATE messages SET sender=? WHERE sender=?', accountId, guestId)
+    moved += this.run('UPDATE OR IGNORE reports SET reporter=? WHERE reporter=?', accountId, guestId)
+    this.run('DELETE FROM reports WHERE reporter=?', guestId)
+    moved += this.run('UPDATE OR IGNORE blocks SET owner=? WHERE owner=?', accountId, guestId)
+    moved += this.run('UPDATE OR IGNORE blocks SET peer=? WHERE peer=?', accountId, guestId)
+    this.run('DELETE FROM blocks WHERE owner=? OR peer=?', guestId, guestId)
+    moved += this.run('UPDATE tickets SET owner=? WHERE owner=?', accountId, guestId)
+    return moved > 0
+  }
+  async register(input, guestId, network, local) {
+    this.limit('net:' + network, local ? 1000 : 100)
+    this.limit('reg:' + network, local ? 100 : 10, 3600000)
+    const user = username(input.username)
+    const pass = password(input.password)
+    const name = displayName(input.displayName, user)
+    const mail = optionalEmail(input.email)
+    insist(!this.one('SELECT 1 FROM accounts WHERE username=?', user), 409, 'That username is already taken.')
+    if (mail) {
+      insist(
+        !this.one('SELECT 1 FROM accounts WHERE email=?', mail),
+        409,
+        'An account with that email already exists.',
+      )
+    }
+    const { salt, hash } = await hashPassword(pass)
+    const sessionToken = generateSessionToken()
+    const tokenHash = await hashSessionToken(sessionToken)
+    const now = Date.now()
+    const accountId = 'acct:' + crypto.randomUUID()
+    const migrated = this.store.transactionSync(() => {
+      insist(!this.one('SELECT 1 FROM accounts WHERE username=?', user), 409, 'That username is already taken.')
+      if (mail) {
+        insist(
+          !this.one('SELECT 1 FROM accounts WHERE email=?', mail),
+          409,
+          'An account with that email already exists.',
+        )
+      }
+      this.run(
+        'INSERT INTO accounts(id,username,display_name,email,pw_hash,pw_salt,created,updated) VALUES(?,?,?,?,?,?,?,?)',
+        accountId,
+        user,
+        name,
+        mail,
+        hash,
+        salt,
+        now,
+        now,
+      )
+      this.run(
+        'INSERT INTO sessions(token_hash,account_id,created,expires,last_seen) VALUES(?,?,?,?,?)',
+        tokenHash,
+        accountId,
+        now,
+        now + SESSION_TTL,
+        now,
+      )
+      return this.migrateGuest(guestId, accountId)
+    })
+    return {
+      token: sessionToken,
+      user: { id: accountId, username: user, displayName: name, email: mail, created: now },
+      migrated,
+    }
+  }
+  async login(input, network, local) {
+    this.limit('net:' + network, local ? 1000 : 100)
+    this.limit('login-net:' + network, local ? 300 : 30, 15 * 60000)
+    const ident = loginIdentifier(input.identifier)
+    const pass = typeof input.password === 'string' ? input.password : ''
+    insist(pass.length >= 1 && pass.length <= 128, 400, 'Enter your password.')
+    const idKey = await sha256Hex(ident.toLowerCase())
+    this.limit('login-id:' + idKey, local ? 100 : 10, 15 * 60000)
+    const account = this.one('SELECT * FROM accounts WHERE username=? OR email=?', ident, ident)
+    const ok = account
+      ? await verifyPassword(pass, account.pw_salt, account.pw_hash)
+      : await verifyPassword(pass, DUMMY_SALT, DUMMY_HASH)
+    insist(account && ok, 401, 'Incorrect username/email or password.')
+    const sessionToken = generateSessionToken()
+    const tokenHash = await hashSessionToken(sessionToken)
+    const now = Date.now()
+    this.store.transactionSync(() => {
+      this.run('DELETE FROM sessions WHERE account_id=? AND expires<=?', account.id, now)
+      this.run(
+        'INSERT INTO sessions(token_hash,account_id,created,expires,last_seen) VALUES(?,?,?,?,?)',
+        tokenHash,
+        account.id,
+        now,
+        now + SESSION_TTL,
+        now,
+      )
+    })
+    return { token: sessionToken, user: this.publicUser(account) }
+  }
+  async dispatch({ input, identity = '', sessionHash = '', guestIdentity = '', network, admin, local }) {
     try {
       const { action } = input
+      const now = Date.now()
+      let account = null
+      let sessionExpired = false
+      if (sessionHash) {
+        const row = this.one(
+          `SELECT s.token_hash, s.account_id, s.expires, s.last_seen,
+                  a.id, a.username, a.display_name, a.email, a.pw_hash, a.pw_salt, a.created, a.updated
+           FROM sessions s JOIN accounts a ON a.id = s.account_id
+           WHERE s.token_hash = ?`,
+          sessionHash,
+        )
+        if (row && row.expires > now) {
+          account = row
+          identity = row.account_id
+          if (now - row.last_seen > 300000) {
+            this.run('UPDATE sessions SET last_seen=? WHERE token_hash=?', now, sessionHash)
+          }
+        } else {
+          if (row) this.run('DELETE FROM sessions WHERE token_hash=?', sessionHash)
+          sessionExpired = true
+          identity = ''
+        }
+      }
+      if (action === 'me') {
+        return { result: { user: account ? this.publicUser(account) : null, expired: sessionExpired } }
+      }
+      if (action === 'register') {
+        const fallbackGuest = !account && !sessionHash ? identity : ''
+        return { result: await this.register(input, guestIdentity || fallbackGuest, network, local) }
+      }
+      if (action === 'login') {
+        return { result: await this.login(input, network, local) }
+      }
       if (action === 'browse' || action === 'read') return { result: this.read(input, identity) }
       if (action === 'admin' && admin) return { result: this.moderate(input) }
-      insist(identity, 401, 'Restore your access key or enable browser storage to continue.')
+      insist(
+        identity,
+        401,
+        sessionExpired
+          ? 'Your session has expired. Sign in again.'
+          : 'Restore your access key, sign in, or enable browser storage to continue.',
+      )
+      if (action === 'logout') {
+        insist(account, 401, 'Sign in to your account to continue.')
+        this.run('DELETE FROM sessions WHERE token_hash=?', sessionHash)
+        return { result: { ok: true } }
+      }
+      if (action === 'logoutAll') {
+        insist(account, 401, 'Sign in to your account to continue.')
+        if (input.keepCurrent) {
+          this.run(
+            'DELETE FROM sessions WHERE account_id=? AND token_hash<>?',
+            account.id,
+            sessionHash,
+          )
+        } else {
+          this.run('DELETE FROM sessions WHERE account_id=?', account.id)
+        }
+        return { result: { ok: true } }
+      }
+      if (action === 'getLibrary') {
+        insist(account, 401, 'Sign in to your account to continue.')
+        const row = this.one('SELECT data, updated FROM user_library WHERE account_id=?', account.id)
+        return { result: { library: row ? JSON.parse(row.data) : null, updated: row?.updated || 0 } }
+      }
       if (action === 'inbox') return { result: this.inbox(identity) }
       if (action === 'thread') return { result: this.thread(input.id, identity) }
       this.limit('net:' + network, local ? 1000 : 100)
       this.limit('user:' + identity, local ? 350 : 35)
+      if (action === 'saveLibrary') {
+        insist(account, 401, 'Sign in to your account to continue.')
+        const serialized = libraryPayload(input.library)
+        this.run(
+          `INSERT INTO user_library(account_id,data,updated) VALUES(?,?,?)
+           ON CONFLICT(account_id) DO UPDATE SET data=excluded.data, updated=excluded.updated`,
+          account.id,
+          serialized,
+          now,
+        )
+        return { result: { updated: now } }
+      }
+      if (action === 'updateProfile') {
+        insist(account, 401, 'Sign in to your account to continue.')
+        const name = displayName(input.displayName, account.username)
+        const mail = optionalEmail(input.email)
+        const updated = this.store.transactionSync(() => {
+          if (mail) {
+            insist(
+              !this.one('SELECT 1 FROM accounts WHERE email=? AND id<>?', mail, account.id),
+              409,
+              'An account with that email already exists.',
+            )
+          }
+          this.run(
+            'UPDATE accounts SET display_name=?, email=?, updated=? WHERE id=?',
+            name,
+            mail,
+            now,
+            account.id,
+          )
+          return this.one('SELECT * FROM accounts WHERE id=?', account.id)
+        })
+        return { result: { user: this.publicUser(updated) } }
+      }
+      if (action === 'changePassword') {
+        insist(account, 401, 'Sign in to your account to continue.')
+        const cur = typeof input.currentPassword === 'string' ? input.currentPassword : ''
+        insist(cur.length >= 1 && cur.length <= 128, 400, 'Enter your current password.')
+        const ok = await verifyPassword(cur, account.pw_salt, account.pw_hash)
+        insist(ok, 401, 'Current password is incorrect.')
+        const nextPass = password(input.newPassword)
+        const { salt, hash } = await hashPassword(nextPass)
+        this.store.transactionSync(() => {
+          this.run(
+            'UPDATE accounts SET pw_hash=?, pw_salt=?, updated=? WHERE id=?',
+            hash,
+            salt,
+            now,
+            account.id,
+          )
+          this.run(
+            'DELETE FROM sessions WHERE account_id=? AND token_hash<>?',
+            account.id,
+            sessionHash,
+          )
+        })
+        return { result: { ok: true } }
+      }
+      if (action === 'deleteAccount' || (action === 'deleteGuest' && account)) {
+        insist(account, 401, 'Sign in to your account to continue.')
+        insist(input.confirm === 'DELETE', 400, 'Confirm deletion with "DELETE".')
+        const pass = typeof input.password === 'string' ? input.password : ''
+        insist(pass.length >= 1 && pass.length <= 128, 400, 'Enter your password to confirm deletion.')
+        const ok = await verifyPassword(pass, account.pw_salt, account.pw_hash)
+        insist(ok, 401, 'Incorrect password.')
+        this.store.transactionSync(() => {
+          this.purgeIdentity(account.id, now)
+          this.run('DELETE FROM accounts WHERE id=?', account.id)
+        })
+        return { result: { deleted: true } }
+      }
       if (action === 'create') this.limit('new:' + network, local ? 500 : 25, 3600000)
       if (action === 'report') this.limit('report:' + identity, local ? 100 : 10, 3600000)
       if (action === 'support') this.limit('support:' + identity, local ? 50 : 5, 3600000)
@@ -316,27 +607,7 @@ export class Exchange {
     }
     if (d.action === 'deleteGuest') {
       insist(d.confirm === 'DELETE', 400, 'Confirm deletion with "DELETE".')
-      this.run(
-        'UPDATE listings SET reserved=NULL,updated=? WHERE reserved IN (SELECT id FROM conversations WHERE peer=?)',
-        now,
-        me,
-      )
-      this.run(
-        `DELETE FROM reports WHERE reporter=?
-         OR target IN (SELECT id FROM listings WHERE owner=?)
-         OR target IN (SELECT id FROM conversations WHERE owner=? OR peer=?)`,
-        me,
-        me,
-        me,
-        me,
-      )
-      this.run('DELETE FROM handoffs WHERE listing IN (SELECT id FROM listings WHERE owner=?)', me)
-      this.run('DELETE FROM conversations WHERE owner=? OR peer=?', me, me)
-      this.run('DELETE FROM messages WHERE sender=?', me)
-      this.run('DELETE FROM photos WHERE listing IN (SELECT id FROM listings WHERE owner=?)', me)
-      this.run('DELETE FROM listings WHERE owner=?', me)
-      this.run('DELETE FROM blocks WHERE owner=? OR peer=?', me, me)
-      this.run('DELETE FROM tickets WHERE owner=?', me)
+      this.purgeIdentity(me, now)
       return { deleted: true }
     }
     const l = this.one(

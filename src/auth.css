@@ -1,0 +1,250 @@
+.auth-page {
+  max-width: 540px;
+}
+.account-page {
+  max-width: 720px;
+}
+.auth-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+}
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f3f7f5;
+  padding: 5px;
+  border-radius: 11px;
+  margin-bottom: 22px;
+}
+.auth-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.auth-tabs a[aria-current='page'] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(17, 36, 32, 0.08);
+}
+.auth-head {
+  margin-bottom: 18px;
+}
+.auth-head h1 {
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+.auth-head p {
+  font-size: 0.95rem;
+}
+.auth-field {
+  display: grid;
+  gap: 6px;
+}
+.auth-field label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.auth-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.auth-field-wrap input {
+  width: 100%;
+  padding-right: 44px;
+}
+.auth-eye {
+  position: absolute;
+  right: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+.auth-eye:hover {
+  background: #f1f6f4;
+  color: var(--ink);
+}
+.auth-hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 450;
+}
+.auth-footer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.auth-footer a {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+}
+.auth-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--pale);
+  color: #0b4a3e;
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+.account-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fafdfb;
+  margin-bottom: 22px;
+}
+.account-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-family: Manrope, DM, sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.account-hero h1 {
+  font-size: 1.5rem;
+  margin-bottom: 2px;
+}
+.account-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.account-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--green);
+  background: var(--pale);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.account-section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.account-section h2 {
+  font-size: 1.18rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.account-section > p {
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.account-danger {
+  border-color: #f0c9c6;
+  background: #fffafa;
+}
+.account-danger h2 {
+  color: #8f221b;
+}
+.account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #172321;
+  border: 1px solid var(--line);
+  background: #fff;
+  max-width: 150px;
+}
+.account-btn:hover {
+  background: #f1f6f4;
+  border-color: #b7cac3;
+}
+.account-btn[aria-current='page'] {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--pale);
+}
+.account-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-btn svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 650px) {
+  .auth-card,
+  .account-section {
+    padding: 18px;
+  }
+  .account-hero {
+    padding: 16px;
+    gap: 12px;
+  }
+  .account-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 1.05rem;
+  }
+  .account-btn {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 0.82rem;
+    max-width: 108px;
+  }
+}
+@media (max-width: 420px) {
+  .account-btn .account-btn-label {
+    display: none;
+  }
+  .account-btn {
+    width: 35px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+}

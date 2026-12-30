@@ -11,7 +11,15 @@ import {
   Archive,
 } from 'lucide-react'
 import { api } from './api'
-import { type Thread, type Inbox, type Listing, type ThreadSummary, time, labelOf } from './model'
+import {
+  type Thread,
+  type Inbox,
+  type Listing,
+  type ThreadSummary,
+  type User,
+  time,
+  labelOf,
+} from './model'
 import { Access } from './Account'
 import { ClosePost, Report } from './actions'
 import { Back } from './ui'
@@ -35,12 +43,26 @@ function Caption({ row }: { row: ThreadSummary }) {
     </a>
   )
 }
-export function InboxPage({ data, error }: { data?: Inbox; error: string }) {
+export function InboxPage({
+  data,
+  error,
+  user,
+}: {
+  data?: Inbox
+  error: string
+  user?: User | null
+}) {
   return (
     <div className="wrap page">
       <div className="between titleline">
         <h1>Inbox</h1>
-        <Access />
+        {user ? (
+          <a className="text" href="#/account">
+            Signed in as @{user.username}
+          </a>
+        ) : (
+          <Access />
+        )}
       </div>
       {error && (
         <p role="alert" className="error">
@@ -97,10 +119,20 @@ export function InboxPage({ data, error }: { data?: Inbox; error: string }) {
             )}
             <div className="notice">
               <ShieldCheck />
-              <span>
-                This inbox belongs to this browser. Use Guest access to save a key before you switch
-                devices.
-              </span>
+              {user ? (
+                <span>
+                  Signed in as <strong>@{user.username}</strong>. Your posts, chats, and saved
+                  projects sync across devices.
+                </span>
+              ) : (
+                <span>
+                  This inbox belongs to this browser.{' '}
+                  <a className="text" href="#/signup">
+                    Create an account
+                  </a>{' '}
+                  to sync across devices, or use Guest access to back up your key.
+                </span>
+              )}
             </div>
           </section>
         </div>

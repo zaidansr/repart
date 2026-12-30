@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { api } from '../server/api.mjs'
 import { Exchange } from '../server/board.mjs'
+import { hashSessionToken } from '../server/auth.mjs'
 import { support, Problem } from '../server/validate.mjs'
 import { legacyOrigin, lifetime } from '../shared/rules.mjs'
 
@@ -171,27 +172,29 @@ test('support validation enforces message length and optional email format', () 
   }
 })
 
-test('Exchange support tickets are private, rate-limited, moderatable, and age out at 30 days', () => {
+test('Exchange support tickets are private, rate-limited, moderatable, and age out at 30 days', async () => {
   const { db, exchange } = makeExchange()
   const guest = 'guest-hash-1'
   const net = 'net-hash-1'
 
   // Unauthenticated rejected
   assert.equal(
-    exchange.dispatch({
-      input: { action: 'support', message: 'Cannot submit without key.' },
-      identity: '',
-      network: net,
-      admin: false,
-      local: false,
-    }).status,
+    (
+      await exchange.dispatch({
+        input: { action: 'support', message: 'Cannot submit without key.' },
+        identity: '',
+        network: net,
+        admin: false,
+        local: false,
+      })
+    ).status,
     401,
   )
 
   // 5 tickets allowed per hour in prod; 6th rate-limited
   const ids = []
   for (let i = 0; i < 5; i++) {
-    const out = exchange.dispatch({
+    const out = await exchange.dispatch({
       input: {
         action: 'support',
         message: `Support request number ${i + 1}`,
@@ -206,7 +209,7 @@ test('Exchange support tickets are private, rate-limited, moderatable, and age o
     assert.ok(out.result.id)
     ids.push(out.result.id)
   }
-  const limited = exchange.dispatch({
+  const limited = await exchange.dispatch({
     input: { action: 'support', message: 'Sixth support request in same hour' },
     identity: guest,
     network: net,
@@ -216,7 +219,7 @@ test('Exchange support tickets are private, rate-limited, moderatable, and age o
   assert.equal(limited.status, 429)
 
   // Admin lists open tickets
-  const listed = exchange.dispatch({
+  const listed = await exchange.dispatch({
     input: { action: 'admin', kind: 'support' },
     identity: '',
     network: net,
@@ -229,7 +232,7 @@ test('Exchange support tickets are private, rate-limited, moderatable, and age o
   assert.equal(listed.result[0].owner, undefined)
 
   // Admin resolves first ticket; second resolve returns 404
-  const resolved = exchange.dispatch({
+  const resolved = await exchange.dispatch({
     input: { action: 'admin', decision: 'resolve', ticket: ids[0] },
     identity: '',
     network: net,
@@ -237,7 +240,7 @@ test('Exchange support tickets are private, rate-limited, moderatable, and age o
     local: false,
   })
   assert.deepEqual(resolved.result, {})
-  const again = exchange.dispatch({
+  const again = await exchange.dispatch({
     input: { action: 'admin', decision: 'resolve', ticket: ids[0] },
     identity: '',
     network: net,
@@ -247,7 +250,7 @@ test('Exchange support tickets are private, rate-limited, moderatable, and age o
   assert.equal(again.status, 404)
 
   // Only 4 open tickets remain
-  const afterResolve = exchange.dispatch({
+  const afterResolve = await exchange.dispatch({
     input: { action: 'admin', kind: 'support' },
     identity: '',
     network: net,
@@ -261,7 +264,7 @@ test('Exchange support tickets are private, rate-limited, moderatable, and age o
   assert.equal(db.prepare('SELECT count(*) AS n FROM tickets').get().n, 0)
 })
 
-test('Exchange deleteGuest atomically removes guest data, protects other owners, and keeps throttles', () => {
+test('Exchange deleteGuest atomically removes guest data, protects other owners, and keeps throttles', async () => {
   const { db, exchange } = makeExchange()
   const victim = 'victim-hash'
   const keeper = 'keeper-hash'
@@ -277,34 +280,40 @@ test('Exchange deleteGuest atomically removes guest data, protects other owners,
     description: 'Boxed',
   }
 
-  const vOffer = exchange.dispatch({
-    input: { ...baseOffer, title: 'Victim offer' },
-    identity: victim,
-    network: net,
-    admin: false,
-    local: true,
-  }).result
-  const kOffer = exchange.dispatch({
-    input: { ...baseOffer, title: 'Keeper offer' },
-    identity: keeper,
-    network: net,
-    admin: false,
-    local: true,
-  }).result
+  const vOffer = (
+    await exchange.dispatch({
+      input: { ...baseOffer, title: 'Victim offer' },
+      identity: victim,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result
+  const kOffer = (
+    await exchange.dispatch({
+      input: { ...baseOffer, title: 'Keeper offer' },
+      identity: keeper,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result
 
   // Insert photo rows directly for both listings
   db.prepare('INSERT INTO photos(listing,jpeg) VALUES(?,?)').run(vOffer.id, new Uint8Array([1, 2, 3]))
   db.prepare('INSERT INTO photos(listing,jpeg) VALUES(?,?)').run(kOffer.id, new Uint8Array([4, 5, 6]))
 
   // Victim messages keeper and keeper reserves to victim's thread
-  const tOnKeeper = exchange.dispatch({
-    input: { action: 'send', id: kOffer.id, text: 'I want this' },
-    identity: victim,
-    network: net,
-    admin: false,
-    local: true,
-  }).result.id
-  exchange.dispatch({
+  const tOnKeeper = (
+    await exchange.dispatch({
+      input: { action: 'send', id: kOffer.id, text: 'I want this' },
+      identity: victim,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result.id
+  await exchange.dispatch({
     input: { action: 'reserve', id: kOffer.id, thread: tOnKeeper, reserve: true },
     identity: keeper,
     network: net,
@@ -313,37 +322,39 @@ test('Exchange deleteGuest atomically removes guest data, protects other owners,
   })
 
   // Keeper messages victim on victim's listing
-  const tOnVictim = exchange.dispatch({
-    input: { action: 'send', id: vOffer.id, text: 'Is this available?' },
-    identity: keeper,
-    network: net,
-    admin: false,
-    local: true,
-  }).result.id
+  const tOnVictim = (
+    await exchange.dispatch({
+      input: { action: 'send', id: vOffer.id, text: 'Is this available?' },
+      identity: keeper,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result.id
 
   // Victim blocks keeper, reports keeper's listing, and opens a support ticket
-  exchange.dispatch({
+  await exchange.dispatch({
     input: { action: 'block', id: tOnVictim, blocked: true },
     identity: victim,
     network: net,
     admin: false,
     local: true,
   })
-  exchange.dispatch({
+  await exchange.dispatch({
     input: { action: 'report', id: kOffer.id, reason: 'Other' },
     identity: victim,
     network: net,
     admin: false,
     local: true,
   })
-  exchange.dispatch({
+  await exchange.dispatch({
     input: { action: 'support', message: 'Please delete my account data.' },
     identity: victim,
     network: net,
     admin: false,
     local: true,
   })
-  exchange.dispatch({
+  await exchange.dispatch({
     input: { action: 'support', message: 'Keeper support ticket stays intact.' },
     identity: keeper,
     network: net,
@@ -353,13 +364,15 @@ test('Exchange deleteGuest atomically removes guest data, protects other owners,
 
   // Wrong confirmation fails
   assert.equal(
-    exchange.dispatch({
-      input: { action: 'deleteGuest', confirm: 'YES' },
-      identity: victim,
-      network: net,
-      admin: false,
-      local: true,
-    }).status,
+    (
+      await exchange.dispatch({
+        input: { action: 'deleteGuest', confirm: 'YES' },
+        identity: victim,
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
     400,
   )
 
@@ -367,7 +380,7 @@ test('Exchange deleteGuest atomically removes guest data, protects other owners,
   assert.ok(throttlesBefore > 0)
 
   // Atomic deleteGuest
-  const res = exchange.dispatch({
+  const res = await exchange.dispatch({
     input: { action: 'deleteGuest', confirm: 'DELETE' },
     identity: victim,
     network: net,
@@ -401,4 +414,224 @@ test('Exchange deleteGuest atomically removes guest data, protects other owners,
 
   // Short-lived anonymized rate limits are preserved
   assert.ok(db.prepare('SELECT count(*) AS n FROM throttles').get().n >= throttlesBefore)
+})
+
+test('Account auth supports signup, guest migration, login, library sync, password rotation, and deletion', async () => {
+  const { db, exchange } = makeExchange()
+  const guest = 'guest-before-signup'
+  const net = 'net-auth'
+
+  // Create a listing as a guest first
+  const guestListing = (
+    await exchange.dispatch({
+      input: {
+        action: 'create',
+        kind: 'offer',
+        area: 'Bishan',
+        title: 'Guest spare servo',
+        category: 'Motors',
+        condition: 'Working',
+        description: 'Works fine',
+      },
+      identity: guest,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result
+  assert.ok(guestListing.id)
+
+  // Register account with guestIdentity migration
+  const reg = await exchange.dispatch({
+    input: {
+      action: 'register',
+      username: 'kai_maker',
+      displayName: 'Kai Maker',
+      email: 'kai@example.com',
+      password: 'correct-horse-battery',
+    },
+    guestIdentity: guest,
+    network: net,
+    admin: false,
+    local: true,
+  })
+  assert.equal(reg.status, undefined)
+  assert.ok(reg.result.token.startsWith('s_'))
+  assert.equal(reg.result.user.username, 'kai_maker')
+  assert.equal(reg.result.user.email, 'kai@example.com')
+  assert.equal(reg.result.migrated, true)
+
+  const s1Hash = await hashSessionToken(reg.result.token)
+
+  // Guest listing is now owned by the new account, and old guest key no longer owns it
+  const acctInbox = (
+    await exchange.dispatch({
+      input: { action: 'inbox' },
+      sessionHash: s1Hash,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result
+  assert.equal(acctInbox.list.length, 1)
+  assert.equal(acctInbox.list[0].id, guestListing.id)
+  const oldGuestInbox = (
+    await exchange.dispatch({
+      input: { action: 'inbox' },
+      identity: guest,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result
+  assert.equal(oldGuestInbox.list.length, 0)
+
+  // Duplicate username / email rejected case-insensitively
+  assert.equal(
+    (
+      await exchange.dispatch({
+        input: { action: 'register', username: 'KAI_MAKER', password: 'another-password-1' },
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
+    409,
+  )
+  assert.equal(
+    (
+      await exchange.dispatch({
+        input: {
+          action: 'register',
+          username: 'other_user',
+          email: 'KAI@EXAMPLE.COM',
+          password: 'another-password-1',
+        },
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
+    409,
+  )
+
+  // Login works by email and rejects wrong password
+  assert.equal(
+    (
+      await exchange.dispatch({
+        input: { action: 'login', identifier: 'kai@example.com', password: 'wrong-password' },
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
+    401,
+  )
+  const login2 = await exchange.dispatch({
+    input: { action: 'login', identifier: 'KAI@EXAMPLE.COM', password: 'correct-horse-battery' },
+    network: net,
+    admin: false,
+    local: true,
+  })
+  assert.equal(login2.status, undefined)
+  const s2Hash = await hashSessionToken(login2.result.token)
+
+  // Cloud library sync
+  const libPayload = { saved: ['arm'], plans: {}, offers: [] }
+  await exchange.dispatch({
+    input: { action: 'saveLibrary', library: libPayload },
+    sessionHash: s1Hash,
+    network: net,
+    admin: false,
+    local: true,
+  })
+  const loadedLib = (
+    await exchange.dispatch({
+      input: { action: 'getLibrary' },
+      sessionHash: s2Hash,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result
+  assert.deepEqual(loadedLib.library, libPayload)
+
+  // Update profile
+  const updated = (
+    await exchange.dispatch({
+      input: { action: 'updateProfile', displayName: 'Kai SG', email: 'kai.sg@example.com' },
+      sessionHash: s1Hash,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result
+  assert.equal(updated.user.displayName, 'Kai SG')
+  assert.equal(updated.user.email, 'kai.sg@example.com')
+
+  // Change password revokes other sessions (s2) while keeping current session (s1)
+  assert.equal(
+    (
+      await exchange.dispatch({
+        input: {
+          action: 'changePassword',
+          currentPassword: 'wrong',
+          newPassword: 'new-strong-password',
+        },
+        sessionHash: s1Hash,
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
+    401,
+  )
+  await exchange.dispatch({
+    input: {
+      action: 'changePassword',
+      currentPassword: 'correct-horse-battery',
+      newPassword: 'new-strong-password',
+    },
+    sessionHash: s1Hash,
+    network: net,
+    admin: false,
+    local: true,
+  })
+  const s2Me = (
+    await exchange.dispatch({
+      input: { action: 'me' },
+      sessionHash: s2Hash,
+      network: net,
+      admin: false,
+      local: true,
+    })
+  ).result
+  assert.equal(s2Me.user, null)
+  assert.equal(s2Me.expired, true)
+
+  // Delete account requires password + DELETE and purges all data
+  assert.equal(
+    (
+      await exchange.dispatch({
+        input: { action: 'deleteAccount', confirm: 'DELETE', password: 'wrong' },
+        sessionHash: s1Hash,
+        network: net,
+        admin: false,
+        local: true,
+      })
+    ).status,
+    401,
+  )
+  const del = await exchange.dispatch({
+    input: { action: 'deleteAccount', confirm: 'DELETE', password: 'new-strong-password' },
+    sessionHash: s1Hash,
+    network: net,
+    admin: false,
+    local: true,
+  })
+  assert.deepEqual(del.result, { deleted: true })
+  assert.equal(db.prepare('SELECT count(*) AS n FROM accounts').get().n, 0)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM sessions').get().n, 0)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM user_library').get().n, 0)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM listings').get().n, 0)
 })

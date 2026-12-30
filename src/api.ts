@@ -1,11 +1,34 @@
-import { type Listing } from './model'
+import { type Library, type Listing, type User } from './model'
 const base = import.meta.env.DEV
   ? 'http://127.0.0.1:8791/v2'
   : 'https://repart-board.osmo-acks.workers.dev/v2'
-const tokenName = 'repart-guest-v2'
+export const tokenName = 'repart-guest-v2'
+export const sessionName = 'repart-session-v1'
 export const photoUrl = (l: Listing) => base + '/photos/' + l.id + '?v=' + l.updated
 
-export function token() {
+export function sessionToken() {
+  try {
+    const saved = localStorage.getItem(sessionName)
+    return saved && /^s_[a-f0-9]{64}$/.test(saved) ? saved : ''
+  } catch {
+    return ''
+  }
+}
+
+export function setSessionToken(value: string) {
+  if (!/^s_[a-f0-9]{64}$/.test(value)) throw Error('Invalid session token.')
+  localStorage.setItem(sessionName, value)
+}
+
+export function clearSessionToken() {
+  try {
+    localStorage.removeItem(sessionName)
+  } catch {
+    // Ignore storage errors if browser storage is restricted.
+  }
+}
+
+export function guestToken() {
   try {
     const saved = localStorage.getItem(tokenName)
     if (saved && /^[a-f0-9]{64}$/.test(saved)) return saved
@@ -18,14 +41,28 @@ export function token() {
     return ''
   }
 }
+
+export function token() {
+  return sessionToken() || guestToken()
+}
+
 export const dataKey = (key: string) => 'repart-library-' + key.slice(0, 16)
+export const userDataKey = (userId: string) => 'repart-library-' + userId
+
 export function restore(value: string) {
   if (!/^[a-f0-9]{64}$/.test(value)) throw Error('Check the access key in your backup.')
+  clearSessionToken()
   localStorage.setItem(tokenName, value)
 }
-export async function api<T>(action: string, data: object = {}, key = token()): Promise<T> {
-  if (!key && !['browse', 'read'].includes(action))
-    throw Error('Enable site storage so you can return to your posts and messages.')
+
+export async function api<T>(
+  action: string,
+  data: object = {},
+  key = token(),
+  extraHeaders?: Record<string, string>,
+): Promise<T> {
+  if (!key && !['browse', 'read', 'me', 'login', 'register'].includes(action))
+    throw Error('Sign in or enable site storage so you can return to your posts and messages.')
   let r: Response
   try {
     r = await fetch(base, {
@@ -33,6 +70,7 @@ export async function api<T>(action: string, data: object = {}, key = token()): 
       headers: {
         'Content-Type': 'application/json',
         ...(key ? { Authorization: 'Bearer ' + key } : {}),
+        ...(extraHeaders || {}),
       },
       body: JSON.stringify({ ...data, action }),
       signal: AbortSignal.timeout(14000),
@@ -45,6 +83,68 @@ export async function api<T>(action: string, data: object = {}, key = token()): 
     throw Error(json?.error || 'The exchange is temporarily unavailable. Try again soon.')
   return json as T
 }
+
+export async function fetchMe() {
+  const res = await api<{ user: User | null; expired?: boolean }>('me')
+  if (res.expired) clearSessionToken()
+  return res.user
+}
+
+export async function loginAccount(identifier: string, password: string) {
+  return api<{ token: string; user: User }>('login', { identifier, password }, '')
+}
+
+export async function registerAccount(payload: {
+  username: string
+  password: string
+  displayName?: string
+  email?: string
+}) {
+  const guest = guestToken()
+  return api<{ token: string; user: User; migrated: boolean }>(
+    'register',
+    payload,
+    '',
+    guest ? { 'X-Guest-Key': guest } : undefined,
+  )
+}
+
+export async function logoutAccount() {
+  const s = sessionToken()
+  if (s) {
+    try {
+      await api('logout', {}, s)
+    } catch {
+      // Clear local session even if server call fails or session already expired.
+    }
+  }
+  clearSessionToken()
+}
+
+export async function logoutOtherDevices() {
+  return api<{ ok: boolean }>('logoutAll', { keepCurrent: true })
+}
+
+export async function updateProfile(displayName: string, email: string) {
+  return api<{ user: User }>('updateProfile', { displayName, email })
+}
+
+export async function changePassword(currentPassword: string, newPassword: string) {
+  return api<{ ok: boolean }>('changePassword', { currentPassword, newPassword })
+}
+
+export async function deleteAccount(password: string, confirm: string) {
+  return api<{ deleted: boolean }>('deleteAccount', { password, confirm })
+}
+
+export async function getCloudLibrary() {
+  return api<{ library: Library | null; updated: number }>('getLibrary')
+}
+
+export async function saveCloudLibrary(library: Library) {
+  return api<{ updated: number }>('saveLibrary', { library })
+}
+
 export async function browse() {
   const list: Listing[] = []
   let cursor: unknown
@@ -55,6 +155,7 @@ export async function browse() {
   } while (cursor)
   return list
 }
+
 function normalizeJpeg(base64: string) {
   const raw = atob(base64)
   const bytes = Uint8Array.from(raw, (c) => c.charCodeAt(0))
@@ -85,7 +186,8 @@ function normalizeJpeg(base64: string) {
         offset += c.length
       }
       let bin = ''
-      for (let j = 0; j < out.length; j += 8192) bin += String.fromCharCode(...out.subarray(j, j + 8192))
+      for (let j = 0; j < out.length; j += 8192)
+        bin += String.fromCharCode(...out.subarray(j, j + 8192))
       return btoa(bin)
     }
     const drop = (marker >= 0xe1 && marker <= 0xef) || marker === 0xfe || (marker === 0xe0 && n !== 16)
@@ -97,6 +199,7 @@ function normalizeJpeg(base64: string) {
   }
   return base64
 }
+
 export async function preparePhoto(file: File) {
   if (file.size > 15_000_000 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
     throw Error('Choose a JPG, PNG or WebP smaller than 15 MB.')

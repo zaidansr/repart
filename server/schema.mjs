@@ -34,5 +34,21 @@ export function setup(sql) {
  );
  CREATE INDEX IF NOT EXISTS open_tickets ON tickets(resolved,created);
  CREATE INDEX IF NOT EXISTS tickets_by_owner ON tickets(owner);
+ CREATE TABLE IF NOT EXISTS accounts(
+  id TEXT PRIMARY KEY, username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  display_name TEXT NOT NULL, email TEXT UNIQUE COLLATE NOCASE,
+  pw_hash TEXT NOT NULL, pw_salt TEXT NOT NULL,
+  created INTEGER NOT NULL, updated INTEGER NOT NULL
+ );
+ CREATE TABLE IF NOT EXISTS sessions(
+  token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  created INTEGER NOT NULL, expires INTEGER NOT NULL, last_seen INTEGER NOT NULL
+ );
+ CREATE INDEX IF NOT EXISTS sessions_by_account ON sessions(account_id);
+ CREATE INDEX IF NOT EXISTS sessions_by_expiry ON sessions(expires);
+ CREATE TABLE IF NOT EXISTS user_library(
+  account_id TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+  data TEXT NOT NULL, updated INTEGER NOT NULL
+ );
  `)
 }

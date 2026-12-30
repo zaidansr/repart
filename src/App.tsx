@@ -12,8 +12,10 @@ import {
   Wrench,
   ArrowRight,
   Layers,
+  LogIn,
   MapPin,
   MessageCircle,
+  User as UserIcon,
   X,
 } from 'lucide-react'
 import { projects, groups, levels, devices } from './catalog'
@@ -23,16 +25,32 @@ import {
   type Project,
   type Plan,
   type Listing,
+  type User,
   planFor,
   img,
   go,
   uid,
 } from './model'
-import { api, token, dataKey, browse } from './api'
+import {
+  api,
+  guestToken,
+  sessionToken,
+  setSessionToken,
+  logoutAccount,
+  fetchMe,
+  getCloudLibrary,
+  saveCloudLibrary,
+  dataKey,
+  userDataKey,
+  browse,
+  tokenName,
+  sessionName,
+} from './api'
 import Guides from './Guides'
 import { matches } from '../shared/match.mjs'
 import { Modal, Save } from './ui'
 import { Access } from './Account'
+import { AuthPage, AccountPage } from './Auth'
 import { Photos } from './Photos'
 import { Trust } from './Trust'
 import Onboarding from './Onboarding'
@@ -40,22 +58,89 @@ import Planner from './Planner'
 import Exchange from './Exchange'
 
 const icons = [LayoutGrid, Bot, House, AudioLines, Cpu, Wrench]
-const key = dataKey(token())
-function initial(): Library {
+const emptyLibrary: Library = { saved: [], plans: {}, offers: [] }
+function readLibrary(storageKey: string): Library {
   try {
-    const x = JSON.parse(localStorage.getItem(key) || 'null')
+    const x = JSON.parse(localStorage.getItem(storageKey) || 'null')
     if (x?.plans && x?.saved && x?.offers) return x
   } catch {}
-  return { saved: [], plans: {}, offers: [] }
+  return emptyLibrary
+}
+function mergeLibraries(a: Library, b: Library): Library {
+  const saved = Array.from(new Set([...a.saved, ...b.saved]))
+  const offers = Array.from(new Set([...a.offers, ...b.offers]))
+  const plans: Record<string, Plan> = { ...a.plans }
+  for (const [id, plan] of Object.entries(b.plans)) {
+    if (!plans[id] || (plan.updated || 0) >= (plans[id].updated || 0)) {
+      plans[id] = plan
+    }
+  }
+  return { saved, plans, offers }
 }
 export default function App() {
   const [hash, setHash] = useState(location.hash)
-  const [lib, set] = useState(initial)
+  const [user, setUser] = useState<User | null>(null)
+  const [migratedNotice, setMigratedNotice] = useState(false)
+  const guestKey = dataKey(guestToken())
+  const storageKey = user ? userDataKey(user.id) : guestKey
+  const [lib, set] = useState<Library>(() => readLibrary(guestKey))
   const [posts, setPosts] = useState<Listing[]>([])
   const [inbox, setInbox] = useState<Inbox>()
   const [mailError, setMailError] = useState('')
   const [loading, setLoading] = useState(true)
   const sequence = useRef(0)
+  const syncTimer = useRef<number | undefined>(undefined)
+  async function syncIn(loggedInUser: User, mergeGuest: boolean) {
+    const localAccount = readLibrary(userDataKey(loggedInUser.id))
+    const localBase = mergeGuest ? mergeLibraries(localAccount, readLibrary(guestKey)) : localAccount
+    try {
+      const { library: remote } = await getCloudLibrary()
+      const merged = remote ? mergeLibraries(remote, localBase) : localBase
+      set(merged)
+      try {
+        localStorage.setItem(userDataKey(loggedInUser.id), JSON.stringify(merged))
+      } catch {}
+      if (
+        !remote ||
+        JSON.stringify(merged) !== JSON.stringify(remote)
+      ) {
+        saveCloudLibrary(merged).catch(() => {})
+      }
+    } catch {
+      set(localBase)
+    }
+  }
+  useEffect(() => {
+    if (!sessionToken()) return
+    let active = true
+    fetchMe()
+      .then((u) => {
+        if (!active) return
+        if (u) {
+          setUser(u)
+          syncIn(u, false)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
+  async function handleAuth(loggedInUser: User, newSessionToken: string, migrated?: boolean) {
+    setSessionToken(newSessionToken)
+    setUser(loggedInUser)
+    setMigratedNotice(!!migrated)
+    await syncIn(loggedInUser, !!migrated || !readLibrary(userDataKey(loggedInUser.id)).saved.length)
+    await refresh()
+  }
+  async function handleLogout() {
+    await logoutAccount()
+    setUser(null)
+    setMigratedNotice(false)
+    set(readLibrary(guestKey))
+    go('')
+    await refresh()
+  }
   async function refresh() {
     const current = ++sequence.current
     try {
@@ -85,9 +170,15 @@ export default function App() {
     const next = { ...lib, ...data }
     set(next)
     try {
-      localStorage.setItem(key, JSON.stringify(next))
+      localStorage.setItem(storageKey, JSON.stringify(next))
     } catch {
       error('Saving is unavailable. Enable browser storage to keep your changes.')
+    }
+    if (user) {
+      window.clearTimeout(syncTimer.current)
+      syncTimer.current = window.setTimeout(() => {
+        saveCloudLibrary(next).catch(() => {})
+      }, 500)
     }
   }
   function save(plan: Plan) {
@@ -142,12 +233,13 @@ export default function App() {
   }, [hash])
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === key) set(initial())
-      if (event.key === 'repart-guest-v2' || event.key === null) location.reload()
+      if (event.key === storageKey) set(readLibrary(storageKey))
+      if (event.key === tokenName || event.key === sessionName || event.key === null)
+        location.reload()
     }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
-  }, [])
+  }, [storageKey])
   const project = projects.find((p) => p.id === id)
   const plan = (Object.hasOwn(lib.plans, id) && lib.plans[id]) || (project && planFor(project))
   const start = () => {
@@ -214,6 +306,18 @@ export default function App() {
               <MessageCircle />
               {unread > 0 && <span className="unread">{unread > 99 ? '99+' : unread}</span>}
             </a>
+            <a
+              aria-current={
+                ['login', 'signup', 'account'].includes(page) ? 'page' : undefined
+              }
+              className="account-btn"
+              href={user ? '#/account' : '#/login'}
+              title={user ? 'Account (@' + user.username + ')' : 'Sign in'}
+              aria-label={user ? 'Account (@' + user.username + ')' : 'Sign in'}
+            >
+              {user ? <UserIcon /> : <LogIn />}
+              <span className="account-btn-label">{user ? user.username : 'Sign in'}</span>
+            </a>
             <a className="primary" href="#/give">
               <Plus />
               Give hardware
@@ -241,8 +345,17 @@ export default function App() {
             toggle={() => toggle(plan.id)}
             saved={lib.saved.includes(plan.id)}
           />
+        ) : page === 'login' || page === 'signup' ? (
+          <AuthPage mode={page} user={user} onAuth={handleAuth} />
+        ) : page === 'account' ? (
+          <AccountPage
+            user={user}
+            migratedNotice={migratedNotice}
+            onUpdate={setUser}
+            onLogout={handleLogout}
+          />
         ) : ['privacy', 'terms', 'support', 'delete'].includes(page) ? (
-          <Trust page={page} />
+          <Trust page={page} user={user} />
         ) : page === 'photos' ? (
           <Photos />
         ) : page === 'help' ? (
@@ -260,6 +373,7 @@ export default function App() {
             inbox={inbox}
             error={mailError}
             loading={loading}
+            user={user}
           />
         )}
       </main>
@@ -621,13 +735,19 @@ function Help() {
         </a>
         .
       </p>
-      <h2>Guest access and privacy</h2>
+      <h2>Accounts, guest access, and privacy</h2>
       <p>
-        Your guest key stays on this device. Save a private copy before switching devices. Anyone who
-        has that key can read your chats and manage your posts. We cannot recover a lost key for you.
-        Drafts, bookmarks and price comparisons stay on this device.
+        You can browse and use RePart as a guest or create an optional account to sync your saved
+        projects, listings, and inbox across devices. If you stay in guest mode, save a private copy
+        of your browser key before switching devices — anyone with that key can read your chats and
+        manage your posts, and we cannot recover a lost guest key.
       </p>
-      <Access />
+      <div className="horizontal" style={{ gap: 12, flexWrap: 'wrap' }}>
+        <a className="outline" href="#/login">
+          Sign in or create account
+        </a>
+        <Access />
+      </div>
       <p>
         Messages are stored on the server and hidden from other guests. Moderators can review reported
         conversations. Posts and linked messages are scheduled for deletion within a day of expiry or

@@ -1,7 +1,15 @@
 import { useState, type FormEvent } from 'react'
 import { AlertTriangle, CheckCircle2, FileText, LifeBuoy, Send, Shield, Trash2 } from 'lucide-react'
-import { api, dataKey, token } from './api'
-import { labelOf } from './model'
+import {
+  api,
+  clearSessionToken,
+  dataKey,
+  deleteAccount,
+  guestToken,
+  tokenName,
+  userDataKey,
+} from './api'
+import { type User, labelOf } from './model'
 import { termsKey } from './Agreement'
 import { Access } from './Account'
 import { Back } from './ui'
@@ -17,17 +25,19 @@ const TABS = [
   { id: 'delete', label: 'Delete data', href: '#/delete', icon: Trash2 },
 ] as const
 
-function clearGuestStorage(currentKey: string) {
+function clearGuestStorage(currentKey: string, userId?: string) {
   try {
     if (currentKey) localStorage.removeItem(dataKey(currentKey))
-    localStorage.removeItem('repart-guest-v2')
+    if (userId) localStorage.removeItem(userDataKey(userId))
+    localStorage.removeItem(tokenName)
+    clearSessionToken()
     localStorage.removeItem(termsKey(currentKey))
   } catch {
     // Ignore storage errors if browser storage is restricted.
   }
 }
 
-export function Trust({ page }: { page: string }) {
+export function Trust({ page, user }: { page: string; user?: User | null }) {
   const active = TABS.some((t) => t.id === page) ? page : 'privacy'
   return (
     <div className="wrap page trust">
@@ -43,7 +53,7 @@ export function Trust({ page }: { page: string }) {
       {active === 'privacy' && <Privacy />}
       {active === 'terms' && <Terms />}
       {active === 'support' && <Support />}
-      {active === 'delete' && <DeleteData />}
+      {active === 'delete' && <DeleteData user={user} />}
     </div>
   )
 }
@@ -62,19 +72,22 @@ function Privacy() {
       </div>
 
       <section className="trust-section">
-        <h2>No login or password — how guest access works</h2>
+        <h2>Optional accounts &amp; guest access</h2>
         <p>
-          You do not need an account, email address, or password to use RePart. When you use the app or
-          website, your device generates a random 64-character guest access key and saves it in browser
-          or app storage.
+          You can use RePart without an account, or create an optional account with a username and
+          password (plus an optional private email) to sync your posts, inbox, and saved projects
+          across devices. Passwords are hashed with PBKDF2-SHA-256 and sessions expire after 30 days.
         </p>
         <p>
-          When the site checks for replies or you interact with the exchange or support, your device
-          sends that key over HTTPS so the server can identify your guest session using a SHA-256 hash.
-          The server does not store your raw key. Anyone who has your key can manage your posts and read
-          your messages, so keep backups private.
+          If you use guest mode, your device generates a random 64-character guest access key and
+          saves it in browser or app storage. The server identifies your guest session using a
+          SHA-256 hash and does not store your raw key. Anyone with your guest key can manage your
+          posts and read your messages, so keep backups private.
         </p>
         <div className="trust-actions">
+          <a href="#/login" className="outline">
+            Sign in or create account
+          </a>
           <Access />
         </div>
       </section>
@@ -407,22 +420,27 @@ function Support() {
   )
 }
 
-function DeleteData() {
+function DeleteData({ user }: { user?: User | null }) {
   const [confirmText, setConfirmText] = useState('')
+  const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
-  const ready = confirmText.trim() === 'DELETE'
+  const ready = confirmText.trim() === 'DELETE' && (!user || password.length > 0)
 
   async function onDelete(e: FormEvent) {
     e.preventDefault()
     if (!ready || busy) return
     setError('')
     setBusy(true)
-    const currentKey = token()
+    const currentKey = guestToken()
     try {
-      await api('deleteGuest', { confirm: 'DELETE' })
-      clearGuestStorage(currentKey)
+      if (user) {
+        await deleteAccount(password, 'DELETE')
+      } else {
+        await api('deleteGuest', { confirm: 'DELETE' })
+      }
+      clearGuestStorage(currentKey, user?.id)
       location.hash = '#/'
       location.reload()
     } catch (err) {
@@ -434,45 +452,52 @@ function DeleteData() {
   return (
     <>
       <div className="trust-head">
-        <h1>Delete guest data</h1>
+        <h1>{user ? 'Delete account & data' : 'Delete guest data'}</h1>
         <span className="trust-meta">Updated {UPDATED}</span>
         <p className="trust-lead">
-          Permanently remove the exchange data tied to your current guest key and clear this guest’s
-          local data from this device.
+          {user
+            ? `Permanently delete @${user.username}, your synced projects, and all exchange data tied to your account.`
+            : 'Permanently remove the exchange data tied to your current guest key and clear this guest’s local data from this device.'}
         </p>
       </div>
 
       <section className="trust-section">
         <h2>What gets deleted</h2>
         <ul className="trust-list">
+          {user && (
+            <li>
+              <strong>Account &amp; synced library:</strong> your login credentials, active
+              sessions on all devices, and cloud-synced saved projects and parts lists.
+            </li>
+          )}
           <li>
-            <strong>Listings &amp; photos:</strong> all active and closed offers and wishlists created
-            with this guest key, including uploaded photos.
+            <strong>Listings &amp; photos:</strong> all active and closed offers and wishlists
+            created by you, including uploaded photos.
           </li>
           <li>
             <strong>Message threads:</strong> all conversations you are part of, including the other
             participants’ copies.
           </li>
           <li>
-            <strong>Reports, blocks, and support tickets:</strong> records associated with your guest
+            <strong>Reports, blocks, and support tickets:</strong> records associated with your
             identity.
           </li>
           <li>
-            <strong>This device’s local data:</strong> saved projects, parts lists, and price links for
-            this guest only, your guest access key, and your terms consent. RePart will then reload to
-            the home screen with a fresh guest identity.
+            <strong>This device’s local data:</strong> saved projects, parts lists, price links,
+            session or guest key, and terms consent on this device.
           </li>
         </ul>
       </section>
 
       <section className="trust-section">
         <div className="trust-danger-box">
-          <h2>Delete current guest permanently</h2>
+          <h2>{user ? `Delete @${user.username} permanently` : 'Delete current guest permanently'}</h2>
           <div className="trust-notice trust-warn">
             <AlertTriangle />
             <span>
-              This cannot be undone. No password or login is required — your current guest key in this
-              browser or app authorizes the deletion.
+              {user
+                ? 'This cannot be undone. Enter your password and type DELETE to permanently delete your account.'
+                : 'This cannot be undone. No password or login is required — your current guest key in this browser or app authorizes the deletion.'}
             </span>
           </div>
           {error && (
@@ -481,6 +506,19 @@ function DeleteData() {
             </div>
           )}
           <form className="stack" onSubmit={onDelete}>
+            {user && (
+              <label>
+                Password
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  disabled={busy}
+                />
+              </label>
+            )}
             <label>
               Type DELETE to confirm
               <input
@@ -496,7 +534,11 @@ function DeleteData() {
             <div className="trust-actions">
               <button type="submit" className="trust-danger-btn" disabled={!ready || busy}>
                 <Trash2 />
-                {busy ? 'Deleting…' : 'Delete my guest data'}
+                {busy
+                  ? 'Deleting…'
+                  : user
+                    ? 'Delete my account & data'
+                    : 'Delete my guest data'}
               </button>
             </div>
           </form>
