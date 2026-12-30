@@ -91,7 +91,7 @@ export function clean(value, max, min = 1) {
   insist(
     !contactInfo(s),
     400,
-    'Remove phone numbers, email, unit numbers and links. Arrange pickup in RePart.',
+    'Remove phone numbers, email, unit numbers and links. Arrange pickup in FindHardware.',
   )
   return s
 }

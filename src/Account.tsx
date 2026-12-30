@@ -16,7 +16,7 @@ export function Access() {
     const url = URL.createObjectURL(
       new Blob(
         [
-          'RePart private access key\nKeep this file private. Anyone with this key can access your messages and posts.\nOpen Inbox > Guest access on RePart to restore your access.\n\n' +
+          'FindHardware private access key\nKeep this file private. Anyone with this key can access your messages and posts.\nOpen Inbox > Guest access on FindHardware to restore your access.\n\n' +
             current +
             '\n',
         ],
@@ -25,7 +25,7 @@ export function Access() {
     )
     const a = document.createElement('a')
     a.href = url
-    a.download = 'repart-private-key-' + current.slice(0, 6) + '.txt'
+    a.download = 'findhardware-private-key-' + current.slice(0, 6) + '.txt'
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 3000)
     status('Keep the downloaded key somewhere private.')

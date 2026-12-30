@@ -290,7 +290,7 @@ export default function Planner({
     const cleanDesc = desc.trim()
     if (cleanDesc && contactInfo(cleanDesc)) {
       setError(
-        'Remove phone numbers, emails, links or unit numbers from the notes. Use RePart inbox to coordinate.',
+        'Remove phone numbers, emails, links or unit numbers from the notes. Use FindHardware inbox to coordinate.',
       )
       return
     }

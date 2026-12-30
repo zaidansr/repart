@@ -46,7 +46,7 @@ async function openWelcomeModal(page: Page) {
   await page.goto('./#/welcome')
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect(dialog.getByRole('heading', { name: 'Welcome to RePart' })).toBeVisible()
+  await expect(dialog.getByRole('heading', { name: 'Welcome to FindHardware' })).toBeVisible()
   return dialog
 }
 
@@ -82,7 +82,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
 
   test('dismiss/skip is remembered and footer Quick tour re-opens onboarding', async ({ page }) => {
     await page.goto('./')
-    const strip = page.locator('section[aria-label="Welcome to RePart"]')
+    const strip = page.locator('section[aria-label="Welcome to FindHardware"]')
     await expect(strip).toBeVisible()
 
     // Open from strip and click Skip for now
@@ -105,7 +105,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     await expect(quickTourBtn).toBeVisible()
     await quickTourBtn.click()
     await expect(dialog).toBeVisible()
-    await expect(dialog.getByRole('heading', { name: 'Welcome to RePart' })).toBeVisible()
+    await expect(dialog.getByRole('heading', { name: 'Welcome to FindHardware' })).toBeVisible()
     await dialog.getByRole('button', { name: 'Skip for now' }).click()
     await expect(dialog).toBeHidden()
 
@@ -114,7 +114,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     await expect(quickTourBtn).toBeVisible()
     await quickTourBtn.click()
     await expect(dialog).toBeVisible()
-    await expect(dialog.getByRole('heading', { name: 'Welcome to RePart' })).toBeVisible()
+    await expect(dialog.getByRole('heading', { name: 'Welcome to FindHardware' })).toBeVisible()
   })
 
   test('start custom project from onboarding Build role', async ({ page }) => {
@@ -210,7 +210,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
 
       // Home onboarding strip
       await page.goto('./')
-      await expect(page.locator('section[aria-label="Welcome to RePart"]')).toBeVisible()
+      await expect(page.locator('section[aria-label="Welcome to FindHardware"]')).toBeVisible()
       await expectNoOverflow(page, `onboarding-strip@${vp.name}`)
 
       // Onboarding modal step 1 and step 2

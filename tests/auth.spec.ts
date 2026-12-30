@@ -22,7 +22,7 @@ test('signup, library sync across browsers, profile update, password change, and
   await page1.locator('header a.account-btn').click()
   await expect(page1.getByRole('heading', { name: 'Welcome back' })).toBeVisible()
   await page1.locator('.auth-tabs a[href="#/signup"]').click()
-  await expect(page1.getByRole('heading', { name: 'Create your RePart account' })).toBeVisible()
+  await expect(page1.getByRole('heading', { name: 'Create your FindHardware account' })).toBeVisible()
 
   // Fill signup form
   await page1.getByLabel('Username').fill(unique)

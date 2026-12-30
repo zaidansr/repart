@@ -96,7 +96,7 @@ export function CopyLink({ url }: { url: string }) {
           className="text"
           onClick={async () => {
             try {
-              await shareLink('RePart Singapore', url)
+              await shareLink('FindHardware Singapore', url)
             } catch (e) {
               if (!isShareCancelled(e)) fail('Use Copy link to share this post.')
             }

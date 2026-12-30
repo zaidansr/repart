@@ -249,14 +249,14 @@ export function AuthPage({
               </button>
             </form>
             <div className="auth-footer">
-              New to RePart? <a href="#/signup">Create an account</a> — or keep browsing and posting
+              New to FindHardware? <a href="#/signup">Create an account</a> — or keep browsing and posting
               as a guest without signing in.
             </div>
           </>
         ) : (
           <>
             <div className="auth-head">
-              <h1>Create your RePart account</h1>
+              <h1>Create your FindHardware account</h1>
               <p>Keep your posts, private chats, and saved projects synced across devices.</p>
             </div>
             <div className="notice" style={{ marginBottom: 16 }}>
@@ -319,7 +319,7 @@ export function AuthPage({
                 onChange={setPassword}
                 autoComplete="new-password"
                 placeholder="At least 8 characters"
-                hint="Use at least 8 characters. Keep it unique to RePart."
+                hint="Use at least 8 characters. Keep it unique to FindHardware."
                 minLength={8}
                 disabled={busy}
               />
@@ -340,7 +340,7 @@ export function AuthPage({
                   disabled={busy}
                 />
                 <span>
-                  I agree to RePart’s{' '}
+                  I agree to FindHardware’s{' '}
                   <a href="#/terms" target="_blank" rel="noopener noreferrer">
                     terms and community rules
                   </a>{' '}

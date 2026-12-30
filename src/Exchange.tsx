@@ -443,7 +443,7 @@ function ListingDetail({ post: l, inbox }: { post: Listing; inbox?: Inbox }) {
             <>
               <h2>Share your {wish ? 'wishlist' : 'offer'}</h2>
               <CopyLink url={link} />
-              <p>Send the link to your club or group chat. Replies will arrive in your RePart inbox.</p>
+              <p>Send the link to your club or group chat. Replies will arrive in your FindHardware inbox.</p>
               {chats.map((t) => (
                 <a key={t.id} className="rowlink" href={'#/inbox/' + t.id}>
                   <span>

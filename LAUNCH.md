@@ -1,6 +1,6 @@
-# RePart Singapore Launch Checklist
+# FindHardware Singapore Launch Checklist
 
-This checklist covers every step to complete before inviting real visitors in Singapore to use RePart at [https://findhardware.xyz/](https://findhardware.xyz/). Native app store preparation lives in [MOBILE.md](MOBILE.md).
+This checklist covers every step to complete before inviting real visitors in Singapore to use FindHardware at [https://findhardware.xyz/](https://findhardware.xyz/). Native app store preparation lives in [MOBILE.md](MOBILE.md).
 
 ## 1. Singapore Web Pilot vs Broader Launch
 
@@ -45,7 +45,7 @@ Keep data collection minimal and transparent.
 
 ## 5. Report, Block, and Support Queue
 
-Verify your local operator credential (`%LOCALAPPDATA%\RePart\moderator.xml`) works before launch, and check the queue at least once a day during the pilot.
+Verify your local operator credential (`%LOCALAPPDATA%\FindHardware\moderator.xml`) works before launch, and check the queue at least once a day during the pilot.
 
 Run these commands from the repository root in Windows PowerShell.
 
@@ -80,10 +80,10 @@ An empty board stalls first-time visitors, while fake listings destroy trust.
 
 ## 7. Student Safety
 
-RePart is used by students and young makers, so keep physical and digital safety explicit.
+FindHardware is used by students and young makers, so keep physical and digital safety explicit.
 
 - Arrange all pickups in public or supervised campus spaces such as a school robotics club, makerspace, library foyer, or MRT station concourse.
-- Keep all coordination inside RePart Inbox. Never ask for or share phone numbers, home addresses, unit numbers, or social handles.
+- Keep all coordination inside FindHardware Inbox. Never ask for or share phone numbers, home addresses, unit numbers, or social handles.
 - Remind builders that **Salvage guide** entries are advisory only. Students should never open mains-powered appliances, damaged lithium batteries, or high-voltage capacitors without trained adult supervision.
 - Point new visitors to the **Report** and **Block** controls on every listing and thread.
 
@@ -134,8 +134,8 @@ Replace the bracketed area or part details before sending.
 
 ### Builder Invitation
 
-> Hey, I am running a small Singapore web pilot for RePart, a free local hardware exchange and project parts planner at https://findhardware.xyz/#/welcome. No account is needed, and your browser creates a private guest key you can back up from Inbox. If you are building something right now, could you try picking a project in Planner, checking the free local offers, and messaging a donor if a part fits your build? Keep all coordination inside RePart Inbox and arrange pickups at a public MRT station or campus makerspace. Let me know anything that feels confusing or broken.
+> Hey, I am running a small Singapore web pilot for FindHardware, a free local hardware exchange and project parts planner at https://findhardware.xyz/#/welcome. No account is needed, and your browser creates a private guest key you can back up from Inbox. If you are building something right now, could you try picking a project in Planner, checking the free local offers, and messaging a donor if a part fits your build? Keep all coordination inside FindHardware Inbox and arrange pickups at a public MRT station or campus makerspace. Let me know anything that feels confusing or broken.
 
 ### Donor Invitation
 
-> Hey, I am running a small Singapore web pilot for RePart, a free local hardware exchange for students and makers at https://findhardware.xyz/#/welcome. No account is needed, and you can back up your private guest key from Inbox. If you have 1 or 2 real spare boards, sensors, motors, or old devices you are happy to give away, could you post them under Give hardware with a photo and your nearest MRT area? Please keep all chat inside RePart Inbox (no phone numbers or links) and meet in a public or campus spot. Let me know if anything feels clunky.
+> Hey, I am running a small Singapore web pilot for FindHardware, a free local hardware exchange for students and makers at https://findhardware.xyz/#/welcome. No account is needed, and you can back up your private guest key from Inbox. If you have 1 or 2 real spare boards, sensors, motors, or old devices you are happy to give away, could you post them under Give hardware with a photo and your nearest MRT area? Please keep all chat inside FindHardware Inbox (no phone numbers or links) and meet in a public or campus spot. Let me know if anything feels clunky.

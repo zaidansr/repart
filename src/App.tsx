@@ -267,7 +267,7 @@ export default function App() {
         <div className="wrap top">
           <a className="brand" href="#/">
             <img alt="" src={import.meta.env.BASE_URL + 'icon.svg'} />
-            RePart
+            FindHardware
           </a>
           <nav>
             {links.map(([path, label]) => (
@@ -694,7 +694,7 @@ function ProjectCard({
 function Help() {
   return (
     <div className="wrap page help">
-      <h1>How RePart works</h1>
+      <h1>How FindHardware works</h1>
       <h2>Find parts for a build</h2>
       <p>
         Open a project and tick what you already own. Choose Find for each missing part to see free
@@ -723,7 +723,7 @@ function Help() {
         adult.
       </p>
       <p>
-        Never send payment for a RePart offer. Report inappropriate content or block someone in chat.
+        Never send payment for a FindHardware offer. Report inappropriate content or block someone in chat.
         For unusable devices, see{' '}
         <a
           href="https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/where-to-recycle-e-waste"
@@ -737,7 +737,7 @@ function Help() {
       </p>
       <h2>Accounts, guest access, and privacy</h2>
       <p>
-        You can browse and use RePart as a guest or create an optional account to sync your saved
+        You can browse and use FindHardware as a guest or create an optional account to sync your saved
         projects, listings, and inbox across devices. If you stay in guest mode, save a private copy
         of your browser key before switching devices — anyone with that key can read your chats and
         manage your posts, and we cannot recover a lost guest key.

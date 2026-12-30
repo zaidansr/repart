@@ -56,7 +56,7 @@ export function Sources({
     <>
       {offers.length > 0 && (
         <div className="planner-sources-section">
-          <h4>Free on RePart</h4>
+          <h4>Free on FindHardware</h4>
           {offers.map(({ post: l, type }) => (
             <a key={l.id} className="rowlink" href={'#/listing/' + l.id}>
               <span>

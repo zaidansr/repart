@@ -76,7 +76,7 @@ test.describe('RePart local UI flows', () => {
         await expect(dialog).toContainText(name)
       }
 
-      await dialog.getByRole('checkbox', { name: /I agree to RePart/ }).check()
+      await dialog.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await dialog.getByRole('button', { name: /Publish and get link|Update wishlist/i }).click()
       await expect(planner.getByRole('heading', { name: 'Wishlist published' })).toBeVisible()
 
@@ -106,7 +106,7 @@ test.describe('RePart local UI flows', () => {
 
       const offerMsg = `Spare part ready for pickup (${runId})`
       await helper.getByLabel('Private message').fill(offerMsg)
-      await helper.getByRole('checkbox', { name: /I agree to RePart/ }).check()
+      await helper.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await helper.getByRole('button', { name: 'Offer selected parts' }).click()
 
       await expect(helper).toHaveURL(/#\/inbox\/.+/)
@@ -172,7 +172,7 @@ test.describe('RePart local UI flows', () => {
       })
       await expect(donor.getByAltText('Upload preview')).toBeVisible()
 
-      await donor.getByRole('checkbox', { name: /I agree to RePart/ }).check()
+      await donor.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await donor.getByRole('button', { name: 'Post free offer' }).click()
       await expect(donor).toHaveURL(/#\/listing\/.+/)
       await expect(donor.getByRole('heading', { name: offerTitle })).toBeVisible()
@@ -186,7 +186,7 @@ test.describe('RePart local UI flows', () => {
       await expect(guest1.getByRole('heading', { name: offerTitle })).toBeVisible()
       const msg1 = `Guest 1 can collect today (${runId})`
       await guest1.getByLabel('Private message').fill(msg1)
-      await guest1.getByRole('checkbox', { name: /I agree to RePart/ }).check()
+      await guest1.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await guest1.getByRole('button', { name: 'Send message' }).click()
       await expect(guest1).toHaveURL(/#\/inbox\/.+/)
       await expect(guest1.getByRole('log', { name: 'Messages' })).toContainText(msg1)
@@ -196,7 +196,7 @@ test.describe('RePart local UI flows', () => {
       await expect(guest2.getByRole('heading', { name: offerTitle })).toBeVisible()
       const msg2 = `Guest 2 interested as backup (${runId})`
       await guest2.getByLabel('Private message').fill(msg2)
-      await guest2.getByRole('checkbox', { name: /I agree to RePart/ }).check()
+      await guest2.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await guest2.getByRole('button', { name: 'Send message' }).click()
       await expect(guest2).toHaveURL(/#\/inbox\/.+/)
       await expect(guest2.getByRole('log', { name: 'Messages' })).toContainText(msg2)

@@ -172,12 +172,12 @@ export default function Onboarding({ start }: { start: () => void }) {
   return (
     <>
       {!dismissed && (
-        <section className="wrap onboard-wrap" aria-label="Welcome to RePart">
+        <section className="wrap onboard-wrap" aria-label="Welcome to FindHardware">
           <div className="onboard-strip">
             <p className="onboard-strip-copy">
               <Compass size={18} aria-hidden="true" />
               <span>
-                <b>New to RePart?</b>{' '}
+                <b>New to FindHardware?</b>{' '}
                 <span className="onboard-note">
                   See how to build or give away hardware without an account.
                 </span>
@@ -208,7 +208,7 @@ export default function Onboarding({ start }: { start: () => void }) {
       )}
 
       {open && (
-        <Modal title={active ? active.heading : 'Welcome to RePart'} close={closeModal}>
+        <Modal title={active ? active.heading : 'Welcome to FindHardware'} close={closeModal}>
           <div className="onboard-dialog">
             {!active ? (
               <>

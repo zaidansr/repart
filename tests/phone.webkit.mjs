@@ -176,7 +176,7 @@ async function run() {
       assert.ok(!dialogText.includes(owned), `Owned part "${owned}" should not be in wishlist dialog`)
     }
 
-    await dialog.getByRole('checkbox', { name: /I agree to RePart/ }).tap()
+    await dialog.getByRole('checkbox', { name: /I agree to FindHardware/ }).tap()
     await dialog.getByRole('button', { name: /Publish and get link|Update wishlist/i }).tap()
     await page.getByRole('heading', { name: 'Wishlist published' }).waitFor({ state: 'visible' })
 

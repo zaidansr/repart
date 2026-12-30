@@ -65,7 +65,7 @@ function Privacy() {
         <h1>Privacy notice</h1>
         <span className="trust-meta">Updated {UPDATED}</span>
         <p className="trust-lead">
-          RePart is built for makers in Singapore to plan builds and share spare hardware without
+          FindHardware is built for makers in Singapore to plan builds and share spare hardware without
           creating an account or password. Here is what stays on your device, what is sent to the
           server, and how long it is kept.
         </p>
@@ -74,7 +74,7 @@ function Privacy() {
       <section className="trust-section">
         <h2>Optional accounts &amp; guest access</h2>
         <p>
-          You can use RePart without an account, or create an optional account with a username and
+          You can use FindHardware without an account, or create an optional account with a username and
           password (plus an optional private email) to sync your posts, inbox, and saved projects
           across devices. Passwords are hashed with PBKDF2-SHA-256 and sessions expire after 30 days.
         </p>
@@ -112,7 +112,7 @@ function Privacy() {
         <p>
           If you publish a hardware offer or a parts wishlist, its title, description, general Singapore
           pickup area, parts list, category, condition, quantity, and any uploaded offer photo are
-          visible to anyone browsing RePart for up to 30 days.
+          visible to anyone browsing FindHardware for up to 30 days.
         </p>
         <p>
           Uploaded photos are converted to baseline JPEG and stripped of EXIF, ICC profile, thumbnail,
@@ -143,7 +143,7 @@ function Privacy() {
             date and your network IP address to enforce short-term rate limits.
           </li>
           <li>
-            <strong>Analytics:</strong> RePart does not use third-party analytics trackers, ad networks,
+            <strong>Analytics:</strong> FindHardware does not use third-party analytics trackers, ad networks,
             or advertising cookies.
           </li>
           <li>
@@ -204,7 +204,7 @@ function Terms() {
         <h1>Terms &amp; community rules</h1>
         <span className="trust-meta">Updated {UPDATED}</span>
         <p className="trust-lead">
-          RePart is a community tool for Singapore makers to plan projects, salvage reusable parts, and
+          FindHardware is a community tool for Singapore makers to plan projects, salvage reusable parts, and
           give away spare hardware for free. By posting or messaging on the exchange, you agree to
           follow these practical rules.
         </p>
@@ -214,7 +214,7 @@ function Terms() {
         <h2>Free hardware sharing only</h2>
         <ul className="trust-list">
           <li>
-            <strong>No selling or payments:</strong> all offers on RePart must be free. Never ask for or
+            <strong>No selling or payments:</strong> all offers on FindHardware must be free. Never ask for or
             send payment, deposits, or delivery fees.
           </li>
           <li>
@@ -229,7 +229,7 @@ function Terms() {
         <p>
           Do not post phone numbers, email addresses, home or unit numbers, or external links in public
           listings, photos, or chat. Use a general Singapore area (such as an MRT area) and arrange
-          pickup inside RePart chat.
+          pickup inside FindHardware chat.
         </p>
       </section>
 
@@ -241,7 +241,7 @@ function Terms() {
             station concourse or community centre). If you are under 18, involve a trusted adult.
           </li>
           <li>
-            <strong>Inspect before use:</strong> RePart does not inspect, test, or vouch for any
+            <strong>Inspect before use:</strong> FindHardware does not inspect, test, or vouch for any
             hardware. Check parts, voltages, mains wiring, and batteries (especially lithium cells)
             yourself before powering anything on.
           </li>
@@ -265,7 +265,7 @@ function Terms() {
       <section className="trust-section">
         <h2>As-is service</h2>
         <p>
-          RePart is provided as-is without warranties or guarantees of uptime, availability, or pickup
+          FindHardware is provided as-is without warranties or guarantees of uptime, availability, or pickup
           outcomes. You are responsible for backing up your guest access key if you want to keep access
           across devices. For questions or to flag a problem, use the{' '}
           <a href="#/support" className="trust-inline">
@@ -326,7 +326,7 @@ function Support() {
         <h1>Support</h1>
         <span className="trust-meta">Updated {UPDATED}</span>
         <p className="trust-lead">
-          Send a private note to the RePart operator about a bug, safety concern, or question.
+          Send a private note to the FindHardware operator about a bug, safety concern, or question.
         </p>
       </div>
 
@@ -555,7 +555,7 @@ function DeleteData({ user }: { user?: User | null }) {
           <Access />
         </div>
         <p style={{ marginTop: 12 }}>
-          If you no longer have your guest key, RePart cannot automatically verify that you own an old
+          If you no longer have your guest key, FindHardware cannot automatically verify that you own an old
           guest identity. You can contact the operator via the{' '}
           <a href="#/support" className="trust-inline">
             Support form

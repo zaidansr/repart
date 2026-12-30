@@ -35,7 +35,7 @@ export function useAgreement() {
           onChange={(e) => setChecked(e.target.checked)}
         />
         <span>
-          I agree to RePart’s{' '}
+          I agree to FindHardware’s{' '}
           <a href={prefix + '#/terms'} target="_blank" rel="noopener noreferrer">
             terms and community rules
           </a>{' '}
