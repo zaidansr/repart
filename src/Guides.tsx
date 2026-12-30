@@ -33,11 +33,11 @@ export default function Guides({ id }: { id?: string }) {
     if (!device) {
       return (
         <div className="wrap page guides">
-          <Back text="All devices" to="#/guides" />
+          <Back text="All devices" to="/guides" />
           <div className="empty">
             <h1>Device guide not found</h1>
             <p>This salvage guide entry does not exist or has moved.</p>
-            <a className="primary" href="#/guides">
+            <a className="primary" href="/guides">
               Browse all devices
             </a>
           </div>
@@ -48,7 +48,7 @@ export default function Guides({ id }: { id?: string }) {
     const related = projectsForDevice(device)
     return (
       <div className="wrap page guides">
-        <Back text="All devices" to="#/guides" />
+        <Back text="All devices" to="/guides" />
         <div className="split guides-detail">
           <div className="feature guides-overview">
             <img className="cover" src={img(device.id)} alt="" />
@@ -103,7 +103,7 @@ export default function Guides({ id }: { id?: string }) {
                       {partProjects.length > 0 && (
                         <div className="guides-part-links" aria-label={`Projects using ${name}`}>
                           {partProjects.map((p) => (
-                            <a className="guides-pill" key={p.id} href={'#/plan/' + p.id}>
+                            <a className="guides-pill" key={p.id} href={'/plan/' + p.id}>
                               {p.title}
                               <ArrowRight size={14} />
                             </a>
@@ -124,7 +124,7 @@ export default function Guides({ id }: { id?: string }) {
                 </div>
                 <div className="guides-project-list">
                   {related.map((p) => (
-                    <a className="rowlink guides-project-row" key={p.id} href={'#/plan/' + p.id}>
+                    <a className="rowlink guides-project-row" key={p.id} href={'/plan/' + p.id}>
                       <img src={img(p.id)} alt="" />
                       <div className="guides-project-info">
                         <span>{p.title}</span>
@@ -201,7 +201,7 @@ export default function Guides({ id }: { id?: string }) {
       {rows.length > 0 ? (
         <div className="grid guides-grid">
           {rows.map(({ device, related }) => (
-            <a className="card guides-card" key={device.id} href={'#/guides/' + device.id}>
+            <a className="card guides-card" key={device.id} href={'/guides/' + device.id}>
               <div className="picture">
                 <img src={img(device.id)} alt="" />
               </div>

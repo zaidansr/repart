@@ -12,6 +12,7 @@ for (const path of ['assets', 'images', 'icon.svg', 'photo-licenses.txt']) {
 await writeFile('docs/.nojekyll', '')
 await writeFile('docs/CNAME', 'findhardware.xyz\n')
 await writeFile('docs/index.html', index)
+await writeFile('docs/404.html', index)
 for (const file of await readdir('docs/assets')) {
   if (
     /^(?:index|web)-[\w-]+\.(?:js|css)$/.test(file) &&

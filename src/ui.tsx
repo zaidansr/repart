@@ -46,7 +46,7 @@ export function Modal({
     </dialog>
   )
 }
-export function Back({ to = '#/', text = 'All projects' }: { to?: string; text?: string }) {
+export function Back({ to = '/', text = 'All projects' }: { to?: string; text?: string }) {
   return (
     <a className="back" href={to}>
       <ArrowLeft size={17} />

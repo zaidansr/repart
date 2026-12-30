@@ -544,7 +544,7 @@ export default function Planner({
           {(active || canReset) && (
             <div className="planner-footer-links">
               {active ? (
-                <a className="text" href={'#/listing/' + active.id}>
+                <a className="text" href={'/listing/' + active.id}>
                   View shared wishlist <ArrowRight aria-hidden="true" />
                 </a>
               ) : (
@@ -572,7 +572,7 @@ export default function Planner({
             <div className="stack">
               <p>Anyone with the link can offer parts. Check your inbox for replies.</p>
               <CopyLink url={shareUrl(link)} />
-              <a className="text" href={'#/' + link}>
+              <a className="text" href={'/' + link}>
                 View wishlist <ArrowRight aria-hidden="true" />
               </a>
             </div>

@@ -36,7 +36,7 @@ export function Photos() {
       </p>
       {projects.map((p) => (
         <div key={p.id} className="rowlink">
-          <a href={'#/plan/' + p.id}>
+          <a href={'/plan/' + p.id}>
             <img src={img(p.id)} alt={p.title} />
           </a>
           <div>

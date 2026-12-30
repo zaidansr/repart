@@ -14,7 +14,7 @@ export function useAgreement() {
     }
   })
   const [checked, setChecked] = useState(false)
-  const prefix = isNative ? PUBLIC_URL : ''
+  const prefix = isNative ? PUBLIC_URL.replace(/\/$/, '') : ''
   return {
     ready: accepted || checked,
     remember() {
@@ -36,11 +36,11 @@ export function useAgreement() {
         />
         <span>
           I agree to FindHardware’s{' '}
-          <a href={prefix + '#/terms'} target="_blank" rel="noopener noreferrer">
+          <a href={prefix + '/terms'} target="_blank" rel="noopener noreferrer">
             terms and community rules
           </a>{' '}
           and have read the{' '}
-          <a href={prefix + '#/privacy'} target="_blank" rel="noopener noreferrer">
+          <a href={prefix + '/privacy'} target="_blank" rel="noopener noreferrer">
             privacy notice
           </a>
           .

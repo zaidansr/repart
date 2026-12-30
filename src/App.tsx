@@ -77,8 +77,16 @@ function mergeLibraries(a: Library, b: Library): Library {
   }
   return { saved, plans, offers }
 }
+function normalizePath() {
+  if (location.hash.startsWith('#/')) {
+    const clean = '/' + location.hash.slice(2).replace(/^\/+/, '')
+    history.replaceState(null, '', clean)
+    return clean
+  }
+  return location.pathname || '/'
+}
 export default function App() {
-  const [hash, setHash] = useState(location.hash)
+  const [pathname, setPathname] = useState(normalizePath)
   const [user, setUser] = useState<User | null>(null)
   const [migratedNotice, setMigratedNotice] = useState(false)
   const guestKey = dataKey(guestToken())
@@ -157,13 +165,13 @@ export default function App() {
   const [failure, error] = useState('')
   const [creating, create] = useState(false)
   const [title, setTitle] = useState('')
-  const [route, id] = hash.slice(2).split('/')
+  const [route = '', id = ''] = pathname.replace(/^\/+/, '').split('/')
   const page = route === 'welcome' ? '' : route
   useEffect(() => {
     if (route === 'welcome') {
       window.dispatchEvent(new Event('repart-onboard'))
-      history.replaceState(null, '', '#/')
-      setHash('#/')
+      history.replaceState(null, '', '/')
+      setPathname('/')
     }
   }, [route])
   function update(data: Partial<Library>) {
@@ -189,13 +197,41 @@ export default function App() {
   }
   useEffect(() => {
     const move = () => {
-      setHash(location.hash)
+      setPathname(normalizePath())
       create(false)
       window.scrollTo(0, 0)
       document.getElementById('main')?.focus({ preventScroll: true })
     }
+    const onLinkClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+        return
+      const target = e.target
+      if (!(target instanceof Element)) return
+      const a = target.closest<HTMLAnchorElement>('a[href]')
+      if (!a || a.target || a.hasAttribute('download')) return
+      const raw = a.getAttribute('href')
+      if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:')) return
+      let url: URL
+      try {
+        url = new URL(a.href, location.href)
+      } catch {
+        return
+      }
+      if (url.origin !== location.origin) return
+      e.preventDefault()
+      if (url.pathname !== location.pathname || url.search !== location.search || location.hash) {
+        history.pushState(null, '', url.pathname + url.search)
+        move()
+      }
+    }
+    window.addEventListener('popstate', move)
     window.addEventListener('hashchange', move)
-    return () => window.removeEventListener('hashchange', move)
+    document.addEventListener('click', onLinkClick)
+    return () => {
+      window.removeEventListener('popstate', move)
+      window.removeEventListener('hashchange', move)
+      document.removeEventListener('click', onLinkClick)
+    }
   }, [])
   useEffect(() => {
     let active = true
@@ -230,7 +266,7 @@ export default function App() {
       clearInterval(timer)
       window.removeEventListener('focus', reload)
     }
-  }, [hash])
+  }, [pathname])
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key === storageKey) set(readLibrary(storageKey))
@@ -242,6 +278,33 @@ export default function App() {
   }, [storageKey])
   const project = projects.find((p) => p.id === id)
   const plan = (Object.hasOwn(lib.plans, id) && lib.plans[id]) || (project && planFor(project))
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '': 'FindHardware — Free hardware for Singapore makers',
+      saved: 'Saved projects — FindHardware',
+      guides: id
+        ? (devices.find((d) => d.id === id)?.title || 'Device') + ' salvage guide — FindHardware'
+        : 'Salvage guide — FindHardware',
+      exchange: 'Hardware exchange — FindHardware',
+      give: 'Give hardware — FindHardware',
+      listing: 'Hardware listing — FindHardware',
+      edit: 'Edit listing — FindHardware',
+      inbox: id ? 'Conversation — FindHardware' : 'Inbox — FindHardware',
+      login: 'Sign in — FindHardware',
+      signup: 'Create account — FindHardware',
+      account: 'Account settings — FindHardware',
+      privacy: 'Privacy notice — FindHardware',
+      terms: 'Terms & community rules — FindHardware',
+      support: 'Support — FindHardware',
+      delete: 'Delete data — FindHardware',
+      help: 'How it works — FindHardware',
+      photos: 'Photo credits — FindHardware',
+    }
+    document.title =
+      page === 'plan' && plan
+        ? `${plan.title} — FindHardware`
+        : titles[page] || 'FindHardware — Singapore hardware exchange'
+  }, [page, id, plan?.title])
   const start = () => {
     setTitle('')
     create(true)
@@ -265,7 +328,7 @@ export default function App() {
       </a>
       <header>
         <div className="wrap top">
-          <a className="brand" href="#/">
+          <a className="brand" href="/">
             <img alt="" src={import.meta.env.BASE_URL + 'icon.svg'} />
             FindHardware
           </a>
@@ -273,7 +336,7 @@ export default function App() {
             {links.map(([path, label]) => (
               <a
                 key={path}
-                href={'#/' + path}
+                href={'/' + path}
                 aria-current={
                   page === path ||
                   (!path && page === 'plan') ||
@@ -290,7 +353,7 @@ export default function App() {
             <a
               aria-current={page === 'saved' ? 'page' : undefined}
               className="icon"
-              href="#/saved"
+              href="/saved"
               title="Saved projects"
               aria-label="Saved projects"
             >
@@ -299,7 +362,7 @@ export default function App() {
             <a
               aria-current={page === 'inbox' ? 'page' : undefined}
               className="icon"
-              href="#/inbox"
+              href="/inbox"
               title="Inbox"
               aria-label="Inbox"
             >
@@ -311,14 +374,14 @@ export default function App() {
                 ['login', 'signup', 'account'].includes(page) ? 'page' : undefined
               }
               className="account-btn"
-              href={user ? '#/account' : '#/login'}
+              href={user ? '/account' : '/login'}
               title={user ? 'Account (@' + user.username + ')' : 'Sign in'}
               aria-label={user ? 'Account (@' + user.username + ')' : 'Sign in'}
             >
               {user ? <UserIcon /> : <LogIn />}
               <span className="account-btn-label">{user ? user.username : 'Sign in'}</span>
             </a>
-            <a className="primary" href="#/give">
+            <a className="primary" href="/give">
               <Plus />
               Give hardware
             </a>
@@ -364,7 +427,7 @@ export default function App() {
           <Guides id={id} />
         ) : (
           <Exchange
-            key={hash}
+            key={pathname}
             page={page}
             id={id}
             posts={posts}
@@ -392,12 +455,12 @@ export default function App() {
           >
             Quick tour
           </button>
-          <a href="#/help">How it works</a>
-          <a href="#/photos">Photo credits</a>
-          <a href="#/terms">Community rules</a>
-          <a href="#/privacy">Privacy</a>
-          <a href="#/support">Support</a>
-          <a href="#/delete">Delete data</a>
+          <a href="/help">How it works</a>
+          <a href="/photos">Photo credits</a>
+          <a href="/terms">Community rules</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/support">Support</a>
+          <a href="/delete">Delete data</a>
         </div>
       </footer>
       {creating && (
@@ -517,7 +580,7 @@ function Catalog({
         </div>
         {saved &&
           plans.map((p) => (
-            <a className="rowlink" key={p.id} href={'#/plan/' + p.id}>
+            <a className="rowlink" key={p.id} href={'/plan/' + p.id}>
               <Wrench />
               {p.title}
               <span>{p.items.length} parts</span>
@@ -560,7 +623,7 @@ function Catalog({
         {foundDevices.length > 0 && (
           <div className="found">
             {foundDevices.map((d) => (
-              <a key={d.id} className="rowlink" href={'#/guides/' + d.id}>
+              <a key={d.id} className="rowlink" href={'/guides/' + d.id}>
                 <img src={img(d.id)} alt="" />
                 <span>
                   {d.title}
@@ -591,7 +654,7 @@ function Catalog({
                 : 'Try a different part or start your own list.'}
             </p>
             {saved ? (
-              <a className="primary" href="#/">
+              <a className="primary" href="/">
                 Explore projects
               </a>
             ) : (
@@ -660,7 +723,7 @@ function ProjectCard({
   const items = plan?.items || p.items
   return (
     <article className="card">
-      <a href={'#/plan/' + p.id}>
+      <a href={'/plan/' + p.id}>
         <div className={'picture shot-' + p.id}>
           <img src={img(p.id)} alt="" width="762" height="506" />
         </div>
@@ -715,7 +778,7 @@ function Help() {
       <h2>Get replies and arrange pickup</h2>
       <p>
         Check your{' '}
-        <a href="#/inbox" className="text">
+        <a href="/inbox" className="text">
           inbox
         </a>{' '}
         for messages. There are no email alerts. Reserve an offer from the chat, meet at a supervised
@@ -743,7 +806,7 @@ function Help() {
         manage your posts, and we cannot recover a lost guest key.
       </p>
       <div className="horizontal" style={{ gap: 12, flexWrap: 'wrap' }}>
-        <a className="outline" href="#/login">
+        <a className="outline" href="/login">
           Sign in or create account
         </a>
         <Access />
@@ -754,7 +817,7 @@ function Help() {
         seven days after closing, whichever comes first. A daily network identifier helps limit spam. A
         record of confirmed handoffs is kept for up to 90 days.
       </p>
-      <a className="text" href="#/">
+      <a className="text" href="/">
         Explore projects <ArrowRight />
       </a>
     </div>

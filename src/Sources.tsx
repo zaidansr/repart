@@ -58,7 +58,7 @@ export function Sources({
         <div className="planner-sources-section">
           <h4>Free on FindHardware</h4>
           {offers.map(({ post: l, type }) => (
-            <a key={l.id} className="rowlink" href={'#/listing/' + l.id}>
+            <a key={l.id} className="rowlink" href={'/listing/' + l.id}>
               <span>
                 {l.title}
                 <small>
@@ -74,7 +74,7 @@ export function Sources({
         <div className="planner-sources-section">
           <h4>Possible salvage</h4>
           {salvage.map((d) => (
-            <a key={d.id} className="rowlink" href={'#/guides/' + d.id}>
+            <a key={d.id} className="rowlink" href={'/guides/' + d.id}>
               <img src={img(d.id)} alt="" />
               <span>
                 {d.title}

@@ -12,7 +12,7 @@ try {
   const page = await browser.newPage({viewport:{width,height: width === 390?844:850}})
   const errors = []
   page.on('pageerror',err=>errors.push(err.message))
-  page.on('response',res=> {if(res.status()>=400)errors.push(String(res.status())+' '+new URL(res.url()).pathname)})
+  page.on('response',res=> {if(res.status()>=400 && !(res.status()===404 && res.request().resourceType()==='document'))errors.push(String(res.status())+' '+new URL(res.url()).pathname)})
   await page.route('**/*',route=>{
     const r = route.request()
     if (r.method()==='POST' && (r.url()!==api || !['inbox','browse','me'].includes(r.postDataJSON().action))) {
@@ -23,11 +23,11 @@ try {
   })
   page.setDefaultTimeout(16000)
   const check = async () => {
-    assert.equal(await page.evaluate(()=> document.documentElement.scrollWidth<=innerWidth + 1),true,'Overflow on '+new URL(page.url()).hash)
+    assert.equal(await page.evaluate(()=> document.documentElement.scrollWidth<=innerWidth + 1),true,'Overflow on '+new URL(page.url()).pathname)
     assert.equal(await page.locator('[role=alert]').count(),0)
   }
-  const response = await page.goto(base+'?build='+expected.split('/')[1]+'#/welcome')
-  assert.ok(response.ok())
+  const response = await page.goto(base+'welcome?build='+expected.split('/')[1])
+  assert.ok(response.status() === 200 || response.status() === 404)
   assert.ok((await response.text()).includes(expected),'Waiting for GitHub Pages release '+expected)
   const modal = page.getByRole('dialog')
   await modal.getByRole('button',{name:/Build a project/}).click()
@@ -46,14 +46,15 @@ try {
   await modal.waitFor()
   await page.keyboard.press('Escape')
   const got = page.waitForResponse(r=>r.url()===api && r.request().method()==='POST' && r.request().postDataJSON().action==='browse')
-  await page.locator('header a[href="#/exchange"]').click()
+  await page.locator('header a[href="/exchange"]').click()
   assert.equal((await got).status(),200)
   await check()
   for (const path of ['give','guides','terms','support','privacy','delete','photos','inbox','login','signup','account']) {
-    await page.goto(base+'?build='+expected.split('/')[1]+'#/'+path)
-    await page.waitForFunction(path=>location.hash==='#/'+path,path)
+    await page.goto(base+path+'?build='+expected.split('/')[1])
+    await page.waitForFunction(path=>location.pathname==='/'+path,path)
     await page.locator('main h1').first().waitFor()
     await page.evaluate(()=>document.fonts.ready)
+    assert.ok((await page.title()).includes('FindHardware'))
     await check()
   }
   assert.deepEqual(errors,[])

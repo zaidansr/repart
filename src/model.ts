@@ -90,12 +90,16 @@ export const time = (t: number) =>
     minute: '2-digit',
     timeZone: 'Asia/Singapore',
   }).format(t)
-export const href = (path: string) => '#/' + path
+export const href = (path: string) => '/' + path.replace(/^\/+/, '')
 export const go = (path: string) => {
-  location.hash = href(path)
+  const next = href(path)
+  if (location.pathname !== next || location.hash) {
+    history.pushState(null, '', next)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+  }
 }
 export const shareUrl = (path: string) =>
-  (isNative ? PUBLIC_URL : location.origin + location.pathname) + href(path)
+  (isNative ? PUBLIC_URL.replace(/\/$/, '') : location.origin) + href(path)
 export const pending = (plan: Plan) =>
   plan.items.filter((i) => i.have < i.qty).map((i) => ({ name: i.name, qty: i.qty - i.have }))
 export const planFor = (p: Project): Plan => ({

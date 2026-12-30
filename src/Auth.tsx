@@ -107,7 +107,7 @@ export function AuthPage({
   if (user) {
     return (
       <div className="wrap page auth-page">
-        <Back to="#/" text="All projects" />
+        <Back to="/" text="All projects" />
         <div className="auth-card stack">
           <div className="auth-success" role="status">
             <CheckCircle2 size={20} />
@@ -115,11 +115,11 @@ export function AuthPage({
           </div>
           <p>Your saved projects, listings, and inbox are linked to your account.</p>
           <div className="account-actions">
-            <a className="primary" href="#/account">
+            <a className="primary" href="/account">
               <UserIcon size={18} />
               Account settings
             </a>
-            <a className="outline" href="#/inbox">
+            <a className="outline" href="/inbox">
               Open inbox
             </a>
           </div>
@@ -198,14 +198,14 @@ export function AuthPage({
 
   return (
     <div className="wrap page auth-page">
-      <Back to="#/" text="All projects" />
+      <Back to="/" text="All projects" />
       <div className="auth-card">
         <div className="auth-tabs" role="navigation" aria-label="Authentication">
-          <a href="#/login" aria-current={mode === 'login' ? 'page' : undefined}>
+          <a href="/login" aria-current={mode === 'login' ? 'page' : undefined}>
             <LogIn size={16} />
             Sign in
           </a>
-          <a href="#/signup" aria-current={mode === 'signup' ? 'page' : undefined}>
+          <a href="/signup" aria-current={mode === 'signup' ? 'page' : undefined}>
             <UserPlus size={16} />
             Create account
           </a>
@@ -249,7 +249,7 @@ export function AuthPage({
               </button>
             </form>
             <div className="auth-footer">
-              New to FindHardware? <a href="#/signup">Create an account</a> — or keep browsing and posting
+              New to FindHardware? <a href="/signup">Create an account</a> — or keep browsing and posting
               as a guest without signing in.
             </div>
           </>
@@ -341,11 +341,11 @@ export function AuthPage({
                 />
                 <span>
                   I agree to FindHardware’s{' '}
-                  <a href="#/terms" target="_blank" rel="noopener noreferrer">
+                  <a href="/terms" target="_blank" rel="noopener noreferrer">
                     terms and community rules
                   </a>{' '}
                   and have read the{' '}
-                  <a href="#/privacy" target="_blank" rel="noopener noreferrer">
+                  <a href="/privacy" target="_blank" rel="noopener noreferrer">
                     privacy notice
                   </a>
                   .
@@ -357,7 +357,7 @@ export function AuthPage({
               </button>
             </form>
             <div className="auth-footer">
-              Already have an account? <a href="#/login">Sign in</a>
+              Already have an account? <a href="/login">Sign in</a>
             </div>
           </>
         )}
@@ -396,7 +396,7 @@ export function AccountPage({
   if (!user) {
     return (
       <div className="wrap page account-page">
-        <Back to="#/" text="All projects" />
+        <Back to="/" text="All projects" />
         <div className="account-section stack">
           <h1>You’re using guest mode</h1>
           <p>
@@ -404,11 +404,11 @@ export function AccountPage({
             across devices without managing a manual key file.
           </p>
           <div className="account-actions">
-            <a className="primary" href="#/login">
+            <a className="primary" href="/login">
               <LogIn size={18} />
               Sign in
             </a>
-            <a className="outline" href="#/signup">
+            <a className="outline" href="/signup">
               <UserPlus size={18} />
               Create account
             </a>
@@ -425,7 +425,7 @@ export function AccountPage({
           </p>
           <div className="account-actions">
             <Access />
-            <a className="text" href="#/delete">
+            <a className="text" href="/delete">
               Delete guest data
             </a>
           </div>
@@ -504,7 +504,7 @@ export function AccountPage({
 
   return (
     <div className="wrap page account-page">
-      <Back to="#/" text="All projects" />
+      <Back to="/" text="All projects" />
 
       <div className="account-hero">
         <div className="account-avatar" aria-hidden="true">
@@ -673,7 +673,7 @@ export function AccountPage({
           Permanently remove your account, synced projects, listings, photos, and message threads.
         </p>
         <div className="account-actions">
-          <a className="outline" href="#/delete">
+          <a className="outline" href="/delete">
             <Trash2 size={16} />
             Go to delete account
           </a>

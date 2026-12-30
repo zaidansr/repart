@@ -48,7 +48,7 @@ function Offer({ listing }: { listing?: Listing }) {
   const image = jpeg ? 'data:image/jpeg;base64,' + jpeg : keep && listing ? photoUrl(listing) : ''
   return (
     <div className="wrap page">
-      <Back to="#/exchange" text="Exchange" />
+      <Back to="/exchange" text="Exchange" />
       <div className="split form-layout">
         <form
           className="stack"
@@ -315,7 +315,7 @@ function Market({ posts, start, loading }: { posts: Listing[]; start: () => void
       ) : data.length ? (
         <div className="grid">
           {data.map((l) => (
-            <a className="card" key={l.id} href={'#/listing/' + l.id}>
+            <a className="card" key={l.id} href={'/listing/' + l.id}>
               <Picture l={l} />
               <div className="between">
                 <span className="tag">
@@ -356,10 +356,10 @@ function Market({ posts, start, loading }: { posts: Listing[]; start: () => void
             </button>
           ) : (
             <div className="horizontal">
-              <a href="#/give" className="primary">
+              <a href="/give" className="primary">
                 Give hardware
               </a>
-              <a href="#/" className="outline">
+              <a href="/" className="outline">
                 Plan a project
               </a>
             </div>
@@ -381,7 +381,7 @@ function ListingDetail({ post: l, inbox }: { post: Listing; inbox?: Inbox }) {
   const ownPlan = l.template && projects.some((p) => p.id === l.template)
   return (
     <div className="wrap page">
-      <Back to="#/exchange" text="Exchange" />
+      <Back to="/exchange" text="Exchange" />
       <div className="split">
         <div className="listing-intro">
           <Picture l={l} />
@@ -407,7 +407,7 @@ function ListingDetail({ post: l, inbox }: { post: Listing; inbox?: Inbox }) {
             Posted {date(l.created)} · Expires {date(l.created + lifetime)}
           </small>
           {ownPlan && (
-            <a className="text" href={'#/plan/' + l.template}>
+            <a className="text" href={'/plan/' + l.template}>
               Explore this project <ArrowRight />
             </a>
           )}
@@ -445,7 +445,7 @@ function ListingDetail({ post: l, inbox }: { post: Listing; inbox?: Inbox }) {
               <CopyLink url={link} />
               <p>Send the link to your club or group chat. Replies will arrive in your FindHardware inbox.</p>
               {chats.map((t) => (
-                <a key={t.id} className="rowlink" href={'#/inbox/' + t.id}>
+                <a key={t.id} className="rowlink" href={'/inbox/' + t.id}>
                   <span>
                     Conversation {t.id.slice(0, 5)}
                     <small>{t.last}</small>
@@ -455,11 +455,11 @@ function ListingDetail({ post: l, inbox }: { post: Listing; inbox?: Inbox }) {
               ))}
               <div className="horizontal chat-actions">
                 {!wish && (
-                  <a className="outline" href={'#/edit/' + l.id}>
+                  <a className="outline" href={'/edit/' + l.id}>
                     Edit offer
                   </a>
                 )}
-                <a href="#/inbox" className="text">
+                <a href="/inbox" className="text">
                   Inbox <ArrowRight />
                 </a>
                 <ClosePost listing={l} />
@@ -469,7 +469,7 @@ function ListingDetail({ post: l, inbox }: { post: Listing; inbox?: Inbox }) {
           ) : (
             <>
               {chats.length > 0 && (
-                <a className="outline" href={'#/inbox/' + chats[0].id}>
+                <a className="outline" href={'/inbox/' + chats[0].id}>
                   Open conversation <ArrowRight />
                 </a>
               )}
@@ -570,7 +570,10 @@ export default function Exchange({
     fail('')
     api<Listing>('read', { id })
       .then((l) => {
-        if (!cancelled) set(l)
+        if (!cancelled) {
+          set(l)
+          document.title = `${l.title} — FindHardware`
+        }
       })
       .catch((e) => {
         if (!cancelled) fail(labelOf(e))
@@ -595,7 +598,7 @@ export default function Exchange({
     return (
       <div className="wrap page empty">
         <h2>{failure || 'Page unavailable'}</h2>
-        <Back to="#/exchange" text="Go to the exchange" />
+        <Back to="/exchange" text="Go to the exchange" />
       </div>
     )
   if (!post) return <div className="wrap page">Opening listing…</div>

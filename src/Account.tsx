@@ -112,7 +112,7 @@ export function Access() {
                   e.preventDefault()
                   try {
                     restore(key.trim())
-                    location.hash = '#/inbox'
+                    history.replaceState(null, '', '/inbox')
                     location.reload()
                   } catch (e) {
                     status(labelOf(e))

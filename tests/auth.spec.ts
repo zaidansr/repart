@@ -21,7 +21,7 @@ test('signup, library sync across browsers, profile update, password change, and
   // Navigate to Sign in -> Create account
   await page1.locator('header a.account-btn').click()
   await expect(page1.getByRole('heading', { name: 'Welcome back' })).toBeVisible()
-  await page1.locator('.auth-tabs a[href="#/signup"]').click()
+  await page1.locator('.auth-tabs a[href="/signup"]').click()
   await expect(page1.getByRole('heading', { name: 'Create your FindHardware account' })).toBeVisible()
 
   // Fill signup form
@@ -43,7 +43,7 @@ test('signup, library sync across browsers, profile update, password change, and
   await page2.addInitScript(() => {
     localStorage.setItem('repart-onboarded-v1', '1')
   })
-  await page2.goto('/#/login')
+  await page2.goto('/login')
   await page2.getByLabel('Username or email').fill(email)
   await page2.getByLabel('Password', { exact: true }).fill(pass1)
   await page2.getByRole('button', { name: 'Sign in' }).click()
@@ -55,7 +55,7 @@ test('signup, library sync across browsers, profile update, password change, and
   expect(overflow).toBe(false)
 
   // Saved project is present in ctx2
-  await page2.goto('/#/saved')
+  await page2.goto('/saved')
   await expect(page2.locator('.grid .card')).toHaveCount(1)
 
   // Update profile & password in ctx1
@@ -70,12 +70,12 @@ test('signup, library sync across browsers, profile update, password change, and
   await expect(page1.getByText('Password updated.')).toBeVisible()
 
   // Delete account cleanly
-  await page1.goto('/#/delete')
+  await page1.goto('/delete')
   await expect(page1.getByRole('heading', { name: 'Delete account & data' })).toBeVisible()
   await page1.getByLabel('Password').fill(pass2)
   await page1.getByLabel('Type DELETE to confirm').fill('DELETE')
   await page1.getByRole('button', { name: 'Delete my account & data' }).click()
-  await expect(page1.locator('header a.account-btn')).toHaveAttribute('href', '#/login')
+  await expect(page1.locator('header a.account-btn')).toHaveAttribute('href', '/login')
 
   await ctx1.close()
   await ctx2.close()

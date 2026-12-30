@@ -41,8 +41,8 @@ export async function openExternal(url: string): Promise<void> {
 }
 
 function isHomeRoute(): boolean {
-  const hash = location.hash
-  return !hash || hash === '#' || hash === '#/' || hash === '#/welcome'
+  const p = location.pathname
+  return !p || p === '/' || p === '/welcome'
 }
 
 let initialized = false
@@ -92,7 +92,8 @@ export function initNative(): void {
       if (canGoBack) {
         history.back()
       } else {
-        location.hash = '#/'
+        history.pushState(null, '', '/')
+        window.dispatchEvent(new PopStateEvent('popstate'))
       }
       return
     }

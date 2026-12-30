@@ -26,7 +26,7 @@ import { Back } from './ui'
 
 function Caption({ row }: { row: ThreadSummary }) {
   return (
-    <a className="thread-row" href={'#/inbox/' + row.id}>
+    <a className="thread-row" href={'/inbox/' + row.id}>
       <div className="between">
         <b>{row.title}</b>
         <small>{time(row.at)}</small>
@@ -57,7 +57,7 @@ export function InboxPage({
       <div className="between titleline">
         <h1>Inbox</h1>
         {user ? (
-          <a className="text" href="#/account">
+          <a className="text" href="/account">
             Signed in as @{user.username}
           </a>
         ) : (
@@ -88,7 +88,7 @@ export function InboxPage({
                   Offer a part from someone’s wishlist or ask about an item on the exchange. Replies
                   will appear here.
                 </p>
-                <a className="outline" href="#/exchange">
+                <a className="outline" href="/exchange">
                   Browse exchange <ArrowRight />
                 </a>
               </div>
@@ -99,7 +99,7 @@ export function InboxPage({
               <Archive /> Your posts
             </h2>
             {data?.list.map((l) => (
-              <a key={l.id} className="rowlink" href={'#/listing/' + l.id}>
+              <a key={l.id} className="rowlink" href={'/listing/' + l.id}>
                 <span>
                   {l.title}
                   <small>
@@ -112,7 +112,7 @@ export function InboxPage({
             {data && !data.list.length && (
               <p>
                 You have no open posts.{' '}
-                <a className="text" href="#/give">
+                <a className="text" href="/give">
                   Give hardware
                 </a>
               </p>
@@ -127,7 +127,7 @@ export function InboxPage({
               ) : (
                 <span>
                   This inbox belongs to this browser.{' '}
-                  <a className="text" href="#/signup">
+                  <a className="text" href="/signup">
                     Create an account
                   </a>{' '}
                   to sync across devices, or use Guest access to back up your key.
@@ -200,7 +200,7 @@ export function Chat({ id, refresh }: { id: string; refresh: () => void }) {
   const reserved = l?.reserved
   return (
     <div className="wrap page chatpage">
-      <Back to="#/inbox" text="Inbox" />
+      <Back to="/inbox" text="Inbox" />
       {loadErr && (
         <div className="error">
           {loadErr}
@@ -214,7 +214,7 @@ export function Chat({ id, refresh }: { id: string; refresh: () => void }) {
           <div className="between">
             <h1>{l.title}</h1>
             {!l.closed && (
-              <a className="text" href={'#/listing/' + l.id}>
+              <a className="text" href={'/listing/' + l.id}>
                 View listing <ArrowRight />
               </a>
             )}

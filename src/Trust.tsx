@@ -19,10 +19,10 @@ const UPDATED = '30 December 2026'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const TABS = [
-  { id: 'privacy', label: 'Privacy', href: '#/privacy', icon: Shield },
-  { id: 'terms', label: 'Terms & rules', href: '#/terms', icon: FileText },
-  { id: 'support', label: 'Support', href: '#/support', icon: LifeBuoy },
-  { id: 'delete', label: 'Delete data', href: '#/delete', icon: Trash2 },
+  { id: 'privacy', label: 'Privacy', href: '/privacy', icon: Shield },
+  { id: 'terms', label: 'Terms & rules', href: '/terms', icon: FileText },
+  { id: 'support', label: 'Support', href: '/support', icon: LifeBuoy },
+  { id: 'delete', label: 'Delete data', href: '/delete', icon: Trash2 },
 ] as const
 
 function clearGuestStorage(currentKey: string, userId?: string) {
@@ -41,7 +41,7 @@ export function Trust({ page, user }: { page: string; user?: User | null }) {
   const active = TABS.some((t) => t.id === page) ? page : 'privacy'
   return (
     <div className="wrap page trust">
-      <Back to="#/" text="All projects" />
+      <Back to="/" text="All projects" />
       <nav className="trust-nav" aria-label="Trust and support">
         {TABS.map(({ id, label, href, icon: Icon }) => (
           <a key={id} href={href} aria-current={active === id ? 'page' : undefined}>
@@ -85,7 +85,7 @@ function Privacy() {
           posts and read your messages, so keep backups private.
         </p>
         <div className="trust-actions">
-          <a href="#/login" className="outline">
+          <a href="/login" className="outline">
             Sign in or create account
           </a>
           <Access />
@@ -182,12 +182,12 @@ function Privacy() {
         <h2>Deleting your data &amp; contact</h2>
         <p>
           You can delete your current guest data directly from{' '}
-          <a href="#/delete" className="trust-inline">
+          <a href="/delete" className="trust-inline">
             Delete data
           </a>
           . If you lost your guest key, we cannot automatically verify ownership of an old guest
           identity; you can still reach the operator via the{' '}
-          <a href="#/support" className="trust-inline">
+          <a href="/support" className="trust-inline">
             Support form
           </a>
           .
@@ -268,7 +268,7 @@ function Terms() {
           FindHardware is provided as-is without warranties or guarantees of uptime, availability, or pickup
           outcomes. You are responsible for backing up your guest access key if you want to keep access
           across devices. For questions or to flag a problem, use the{' '}
-          <a href="#/support" className="trust-inline">
+          <a href="/support" className="trust-inline">
             Support form
           </a>
           .
@@ -354,7 +354,7 @@ function Support() {
               <button type="button" className="outline" onClick={() => setRefId('')}>
                 Send another message
               </button>
-              <a href="#/" className="text">
+              <a href="/" className="text">
                 Back to projects
               </a>
             </div>
@@ -409,7 +409,7 @@ function Support() {
         <h2>Lost your guest key?</h2>
         <p>
           If you still have access on this device, you can delete your data immediately on the{' '}
-          <a href="#/delete" className="trust-inline">
+          <a href="/delete" className="trust-inline">
             Delete data
           </a>{' '}
           page. If you lost your guest key, you can describe the old listing here, but we cannot
@@ -441,7 +441,7 @@ function DeleteData({ user }: { user?: User | null }) {
         await api('deleteGuest', { confirm: 'DELETE' })
       }
       clearGuestStorage(currentKey, user?.id)
-      location.hash = '#/'
+      history.replaceState(null, '', '/')
       location.reload()
     } catch (err) {
       setError(labelOf(err))
@@ -557,7 +557,7 @@ function DeleteData({ user }: { user?: User | null }) {
         <p style={{ marginTop: 12 }}>
           If you no longer have your guest key, FindHardware cannot automatically verify that you own an old
           guest identity. You can contact the operator via the{' '}
-          <a href="#/support" className="trust-inline">
+          <a href="/support" className="trust-inline">
             Support form
           </a>{' '}
           with details of the listing, though manual removal is not guaranteed without verification.
