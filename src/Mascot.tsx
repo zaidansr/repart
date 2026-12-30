@@ -1,7 +1,7 @@
 export function Mascot({
   size = 180,
   className = '',
-  label = 'FindHardware scrap-bot mascot',
+  label = 'FindHardware scrap-bot mascot made of a Raspberry Pi, OLED screen, servos, jumper wires and robot wheels',
 }: {
   size?: number
   className?: string
@@ -12,13 +12,13 @@ export function Mascot({
       className={'mascot ' + className}
       width={size}
       height={Math.round(size * 1.12)}
-      viewBox="0 0 220 246"
+      viewBox="0 0 230 258"
       role="img"
       aria-label={label}
     >
       <style>{`
-        .mascot-float { animation: mascotBob 3.8s ease-in-out infinite; transform-origin: 110px 120px; }
-        .mascot-blink { animation: mascotBlink 5.2s infinite; transform-origin: 110px 62px; }
+        .mascot-float { animation: mascotBob 3.8s ease-in-out infinite; transform-origin: 115px 128px; }
+        .mascot-blink { animation: mascotBlink 5.2s infinite; transform-origin: 115px 62px; }
         @keyframes mascotBob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
         @keyframes mascotBlink { 0%,92%,100% { transform: scaleY(1); } 95%,97% { transform: scaleY(0.12); } }
         @media (prefers-reduced-motion: reduce) {
@@ -26,151 +26,195 @@ export function Mascot({
         }
       `}</style>
 
-      {/* Soft sky-blue ground shadow */}
-      <ellipse cx="110" cy="234" rx="58" ry="8" fill="#0284c7" fillOpacity="0.14" />
+      {/* Soft ground shadow */}
+      <ellipse cx="115" cy="245" rx="64" ry="8" fill="#0284c7" fillOpacity="0.14" />
 
       <g className="mascot-float">
-        {/* === LEFT LEG: ribbed heatsink + threaded rod + rubber robot wheel === */}
+        {/* === LEFT LEG: Black finned heatsink + brass M3 hex standoff + yellow/black TT robot wheel === */}
         <g>
-          {/* Hip joint */}
-          <rect x="78" y="170" width="18" height="10" rx="3" fill="#64748b" />
-          {/* Heatsink thigh */}
-          <rect x="74" y="178" width="24" height="24" rx="4" fill="#94a3b8" stroke="#334155" strokeWidth="2.2" />
-          <path d="M79 180v20M84 180v20M89 180v20M93 180v20" stroke="#475569" strokeWidth="1.6" />
-          {/* Threaded M3 rod shin */}
-          <rect x="83" y="202" width="6" height="16" fill="#cbd5e1" stroke="#334155" strokeWidth="1.8" />
-          <path d="M83 206h6M83 210h6M83 214h6" stroke="#64748b" strokeWidth="1.2" />
-          {/* Salvaged rubber robot wheel foot */}
-          <circle cx="86" cy="221" r="13" fill="#1e293b" stroke="#0f172a" strokeWidth="2.2" />
-          <circle cx="86" cy="221" r="6" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.8" />
-          <circle cx="86" cy="221" r="2" fill="#e0f2fe" />
+          {/* Black anodized heatsink thigh */}
+          <rect x="76" y="179" width="24" height="25" rx="3" fill="#1e293b" stroke="#0f172a" strokeWidth="2" />
+          <path d="M81 180v23M86 180v23M91 180v23M95 180v23" stroke="#475569" strokeWidth="1.6" />
+          {/* Brass M3 hex standoff shin */}
+          <rect x="84.5" y="204" width="7" height="16" rx="1" fill="#d97706" stroke="#78350f" strokeWidth="1.6" />
+          <path d="M85 208h6M85 212h6M85 216h6" stroke="#fde68a" strokeWidth="1.1" />
+          {/* Classic yellow-rim / black-tire TT robot car wheel */}
+          <circle cx="88" cy="228" r="15" fill="#111827" stroke="#020617" strokeWidth="2" />
+          <circle cx="88" cy="228" r="10" fill="#facc15" stroke="#a16207" strokeWidth="1.5" />
+          <path d="M88 218v20M78 228h20" stroke="#ca8a04" strokeWidth="1.6" />
+          <circle cx="88" cy="228" r="3.5" fill="#ffffff" stroke="#854d0e" strokeWidth="1.4" />
         </g>
 
-        {/* === RIGHT LEG: bent L-bracket + servo knee + bolted metal foot === */}
+        {/* === RIGHT LEG: White mini breadboard thigh + blue SG90 servo knee + metal L-bracket foot === */}
         <g>
-          <rect x="124" y="170" width="18" height="10" rx="3" fill="#64748b" />
-          {/* Perforated aluminium strap thigh */}
-          <rect x="126" y="178" width="16" height="22" rx="3" fill="#cbd5e1" stroke="#334155" strokeWidth="2.2" />
-          <circle cx="134" cy="185" r="2.2" fill="#475569" />
-          <circle cx="134" cy="193" r="2.2" fill="#475569" />
-          {/* Blue micro-servo knee */}
-          <rect x="122" y="198" width="24" height="15" rx="3" fill="#0284c7" stroke="#0c4a6e" strokeWidth="2.2" />
-          <circle cx="138" cy="205.5" r="4" fill="#e0f2fe" stroke="#0c4a6e" strokeWidth="1.5" />
-          {/* Metal footplate with bolts */}
-          <path d="M120 213h28a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-28a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill="#64748b" stroke="#1e293b" strokeWidth="2.2" />
-          <circle cx="126" cy="221" r="2.3" fill="#e2e8f0" />
-          <circle cx="142" cy="221" r="2.3" fill="#e2e8f0" />
+          {/* White solderless mini breadboard thigh */}
+          <rect x="128" y="179" width="22" height="24" rx="2.5" fill="#f8fafc" stroke="#64748b" strokeWidth="1.8" />
+          {/* Tiny breadboard tie-point dots */}
+          <g fill="#475569">
+            <circle cx="133" cy="184" r="1.2" /><circle cx="137" cy="184" r="1.2" /><circle cx="141" cy="184" r="1.2" /><circle cx="145" cy="184" r="1.2" />
+            <circle cx="133" cy="189" r="1.2" /><circle cx="137" cy="189" r="1.2" /><circle cx="141" cy="189" r="1.2" /><circle cx="145" cy="189" r="1.2" />
+            <circle cx="133" cy="194" r="1.2" /><circle cx="137" cy="194" r="1.2" /><circle cx="141" cy="194" r="1.2" /><circle cx="145" cy="194" r="1.2" />
+            <circle cx="133" cy="199" r="1.2" /><circle cx="137" cy="199" r="1.2" /><circle cx="141" cy="199" r="1.2" /><circle cx="145" cy="199" r="1.2" />
+          </g>
+          {/* Tiny red jumper bridge on breadboard */}
+          <path d="M133 189 Q139 183 145 189" fill="none" stroke="#ef4444" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Blue SG90 micro-servo knee */}
+          <rect x="126" y="203" width="26" height="15" rx="2.5" fill="#2563eb" stroke="#1e3a8a" strokeWidth="1.8" />
+          <circle cx="144" cy="210.5" r="4.2" fill="#f8fafc" stroke="#1e3a8a" strokeWidth="1.4" />
+          {/* Silver/grey metal L-bracket foot with brass bolts */}
+          <path d="M124 218h30a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-30a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
+          <circle cx="131" cy="226.5" r="2.6" fill="#f59e0b" stroke="#78350f" strokeWidth="1.2" />
+          <circle cx="148" cy="226.5" r="2.6" fill="#f59e0b" stroke="#78350f" strokeWidth="1.2" />
         </g>
 
-        {/* === LEFT ARM: blue micro-servo + perforated metal strip + jumper wire + alligator clip === */}
+        {/* === LEFT ARM: Blue SG90 micro servo + braided red/yellow/black jumper wires + red alligator clip === */}
         <g>
-          {/* Servo shoulder */}
-          <rect x="48" y="108" width="18" height="22" rx="4" fill="#0284c7" stroke="#0c4a6e" strokeWidth="2.2" />
-          <circle cx="57" cy="119" r="4" fill="#e0f2fe" />
-          {/* Metal arm strip */}
-          <path d="M50 120 L26 146 L34 154 L56 128 Z" fill="#cbd5e1" stroke="#334155" strokeWidth="2.2" strokeLinejoin="round" />
-          <circle cx="43" cy="133" r="2" fill="#475569" />
-          <circle cx="36" cy="141" r="2" fill="#475569" />
-          {/* Coiled copper jumper wire around elbow */}
-          <path d="M47 123 C36 122, 34 134, 42 138" fill="none" stroke="#f59e0b" strokeWidth="2.6" strokeLinecap="round" />
-          {/* Alligator clip / claw hand */}
-          <path d="M27 148 L15 156 L22 161 L19 169 L32 157 Z" fill="#64748b" stroke="#1e293b" strokeWidth="2" strokeLinejoin="round" />
+          {/* Translucent blue SG90 micro servo shoulder */}
+          <rect x="44" y="112" width="18" height="24" rx="3" fill="#2563eb" stroke="#1e3a8a" strokeWidth="2" />
+          {/* White nylon servo horn */}
+          <rect x="40" y="121" width="14" height="6" rx="3" fill="#f8fafc" stroke="#475569" strokeWidth="1.5" />
+          <circle cx="49" cy="124" r="2" fill="#64748b" />
+          {/* Braided rainbow jumper wires forearm */}
+          <path d="M44 125 C32 132, 34 146, 26 156" fill="none" stroke="#ef4444" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M46 127 C38 138, 28 143, 28 158" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" />
+          <path d="M48 129 C40 135, 36 149, 24 155" fill="none" stroke="#1e293b" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Black DuPont crimp sleeve */}
+          <rect x="21" y="152" width="9" height="7" rx="1.2" transform="rotate(-32 25 155)" fill="#111827" />
+          {/* Red-booted alligator clip hand with silver jaws */}
+          <path d="M23 158 L14 166 L20 172 L29 164 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M16 165 L8 171 L13 172 L10 177 L19 170 Z" fill="#cbd5e1" stroke="#334155" strokeWidth="1.5" strokeLinejoin="round" />
         </g>
 
-        {/* === RIGHT ARM: stepper bracket + brass spring + mechanical gripper waving === */}
+        {/* === RIGHT ARM: Yellow TT DC gear motor + silver bracket + green/orange jumper wires + gripper holding 5mm red LED === */}
         <g>
-          {/* Stepper bracket shoulder */}
-          <rect x="154" y="108" width="16" height="20" rx="3" fill="#94a3b8" stroke="#334155" strokeWidth="2.2" />
-          {/* Bent brass forearm + coil spring */}
-          <path d="M170 116 L188 100" stroke="#d97706" strokeWidth="6" strokeLinecap="round" />
-          <path d="M173 113 L186 102" stroke="#fcd34d" strokeWidth="2.2" strokeDasharray="3 3" strokeLinecap="round" />
-          {/* Two-prong gripper claw */}
-          <circle cx="190" cy="97" r="6" fill="#475569" stroke="#1e293b" strokeWidth="2" />
-          <path d="M188 92 L183 80 L191 83" fill="none" stroke="#1e293b" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M194 94 L205 88 L200 97" fill="none" stroke="#1e293b" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-          {/* Tiny glowing sky-blue LED held near gripper */}
-          <circle cx="197" cy="79" r="4" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.6" />
+          {/* Iconic yellow TT DC gear motor shoulder */}
+          <rect x="168" y="112" width="22" height="17" rx="3" fill="#eab308" stroke="#854d0e" strokeWidth="2" />
+          <circle cx="183" cy="120.5" r="4.5" fill="#f8fafc" stroke="#854d0e" strokeWidth="1.4" />
+          {/* Silver perforated aluminium arm bar */}
+          <path d="M185 117 L203 99 L209 105 L191 123 Z" fill="#cbd5e1" stroke="#475569" strokeWidth="1.8" strokeLinejoin="round" />
+          <circle cx="195" cy="112" r="1.7" fill="#475569" />
+          <circle cx="201" cy="106" r="1.7" fill="#475569" />
+          {/* Orange & green jumper wires looping along arm */}
+          <path d="M168 124 C178 134, 194 126, 200 112" fill="none" stroke="#f97316" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M168 127 C180 138, 198 128, 203 114" fill="none" stroke="#22c55e" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Mechanical gripper claw */}
+          <circle cx="207" cy="99" r="5.5" fill="#334155" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M204 94 L199 82 L207 85" fill="none" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M211 96 L221 90 L216 99" fill="none" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Classic 5mm red LED held in gripper */}
+          <path d="M211 84v6M214 84v6" stroke="#94a3b8" strokeWidth="1.4" />
+          <path d="M209 84a3.8 3.8 0 0 1 7.6 0v2h-7.6z" fill="#ef4444" stroke="#991b1b" strokeWidth="1.4" />
         </g>
 
-        {/* === BODY: PRINTED CIRCUIT BOARD (PCB) === */}
+        {/* === BODY: REAL RASPBERRY PI 4B GREEN PCB === */}
         <g>
-          {/* PCB substrate */}
-          <rect x="64" y="102" width="92" height="72" rx="10" fill="#0369a1" stroke="#0c4a6e" strokeWidth="2.8" />
-          {/* Corner gold mounting holes */}
-          <circle cx="73" cy="111" r="3.5" fill="#f0f9ff" stroke="#f59e0b" strokeWidth="2" />
-          <circle cx="147" cy="111" r="3.5" fill="#f0f9ff" stroke="#f59e0b" strokeWidth="2" />
-          <circle cx="73" cy="165" r="3.5" fill="#f0f9ff" stroke="#f59e0b" strokeWidth="2" />
-          <circle cx="147" cy="165" r="3.5" fill="#f0f9ff" stroke="#f59e0b" strokeWidth="2" />
+          {/* Authentic Raspberry Pi green PCB */}
+          <rect x="62" y="102" width="106" height="78" rx="8" fill="#1b7a3d" stroke="#114d26" strokeWidth="2.6" />
+          {/* 4 gold-plated mounting holes */}
+          <circle cx="71" cy="111" r="3.4" fill="#f0f9ff" stroke="#eab308" strokeWidth="2.2" />
+          <circle cx="159" cy="111" r="3.4" fill="#f0f9ff" stroke="#eab308" strokeWidth="2.2" />
+          <circle cx="71" cy="171" r="3.4" fill="#f0f9ff" stroke="#eab308" strokeWidth="2.2" />
+          <circle cx="159" cy="171" r="3.4" fill="#f0f9ff" stroke="#eab308" strokeWidth="2.2" />
 
-          {/* Copper / sky-blue PCB traces */}
-          <g stroke="#38bdf8" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.85">
-            <path d="M77 119 H88 L94 125" />
-            <path d="M74 138 H90" />
-            <path d="M78 156 H92 L98 150" />
-            <path d="M143 119 H132 L126 125" />
-            <path d="M146 146 H130" />
-            <path d="M124 152 L134 162 H142" />
+          {/* Authentic 40-pin GPIO header strip across top edge */}
+          <rect x="80" y="105" width="68" height="10" rx="1.5" fill="#111827" />
+          <g fill="#facc15">
+            <rect x="83" y="107" width="2.4" height="2.4" /><rect x="88" y="107" width="2.4" height="2.4" /><rect x="93" y="107" width="2.4" height="2.4" /><rect x="98" y="107" width="2.4" height="2.4" /><rect x="103" y="107" width="2.4" height="2.4" /><rect x="108" y="107" width="2.4" height="2.4" /><rect x="113" y="107" width="2.4" height="2.4" /><rect x="118" y="107" width="2.4" height="2.4" /><rect x="123" y="107" width="2.4" height="2.4" /><rect x="128" y="107" width="2.4" height="2.4" /><rect x="133" y="107" width="2.4" height="2.4" /><rect x="138" y="107" width="2.4" height="2.4" /><rect x="143" y="107" width="2.4" height="2.4" />
+            <rect x="83" y="111" width="2.4" height="2.4" /><rect x="88" y="111" width="2.4" height="2.4" /><rect x="93" y="111" width="2.4" height="2.4" /><rect x="98" y="111" width="2.4" height="2.4" /><rect x="103" y="111" width="2.4" height="2.4" /><rect x="108" y="111" width="2.4" height="2.4" /><rect x="113" y="111" width="2.4" height="2.4" /><rect x="118" y="111" width="2.4" height="2.4" /><rect x="123" y="111" width="2.4" height="2.4" /><rect x="128" y="111" width="2.4" height="2.4" /><rect x="133" y="111" width="2.4" height="2.4" /><rect x="138" y="111" width="2.4" height="2.4" /><rect x="143" y="111" width="2.4" height="2.4" />
           </g>
 
-          {/* Center QFN Microcontroller IC chip */}
-          <rect x="92" y="120" width="36" height="34" rx="4" fill="#0f172a" stroke="#7dd3fc" strokeWidth="1.8" />
-          {/* IC legs */}
-          <path d="M88 126h4M88 133h4M88 140h4M88 147h4M128 126h4M128 133h4M128 140h4M128 147h4" stroke="#cbd5e1" strokeWidth="2" />
-          <text x="110" y="142" textAnchor="middle" fill="#bae6fd" fontFamily="ui-monospace, Consolas, monospace" fontSize="13" fontWeight="800">
-            FH
+          {/* Subtle green PCB copper traces */}
+          <g stroke="#2ea85a" strokeWidth="1.8" fill="none" strokeLinecap="round">
+            <path d="M74 128 H88 L93 133" />
+            <path d="M74 148 H88" />
+            <path d="M78 164 H96 L102 158" />
+            <path d="M126 144 H140" />
+            <path d="M126 156 H140" />
+          </g>
+
+          {/* Metallic silver Broadcom SoC CPU */}
+          <rect x="91" y="127" width="32" height="32" rx="3" fill="#cbd5e1" stroke="#475569" strokeWidth="1.8" />
+          <rect x="95" y="131" width="24" height="24" rx="2" fill="#e2e8f0" />
+          <text x="107" y="147" textAnchor="middle" fill="#334155" fontFamily="ui-monospace, Consolas, monospace" fontSize="11" fontWeight="800">
+            Pi
           </text>
 
-          {/* Tiny resistor (left) */}
-          <rect x="72" y="126" width="12" height="5" rx="2" fill="#fde68a" stroke="#92400e" strokeWidth="1.2" />
-          <path d="M75 126v5M78 126v5M81 126v5" stroke="#b45309" strokeWidth="1.2" />
+          {/* Black LPDDR4 RAM chip below/beside CPU */}
+          <rect x="70" y="131" width="15" height="22" rx="2" fill="#1e293b" stroke="#0f172a" strokeWidth="1.3" />
 
-          {/* Tiny electrolytic capacitor (right) */}
-          <rect x="136" y="126" width="11" height="14" rx="3" fill="#0284c7" stroke="#bae6fd" strokeWidth="1.4" />
-          <rect x="136" y="126" width="4" height="14" rx="1.5" fill="#7dd3fc" />
+          {/* Silver Wi-Fi metal shield can (top left of Pi) */}
+          <rect x="70" y="118" width="14" height="10" rx="1.5" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.2" />
 
-          {/* Power status LED */}
-          <circle cx="139" cy="153" r="3.4" fill="#7dd3fc" />
+          {/* Silver USB + Ethernet ports along right edge (authentic Pi silhouette!) */}
+          <rect x="148" y="119" width="22" height="15" rx="2" fill="#cbd5e1" stroke="#475569" strokeWidth="1.6" />
+          <rect x="163" y="123" width="5" height="7" fill="#2563eb" />
+          <rect x="148" y="137" width="22" height="15" rx="2" fill="#cbd5e1" stroke="#475569" strokeWidth="1.6" />
+          <rect x="163" y="141" width="5" height="7" fill="#1e293b" />
+          <rect x="148" y="155" width="22" height="16" rx="2" fill="#94a3b8" stroke="#334155" strokeWidth="1.6" />
+          <rect x="163" y="159" width="5" height="8" fill="#fbbf24" />
+
+          {/* Tiny USB-C + micro-HDMI ports on bottom edge */}
+          <rect x="86" y="174" width="13" height="6" rx="1.5" fill="#cbd5e1" stroke="#475569" strokeWidth="1.3" />
+          <rect x="105" y="174" width="10" height="6" rx="1.5" fill="#cbd5e1" stroke="#475569" strokeWidth="1.3" />
+          <rect x="120" y="174" width="10" height="6" rx="1.5" fill="#cbd5e1" stroke="#475569" strokeWidth="1.3" />
+
+          {/* Red PWR & Green ACT LEDs */}
+          <circle cx="71" cy="160" r="2.6" fill="#ef4444" />
+          <circle cx="78" cy="160" r="2.6" fill="#4ade80" />
         </g>
 
-        {/* === NECK: brass standoff + jumper wire === */}
+        {/* === NECK: REAL RAINBOW DUPONT JUMPER WIRES PLUGGING INTO GPIO === */}
         <g>
-          <rect x="103" y="88" width="14" height="16" rx="2" fill="#f59e0b" stroke="#78350f" strokeWidth="2" />
-          <path d="M103 93h14M103 98h14" stroke="#b45309" strokeWidth="1.5" />
-          <path d="M97 91 C92 96, 94 102, 100 103" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M101 89 C100 96, 98 100, 99 107" fill="none" stroke="#ef4444" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M109 89 C109 96, 108 101, 109 107" fill="none" stroke="#facc15" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M117 89 C118 96, 119 101, 119 107" fill="none" stroke="#22c55e" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M125 89 C127 96, 129 100, 129 107" fill="none" stroke="#3b82f6" strokeWidth="3.2" strokeLinecap="round" />
+          {/* Black DuPont 4-pin female housing plugged into Pi GPIO */}
+          <rect x="96" y="101" width="36" height="6" rx="1" fill="#111827" />
         </g>
 
-        {/* === HEAD: SMALL SCREEN + FRANKENSTEIN SIDE BOLTS + BENT ANTENNA === */}
+        {/* === HEAD: REAL 0.96" BLUE SSD1306 OLED MODULE + SILVER M3 BOLTS === */}
         <g>
-          {/* Bent jumper-wire antenna */}
-          <path d="M110 34 L110 18 L124 12" fill="none" stroke="#475569" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="126" cy="11" r="5" fill="#38bdf8" stroke="#0369a1" strokeWidth="2" />
+          {/* 4 metallic header pins sticking out top like spiky hair/antennas + one bent orange wire */}
+          <rect x="99" y="21" width="3.5" height="12" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          <rect x="108" y="19" width="3.5" height="14" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          <rect x="117" y="21" width="3.5" height="12" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          <rect x="126" y="22" width="3.5" height="11" rx="1" fill="#cbd5e1" stroke="#475569" strokeWidth="1.2" />
+          {/* Bent orange jumper-wire antenna */}
+          <path d="M128 22 C132 12, 141 11, 146 14" fill="none" stroke="#f97316" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="147" cy="14" r="3.2" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.4" />
 
-          {/* Frankenstein side bolts */}
-          <rect x="52" y="54" width="11" height="14" rx="3" fill="#94a3b8" stroke="#334155" strokeWidth="2.2" />
-          <line x1="55" y1="61" x2="60" y2="61" stroke="#334155" strokeWidth="2" />
-          <rect x="157" y="54" width="11" height="14" rx="3" fill="#94a3b8" stroke="#334155" strokeWidth="2.2" />
-          <line x1="160" y1="61" x2="165" y2="61" stroke="#334155" strokeWidth="2" />
+          {/* Silver Frankenstein M3 hex bolts on sides of head */}
+          <rect x="54" y="54" width="12" height="13" rx="2.5" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
+          <line x1="57" y1="60.5" x2="63" y2="60.5" stroke="#334155" strokeWidth="1.8" />
+          <rect x="164" y="54" width="12" height="13" rx="2.5" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
+          <line x1="167" y1="60.5" x2="173" y2="60.5" stroke="#334155" strokeWidth="1.8" />
 
-          {/* Outer small-screen casing (crisp white/slate) */}
-          <rect x="62" y="33" width="96" height="58" rx="14" fill="#ffffff" stroke="#0c4a6e" strokeWidth="3" />
-          {/* Little stitched metal patch on top-left corner (Frankenstein nod) */}
-          <path d="M68 42 L80 42 M71 39v6M77 39v6" stroke="#94a3b8" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Iconic blue SSD1306 breakout PCB */}
+          <rect x="65" y="31" width="100" height="60" rx="9" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="2.6" />
+          {/* 4 corner gold mounting holes on OLED breakout */}
+          <circle cx="72" cy="38" r="2.6" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.6" />
+          <circle cx="158" cy="38" r="2.6" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.6" />
+          <circle cx="72" cy="84" r="2.6" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.6" />
+          <circle cx="158" cy="84" r="2.6" fill="#f0f9ff" stroke="#facc15" strokeWidth="1.6" />
 
-          {/* Inner dark OLED/CRT display */}
-          <rect x="72" y="42" width="76" height="40" rx="8" fill="#0c4a6e" />
-          {/* Subtle screen reflection */}
-          <path d="M78 47 H96" stroke="#38bdf8" strokeOpacity="0.35" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Black glass OLED panel */}
+          <rect x="75" y="40" width="80" height="44" rx="4" fill="#090d16" stroke="#334155" strokeWidth="1.6" />
+          {/* Iconic dual-color SSD1306 yellow top header bar */}
+          <rect x="80" y="44" width="22" height="3.2" rx="1.5" fill="#facc15" opacity="0.9" />
+          <rect x="106" y="44" width="10" height="3.2" rx="1.5" fill="#facc15" opacity="0.65" />
+          <rect x="139" y="44" width="11" height="3.2" rx="1.5" fill="#facc15" opacity="0.9" />
 
-          {/* Expressive pixel/LED eyes (slightly mismatched sizes for scrap-bot charm!) */}
+          {/* Glowing cyan-blue OLED pixel eyes */}
           <g className="mascot-blink">
-            <rect x="88" y="54" width="11" height="13" rx="3.5" fill="#7dd3fc" />
-            <circle cx="91.5" cy="57.5" r="2" fill="#ffffff" />
-            <circle cx="127" cy="60.5" r="7" fill="#38bdf8" />
-            <circle cx="124.5" cy="58" r="2.2" fill="#ffffff" />
+            <rect x="91" y="54" width="11" height="12" rx="2.5" fill="#38bdf8" />
+            <circle cx="94.5" cy="57.5" r="2" fill="#ffffff" />
+            <circle cx="131" cy="60" r="6.5" fill="#38bdf8" />
+            <circle cx="128.5" cy="57.5" r="2" fill="#ffffff" />
           </g>
 
-          {/* Friendly digital smile */}
-          <path d="M101 72 Q110 78 119 72" fill="none" stroke="#bae6fd" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Cyan OLED pixel smile */}
+          <path d="M105 73 Q115 79 125 73" fill="none" stroke="#7dd3fc" strokeWidth="2.8" strokeLinecap="round" />
         </g>
       </g>
     </svg>
