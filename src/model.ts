@@ -73,7 +73,8 @@ export type Thread = {
   selected: boolean
   messages: { id: number; text: string; at: number; mine: boolean }[]
 }
-export const img = (id: string) => import.meta.env.BASE_URL + 'images/' + id + '.webp'
+// Bump the photo revision when replacing images at the same public paths.
+export const img = (id: string) => import.meta.env.BASE_URL + 'images/' + id + '.webp?v=2'
 export const uid = () => crypto.randomUUID()
 export const money = (n: number) => 'S$' + n.toFixed(2)
 export const date = (t: number) =>

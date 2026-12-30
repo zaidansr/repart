@@ -4,5 +4,6 @@
   "source": "https://github.com/noahwilliamsson/lamatrix",
   "license": "MIT License",
   "link": "https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "0238f4f00d0b9632491da12fade1853c8b6304e8f85b099130963eebdcdab7e7"
 }

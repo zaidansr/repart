@@ -1,135 +1,423 @@
 {
+  "arm": {
+    "author": "Nicolò Bertuccioli",
+    "source": "https://commons.wikimedia.org/wiki/File:Braccio_robotico_con_Arduino_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Articulated robot arm with a gripper, exposed servos and wiring on a metal base"
+  },
   "weather": {
-    "author": "Kota Morishita (kotamorishi)",
-    "source": "https://github.com/kotamorishi/weather-crow5.7",
+    "author": "Mon‘tsang",
+    "source": "https://github.com/montsang/ESP32_Weather_Station",
     "license": "MIT License",
-    "link": "https://github.com/kotamorishi/weather-crow5.7/blob/main/LICENSE"
-  },
-  "plant": {
-    "author": "Lev (Levon24)",
-    "source": "https://github.com/Levon24/ch32-auto-watering",
-    "license": "MIT License",
-    "link": "https://github.com/Levon24/ch32-auto-watering/blob/master/LICENSE"
-  },
-  "clock": {
-    "author": "Noah Williamsson (noahwilliamsson)",
-    "source": "https://github.com/noahwilliamsson/lamatrix",
-    "license": "MIT License",
-    "link": "https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE"
+    "link": "https://github.com/montsang/ESP32_Weather_Station/blob/3e87c170b8b2058e8103cff7593eab15e55cbf16/LICENSE",
+    "alt": "Yellow desktop weather station with a small black screen showing readings and weather icons"
   },
   "speaker": {
     "author": "pockethifi",
     "source": "https://www.flickr.com/photos/31667440@N04/51994026883",
     "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0/"
-  },
-  "synth": {
-    "author": "Doctor Popular",
-    "source": "https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg",
-    "license": "CC BY-SA 2.0",
-    "link": "https://creativecommons.org/licenses/by-sa/2.0/"
-  },
-  "fan": {
-    "author": "Dmytro",
-    "source": "https://www.printables.com/model/72449-120mm-desk-fan",
-    "license": "CC BY 4.0",
-    "link": "https://creativecommons.org/licenses/by/4.0/"
+    "link": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Clear cylindrical wireless speaker beside a phone and keyboard"
   },
   "server": {
     "author": "Gareth Halfacree",
     "source": "https://commons.wikimedia.org/wiki/File:Nextcloud_Box_(30968328210).png",
     "license": "CC BY-SA 2.0",
-    "link": "https://creativecommons.org/licenses/by-sa/2.0/"
+    "link": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Raspberry Pi connected to a hard drive and an Ethernet cable inside a Nextcloud Box"
+  },
+  "rover": {
+    "author": "Felipe Silva",
+    "source": "https://github.com/FeoSilva/Seguidor-de-Linha-WC2017",
+    "license": "MIT License",
+    "link": "https://github.com/FeoSilva/Seguidor-de-Linha-WC2017/blob/9b693026da803d76b161fc2333d5699af37a5af9/LICENSE",
+    "alt": "Wheeled robot following a strip of black tape with a sensor bar in front"
+  },
+  "plant": {
+    "author": "Lev (Levon24)",
+    "source": "https://github.com/Levon24/ch32-auto-watering",
+    "license": "MIT License",
+    "link": "https://github.com/Levon24/ch32-auto-watering/blob/master/LICENSE",
+    "alt": "Potted plant beside a water reservoir and automatic watering controller"
   },
   "arcade": {
     "author": "Xeoteam2",
     "source": "https://commons.wikimedia.org/wiki/File:Arcade_bartop.jpg",
     "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Tabletop arcade cabinet with a joystick, illuminated buttons and a game running on screen"
   },
   "keypad": {
     "author": "Adafruit Industries / Kattni Rembor",
     "source": "https://learn.adafruit.com/assets/103261",
     "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  "arm": {
-    "author": "Nicolò Bertuccioli",
-    "source": "https://commons.wikimedia.org/wiki/File:Braccio_robotico_con_Arduino_01.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  "rover": {
-    "author": "Marcmccomb",
-    "source": "https://commons.wikimedia.org/wiki/File:Line_follower.jpg",
-    "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0/"
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Compact programmable keypad with a rotary dial and a grid of clear keys"
   },
   "plotter": {
     "author": "Daniel (DAguirreAg)",
     "source": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg",
-    "license": "MIT",
-    "link": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENSE"
+    "license": "MIT License",
+    "link": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENSE",
+    "alt": "Pen carriage on two perpendicular sets of rails above a drawing surface"
+  },
+  "clock": {
+    "author": "Noah Williamsson (noahwilliamsson)",
+    "source": "https://github.com/noahwilliamsson/lamatrix",
+    "license": "MIT License",
+    "link": "https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE",
+    "alt": "White dot-matrix digits showing the time on a long rectangular display"
+  },
+  "synth": {
+    "author": "Doctor Popular",
+    "source": "https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg",
+    "license": "CC BY-SA 2.0",
+    "link": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Orange tabletop synthesizer with three large silver knobs and exposed circuitry"
+  },
+  "fan": {
+    "author": "Dmytro",
+    "source": "https://www.printables.com/model/72449-120mm-desk-fan",
+    "license": "CC BY 4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Orange desktop fan with a protective grille and angled stand"
+  },
+  "obstacle-bot": {
+    "author": "Anani A. George",
+    "source": "https://commons.wikimedia.org/wiki/File:Obstacle_avoidance_robot_car.jpg",
+    "license": "CC0",
+    "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "Two-wheeled rover with twin ultrasonic transducers facing forward"
+  },
+  "balancer": {
+    "author": "Abdullah Saedan",
+    "source": "https://github.com/AbdullahSaedan/Self-Balancing-Robot",
+    "license": "MIT License",
+    "link": "https://github.com/AbdullahSaedan/Self-Balancing-Robot/blob/5a368fabc1b0790448522e869163a61aaf8338f8/LICENSE",
+    "alt": "Tall self-balancing robot with stacked electronics between two large wheels"
+  },
+  "hexapod": {
+    "author": "M. Jai manikanta",
+    "source": "https://github.com/Learner-dev-coder/Spider-Robot",
+    "license": "MIT License",
+    "link": "https://github.com/Learner-dev-coder/Spider-Robot/blob/c6da3ba43a1e803bb121603a96eeef0061f30e83/LICENSE",
+    "alt": "Yellow four-legged robot with articulated joints and electronics mounted on top"
+  },
+  "pan-tilt": {
+    "author": "Paolo Bosio",
+    "source": "https://github.com/pbosio72/SmartGuardian_RobotCam",
+    "license": "MIT License",
+    "link": "https://github.com/pbosio72/SmartGuardian_RobotCam/blob/fb85b706adaa017b2cf71f8bf0f271cb858e3b10/LICENSE",
+    "alt": "Camera mounted on a two-axis servo bracket with a wide black base"
   },
   "sumo-bot": {
     "author": "Trsumo",
     "source": "https://commons.wikimedia.org/wiki/File:Mini-sumo_no_Brasil.jpg",
     "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Low wedge-shaped robot with large wheels inside a white sumo ring"
+  },
+  "mecanum": {
+    "author": "leerne",
+    "source": "https://github.com/leandro-3rne/pid-line-follower-rc",
+    "license": "MIT License",
+    "link": "https://github.com/leandro-3rne/pid-line-follower-rc/blob/f5725919f92022c59c439102db4f88af8a97a3be/LICENSE",
+    "alt": "Four-wheel robot chassis with diagonal rollers on each yellow wheel"
+  },
+  "bt-car": {
+    "author": "Tudor Baranai",
+    "source": "https://github.com/tudorbaranai/esp32-wifi-rc-car",
+    "license": "MIT License",
+    "link": "https://github.com/tudorbaranai/esp32-wifi-rc-car/blob/9d5f007dc7036fb2da0a2c4c6fafd8f39e23bd6d/LICENSE",
+    "alt": "Remote-controlled car with exposed wiring and a controller board on its chassis"
+  },
+  "feeder": {
+    "author": "PetFeeder contributors",
+    "source": "https://github.com/jjtronics/PetFeeder",
+    "license": "MIT License",
+    "link": "https://github.com/jjtronics/PetFeeder/blob/4fec52f116172d61021ec7ad742ab834248b9bc8/LICENSE",
+    "alt": "Tall cylindrical pet food hopper with a dispensing chute at the bottom"
+  },
+  "air-quality": {
+    "author": "el-bakkali",
+    "source": "https://github.com/el-bakkali/esphome-air-quality-monitor",
+    "license": "MIT License",
+    "link": "https://github.com/el-bakkali/esphome-air-quality-monitor/blob/0e73833ae6d89a02368058cd380e23bf1275f12a/LICENSE",
+    "alt": "Desktop air monitor in a black enclosure displaying sensor readings"
+  },
+  "ir-blaster": {
+    "author": "AC Web Remote Contributors",
+    "source": "https://github.com/Alexeyisme/ACWebRemote",
+    "license": "MIT License",
+    "link": "https://github.com/Alexeyisme/ACWebRemote/blob/90bd4bd2db028bf465bd06d877bd3afd26c32845/LICENSE",
+    "alt": "Small white wired infrared controller with two emitters on the front"
   },
   "door-sensor": {
-    "author": "Mister rf",
-    "source": "https://commons.wikimedia.org/wiki/File:Olympia_CD200_glass_reed_switches.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "VexilonHacker",
+    "source": "https://github.com/VexilonHacker/DoorSecuirtyEsp8266",
+    "license": "MIT License",
+    "link": "https://github.com/VexilonHacker/DoorSecuirtyEsp8266/blob/6565b4e8b176bedf1754de736729e84eb4ff28d3/LICENSE",
+    "alt": "Magnetic contact at a door frame wired to a small controller on the wall"
+  },
+  "motion-light": {
+    "author": "MejezZZ",
+    "source": "https://github.com/Mejez6603/PIR-Sensor---Striplight",
+    "license": "MIT License",
+    "link": "https://github.com/Mejez6603/PIR-Sensor---Striplight/blob/a2e843a9a7bdb5588907b1998f9118b0330a0535/LICENSE",
+    "alt": "Motion-activated LED strip lit along the underside of a corner shelf"
   },
   "rfid-lock": {
-    "author": "Giacomo Alessandroni",
-    "source": "https://commons.wikimedia.org/wiki/File:RFID-RC522_photo.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "Rahul Ramteke",
+    "source": "https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock",
+    "license": "MIT License",
+    "link": "https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock/blob/3a597edb3a24d3a6232fb792c13eecc49955cbe3/LICENSE",
+    "alt": "RFID access prototype with a reader, a lit character display and a wired latch"
+  },
+  "bus-display": {
+    "author": "Lionel Tan",
+    "source": "https://github.com/awesomelionel/singapore-bus-timing-edisplay",
+    "license": "MIT License",
+    "link": "https://github.com/awesomelionel/singapore-bus-timing-edisplay/blob/d84f005d5a84ce3a7f054bc376ddc7181734da39/README.md",
+    "alt": "Framed e-paper screen listing Singapore bus services and arrival times in two columns"
+  },
+  "smart-blinds": {
+    "author": "se1exin",
+    "source": "https://github.com/se1exin/ESPBlinds",
+    "license": "MIT License",
+    "link": "https://github.com/se1exin/ESPBlinds/blob/e028124ed53ee51f9c7e39df228ebd4d4292f6d7/LICENSE.md",
+    "alt": "Motor, gear and circuit board mounted beside a roller blind"
   },
   "midi-deck": {
     "author": "c-g.",
     "source": "https://commons.wikimedia.org/wiki/File:MIDI_Fighter_DIY_copy_merging_with_Knob_Grid_-_replaced_with_8_knobs_-_Some_temporary_knobs_for_now_(2014-10-23_15.32.49_by_c-g.).jpg",
     "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
+    "link": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "DIY MIDI controller with light and dark knobs beside a grid of round buttons"
+  },
+  "sound-meter": {
+    "author": "Ruiz Brothers",
+    "source": "https://learn.adafruit.com/assets/108515",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Handheld LED bar showing a sound level in green, yellow and red"
+  },
+  "internet-radio": {
+    "author": "makepkg",
+    "source": "https://github.com/makepkg/ESP32-C3-Internet-Radio",
+    "license": "MIT License",
+    "link": "https://github.com/makepkg/ESP32-C3-Internet-Radio/blob/d530889b6e01e02256ae96113a2c2c7ec38f5a60/LICENSE",
+    "alt": "Wireless radio with a small illuminated screen and speaker in an open enclosure"
+  },
+  "drum-pad": {
+    "author": "Leandro SQ",
+    "source": "https://github.com/LeandroSQ/arduino-midi-drum",
+    "license": "MIT License",
+    "link": "https://github.com/LeandroSQ/arduino-midi-drum/blob/727d3fbe20e2529e37fbb47956378aa311f85bd9/LICENSE",
+    "alt": "Electronic drum kit with four coloured round pads, cymbal pads and drumsticks"
+  },
+  "guitar-pedal": {
+    "author": "Keith Bloemer",
+    "source": "https://github.com/GuitarML/FunBox",
+    "license": "MIT License",
+    "link": "https://github.com/GuitarML/FunBox/blob/c0409dde8e381027688f3cc212951c605247a18f/LICENSE.txt",
+    "alt": "Guitar effects pedal with black control knobs and metal footswitches"
+  },
+  "white-noise": {
+    "author": "Davey Kropf",
+    "source": "https://github.com/daveykropf/diy-white-noise-box",
+    "license": "MIT License",
+    "link": "https://github.com/daveykropf/diy-white-noise-box/blob/d92e33e2c227d8bc6e30314d3a7d9ed482731101/LICENSE",
+    "alt": "Disassembled pink sound machine with a speaker and circuit board next to its case"
   },
   "pihole": {
-    "author": "Anil Öztas",
-    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Zero_2_W_--_2024_--_0008.jpg",
-    "license": "CC BY 4.0",
-    "link": "https://creativecommons.org/licenses/by/4.0"
+    "author": "Kitsor Lab",
+    "source": "https://github.com/kitsor/ZeroDash",
+    "license": "MIT License",
+    "link": "https://github.com/kitsor/ZeroDash/blob/a2870870d055915297ac5b1bfb67cf62b71d788b/LICENSE.txt",
+    "alt": "Compact Raspberry Pi network appliance in a transparent case with a status display"
+  },
+  "cyberdeck": {
+    "author": "Zitao",
+    "source": "https://github.com/ZitaoTech/HackberryPiCM5",
+    "license": "MIT License",
+    "link": "https://github.com/ZitaoTech/HackberryPiCM5/blob/479b852055ee31c6611b50ff1d67851e9b29ee4a/LICENSE",
+    "alt": "Two handheld Linux computers with built-in screens and miniature keyboards"
+  },
+  "magic-mirror": {
+    "author": "FlippinFinAdventures",
+    "source": "https://github.com/FlippinFinAdventures/workout-room-magicmirror",
+    "license": "MIT License",
+    "link": "https://github.com/FlippinFinAdventures/workout-room-magicmirror/blob/b4175c066847edf2bdc7b3fb5bced479b9e4fcc6/LICENSE",
+    "alt": "Wall-mounted smart mirror displaying a digital clock above a shelf of weights"
   },
   "print-server": {
-    "author": "John Abella",
-    "source": "https://commons.wikimedia.org/wiki/File:Prusa_i3_-_RepRap_3D_printer_printing.jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
+    "author": "Ruiz Brothers",
+    "source": "https://learn.adafruit.com/assets/32757",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Small angled touch display controlling a 3D printer"
+  },
+  "status-screen": {
+    "author": "moomdate",
+    "source": "https://github.com/moomdate/CYD-Resource-Monitor",
+    "license": "MIT License",
+    "link": "https://github.com/moomdate/CYD-Resource-Monitor/blob/dd7ec31208660033983cb43b6e12764e9f478971/LICENSE",
+    "alt": "Small hardware monitor showing processor, memory and graphics statistics"
+  },
+  "photo-frame": {
+    "author": "Thomas Smith",
+    "source": "https://github.com/ToolKnox/hawkridge-piink-eink-photo-frame",
+    "license": "MIT License",
+    "link": "https://github.com/ToolKnox/hawkridge-piink-eink-photo-frame/blob/f95e3482dc27c3cdf6692e379d0db4ebd63e2a91/LICENSE.txt",
+    "alt": "Three tabletop electronic paper frames displaying photographs"
+  },
+  "fume-extractor": {
+    "author": "Pharez Ajibade",
+    "source": "https://github.com/Pharez-Ajibade/DIY-SOLDERING-FUME-EXTRACTOR",
+    "license": "MIT License",
+    "link": "https://github.com/Pharez-Ajibade/DIY-SOLDERING-FUME-EXTRACTOR/blob/f87508d0a99ed03c356c5caf3c4f458f2a63c06e/LICENSE",
+    "alt": "Benchtop soldering fume extractor with a honeycomb grille beside a soldering iron"
+  },
+  "bench-psu": {
+    "author": "Kushal Gollen",
+    "source": "https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit",
+    "license": "MIT License",
+    "link": "https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit/blob/f2b4127d5ed049bfc9eb59015f74ccd224004b13/LICENSE",
+    "alt": "Bench power supply with a digital meter, adjustment controls and coloured output terminals"
+  },
+  "component-tester": {
+    "author": "KP1533TM2",
+    "source": "https://github.com/ioRobertus/transistor-tester-case",
+    "license": "MIT License",
+    "link": "https://github.com/ioRobertus/transistor-tester-case/blob/829beb59a021d7625ac9ab379e90e181047b28c1/LICENSE",
+    "alt": "Open component tester with a green display and a test socket inside a blue case"
   },
   "turntable": {
-    "author": "Kushagra Keshari",
-    "source": "https://commons.wikimedia.org/wiki/File:28BYJ-48_unipolar_stepper_motor_with_ULN2003_driver.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "Ruiz Brothers",
+    "source": "https://learn.adafruit.com/assets/134555",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Small robot figurine on a black motorized turntable with a switch on the base"
+  },
+  "logic-probe": {
+    "author": "Romilly Cocking",
+    "source": "https://github.com/romilly/pico-la",
+    "license": "MIT License",
+    "link": "https://github.com/romilly/pico-la/blob/b0b6e4130d4b65aebbd6780b3b401baee5d18e77/LICENSE",
+    "alt": "Raspberry Pi Pico wired to rows of input pins on a logic analyzer prototype board"
+  },
+  "smart-scale": {
+    "author": "Rodin",
+    "source": "https://github.com/rodin04/esp32-Scale",
+    "license": "MIT License",
+    "link": "https://github.com/rodin04/esp32-Scale/blob/7499a4229e1806bc1ae209b13a0a7e029c5a2d5b/LICENSE",
+    "alt": "Clear weighing platform connected to a controller and digital readout"
+  },
+  "heart-monitor": {
+    "author": "Brx86",
+    "source": "https://github.com/Brx86/esp32c3-pulse-oximeter",
+    "license": "MIT License",
+    "link": "https://github.com/Brx86/esp32c3-pulse-oximeter/blob/094f879a8e1bfb66dfe029b211371893ebc3c82d/LICENSE",
+    "alt": "Fingertip on an illuminated pulse sensor below a small display"
   },
   "solar-logger": {
-    "author": "WhistlingBird",
-    "source": "https://commons.wikimedia.org/wiki/File:Silicon_solar_cell_(PERC)_front_and_back.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "Karl Berger",
+    "source": "https://github.com/W4KRL/SolarPowerMonitor",
+    "license": "MIT License",
+    "link": "https://github.com/W4KRL/SolarPowerMonitor/blob/406794bd89ed8b771cb99a192a2f5020387e5668/LICENSE",
+    "alt": "Small solar panel and measurement circuit inside a clear plastic box"
+  },
+  "uv-index": {
+    "author": "Sharmitha Ganesan",
+    "source": "https://github.com/sharmithag/UV_wearable",
+    "license": "MIT License",
+    "link": "https://github.com/sharmithag/UV_wearable/blob/156b859016292902c32fafa399762b3760598858/LICENSE",
+    "alt": "Prototype UV monitor strapped to a wrist with an illuminated screen and exposed wiring"
   },
   "gps-tracker": {
-    "author": "SparkFun",
-    "source": "https://commons.wikimedia.org/wiki/File:SparkFun_Weather_Shield_13956-01.jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
+    "author": "Maxwell Jay",
+    "source": "https://github.com/MaxwellJay256/Bike-Computer",
+    "license": "MIT License",
+    "link": "https://github.com/MaxwellJay256/Bike-Computer/blob/31a39151a05b1a640f99874e0f766e5d0f7e8e05/LICENSE",
+    "alt": "Handheld cycling computer with a route display and exposed circuit board"
+  },
+  "water-tds": {
+    "author": "Lynxie",
+    "source": "https://github.com/lnx13/spectra-watermaker-monitor",
+    "license": "MIT License",
+    "link": "https://github.com/lnx13/spectra-watermaker-monitor/blob/4337e621e36a253ada11815543918a1b9326c7ee/LICENSE",
+    "alt": "Water quality monitor displaying dissolved solids and other readings in colour"
+  },
+  "seismic-node": {
+    "author": "Islam Yekiya and Nurtas Nazarbayev",
+    "source": "https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-",
+    "license": "MIT License",
+    "link": "https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-/blob/b6b73d1c7301b76d6faf6eaadcab8bc2153a623d/LICENSE",
+    "alt": "Vibration monitoring circuit with a small waveform screen in a clear enclosure"
+  },
+  "lora-pager": {
+    "author": "Mike (its-mike-dev)",
+    "source": "https://github.com/its-mike-dev/core-lora-pager",
+    "license": "MIT License",
+    "link": "https://github.com/its-mike-dev/core-lora-pager/blob/b5e8fed2868365594020a4e137e011c5db6e8dda/LICENSE",
+    "alt": "Black LoRa pager prototype with a blue text display"
+  },
+  "pomodoro": {
+    "author": "TFJune2025",
+    "source": "https://github.com/TFJune2025/pomodoro-led-timer",
+    "license": "MIT License",
+    "link": "https://github.com/TFJune2025/pomodoro-led-timer/blob/cc8e7961a21521cb842c4c4ca7d7238f94fc32a7/LICENSE",
+    "alt": "Round study timer with a ring of red and green LEDs surrounding two controls"
   },
   "bike-tail": {
-    "author": "Singlespeedfahrer",
-    "source": "https://commons.wikimedia.org/wiki/File:Fahrrad_R%C3%BCckleuchte_Sigma_Hiro.jpg",
-    "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "author": "Dustin Westaby",
+    "source": "https://github.com/thatdecade/eBike-Brake-Light",
+    "license": "MIT License",
+    "link": "https://github.com/thatdecade/eBike-Brake-Light/blob/84191f1fb25321a9dee7b1341b9709c24349990d/LICENSE",
+    "alt": "Illuminated circular brake light on a workbench beside its control circuit"
+  },
+  "ambient-lamp": {
+    "author": "Sentouka008",
+    "source": "https://github.com/Sentouka008/camper-van-sunset-lamp",
+    "license": "MIT License",
+    "link": "https://github.com/Sentouka008/camper-van-sunset-lamp/blob/9855e8f5b0ac1b05cd532a595cd6d4794d576cb2/LICENSE",
+    "alt": "Orange LED lamp casting a sunset behind a van and trees"
+  },
+  "name-badge": {
+    "author": "Kattni Rembor",
+    "source": "https://learn.adafruit.com/assets/88865",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Programmable badge showing a name on a small screen between two buttons"
+  },
+  "gesture-glove": {
+    "author": "devika-lakshmi",
+    "source": "https://github.com/devika-lakshmi/ESP32-Smart-Glove",
+    "license": "MIT License",
+    "link": "https://github.com/devika-lakshmi/ESP32-Smart-Glove/blob/fb3332fd5305b5155d13a6bcdaafe4ec3a5ab8b3/LICENSE",
+    "alt": "Black glove fitted with wired finger sensors and a board on the wrist"
+  },
+  "word-clock": {
+    "author": "Qlocktwo",
+    "source": "https://commons.wikimedia.org/wiki/File:Qlocktwo_Touch_mit_rotem_Frontcover.JPG",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "Square red clock spelling out the time in illuminated white letters"
+  },
+  "step-counter": {
+    "author": "Liz Clark",
+    "source": "https://learn.adafruit.com/assets/90300",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Yellow wearable step counter showing 4,924 steps on a perforated strap"
+  },
+  "infinity-mirror": {
+    "author": "Ruiz Brothers",
+    "source": "https://learn.adafruit.com/assets/87257",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Circular mirror coaster with concentric reflections of purple LEDs"
   },
   "printer": {
     "author": "Klosito",
@@ -173,114 +461,6 @@
     "license": "Public domain",
     "link": "https://creativecommons.org/licenses/"
   },
-  "obstacle-bot": {
-    "author": "Anani A. George",
-    "source": "https://commons.wikimedia.org/wiki/File:Obstacle_avoidance_robot_car.jpg",
-    "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "balancer": {
-    "author": "Mitultakiar",
-    "source": "https://commons.wikimedia.org/wiki/File:Two_wheel_balancing.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "hexapod": {
-    "author": "Pranit Modak",
-    "source": "https://commons.wikimedia.org/wiki/File:Beetle_robot.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "pan-tilt": {
-    "author": "ZippeyKeys12",
-    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_with_Camera_Module.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "bt-car": {
-    "author": "Syced",
-    "source": "https://commons.wikimedia.org/wiki/File:Radio-controlled_car_in_Wako.jpg",
-    "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "ir-blaster": {
-    "author": "Peter Hebels",
-    "source": "https://commons.wikimedia.org/wiki/File:Remote_infrared.jpg",
-    "license": "Public domain",
-    "link": "https://creativecommons.org/licenses/"
-  },
-  "bus-display": {
-    "author": "Nikita Mikheev",
-    "source": "https://commons.wikimedia.org/wiki/File:E-ink_display.jpg",
-    "license": "CC BY 4.0",
-    "link": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "smart-blinds": {
-    "author": "Rama",
-    "source": "https://commons.wikimedia.org/wiki/File:NEMA-IMG_0525.jpg",
-    "license": "CC BY-SA 2.0 fr",
-    "link": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
-  },
-  "guitar-pedal": {
-    "author": "Skimel",
-    "source": "https://commons.wikimedia.org/wiki/File:Inside_of_a_DIY_Univibe_pedal_(1).jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "cyberdeck": {
-    "author": "Libraries Taskforce",
-    "source": "https://commons.wikimedia.org/wiki/File:Pi-top_-_a_Raspberry_Pi_in_a_laptop_holder_(34541225064).jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
-  },
-  "magic-mirror": {
-    "author": "Open Knowledge Foundation Deutschland from Deutschland",
-    "source": "https://commons.wikimedia.org/wiki/File:Smart_Mirror_(22091860708).jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
-  },
-  "fume-extractor": {
-    "author": "Jacek Halicki",
-    "source": "https://commons.wikimedia.org/wiki/File:2023_Wentylator_be_quiet!_Silent_Wings_135_mm.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "component-tester": {
-    "author": "Zeroping",
-    "source": "https://commons.wikimedia.org/wiki/File:Multimeter_probes_on_breadboard.jpg",
-    "license": "CC BY 4.0",
-    "link": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "smart-scale": {
-    "author": "Ser Amantio di Nicolao",
-    "source": "https://commons.wikimedia.org/wiki/File:Escali_digital_kitchen_scale.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "uv-index": {
-    "author": "Andy Oakley",
-    "source": "https://commons.wikimedia.org/wiki/File:Cjam-lego-traffic-lights-breadboard.jpg",
-    "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "pomodoro": {
-    "author": "SparkFun Electronics",
-    "source": "https://commons.wikimedia.org/wiki/File:14966-SparkFun_LuMini_LED_Ring_-_2_Inch_APA102-2020_-02.jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
-  },
-  "name-badge": {
-    "author": "Suyash Dwivedi",
-    "source": "https://commons.wikimedia.org/wiki/File:ESP8266_module_02.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "word-clock": {
-    "author": "Qlocktwo",
-    "source": "https://commons.wikimedia.org/wiki/File:Qlocktwo_Touch_mit_rotem_Frontcover.JPG",
-    "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
   "keyboard": {
     "author": "SolarMainframe",
     "source": "https://commons.wikimedia.org/wiki/File:Mechanical_Keyboard.jpg",
@@ -291,7 +471,7 @@
     "author": "Syced",
     "source": "https://commons.wikimedia.org/wiki/File:Radio-controlled_car_in_Wako_2.jpg",
     "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   "router": {
     "author": "Mk2010",
@@ -309,97 +489,13 @@
     "author": "А. Кабанов",
     "source": "https://commons.wikimedia.org/wiki/File:USB_hub_Gembird.jpg",
     "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "feeder": {
-    "author": "Suyash Dwivedi",
-    "source": "https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "drum-pad": {
-    "author": "Rob DiCaterino",
-    "source": "https://commons.wikimedia.org/wiki/File:Electronic_drum_kit_Roland.jpg",
-    "license": "CC BY-SA 2.5",
-    "link": "https://creativecommons.org/licenses/by-sa/2.5"
-  },
-  "status-screen": {
-    "author": "Turbospok",
-    "source": "https://commons.wikimedia.org/wiki/File:MicroSD_card_connected_to_Arduino_nano_with_OLED_display.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "bench-psu": {
-    "author": "Derrick Parker",
-    "source": "https://commons.wikimedia.org/wiki/File:Bench_power_supply.jpg",
-    "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "heart-monitor": {
-    "author": "ParasharSarthak",
-    "source": "https://commons.wikimedia.org/wiki/File:Pulse_Oximeter_Blue_Colour.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "water-tds": {
-    "author": "SparkFun Electronics",
-    "source": "https://commons.wikimedia.org/wiki/File:SparkFun_DS18B20_1.jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
-  },
-  "seismic-node": {
-    "author": "Raimond Spekking",
-    "source": "https://commons.wikimedia.org/wiki/File:Nexus_7_(2012)_-_board_-_InvenSense_MPU-6050-4865.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "lora-pager": {
-    "author": "The original uploader was Cnd at English Wikipedia.",
-    "source": "https://commons.wikimedia.org/wiki/File:LoRa_Module_with_antenna_and_SPI_wires_attached.jpg",
-    "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "ambient-lamp": {
-    "author": "Arne Groh",
-    "source": "https://commons.wikimedia.org/wiki/File:RGB_LED_Lamp.jpg",
-    "license": "Public domain",
-    "link": "https://creativecommons.org/licenses/"
-  },
-  "step-counter": {
-    "author": "Shatton8111",
-    "source": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_with_5DOF_Sensor_and_Breadboard_Rewired.jpg",
-    "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  "infinity-mirror": {
-    "author": "Billie Grace Ward from New York, USA",
-    "source": "https://commons.wikimedia.org/wiki/File:LED_cube_(30780823977).jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
+    "link": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   "laptop": {
     "author": "André Karwath aka Aka",
     "source": "https://commons.wikimedia.org/wiki/File:IBM_Thinkpad_R51.jpg",
     "license": "CC BY-SA 4.0",
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "mecanum": {
-    "author": "Anani A. George",
-    "source": "https://commons.wikimedia.org/wiki/File:Mecanum_Wheel_Robot_with_an_Arm.jpg",
-    "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "air-quality": {
-    "author": "Sjilla",
-    "source": "https://commons.wikimedia.org/wiki/File:PIR_motion_sensor_for_Arduino_oblique_view.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "motion-light": {
-    "author": "SparkFun Electronics",
-    "source": "https://commons.wikimedia.org/wiki/File:16346-SMD_LED_-_RGB_WS2812B_Strip_of_50_-01.jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
   },
   "drill": {
     "author": "LoMit",
@@ -412,42 +508,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Television_remote_control_-_black_01.jpg",
     "license": "CC BY-SA 4.0",
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "sound-meter": {
-    "author": "mytdx 4",
-    "source": "https://commons.wikimedia.org/wiki/File:Professional_equalizer_from_dbx_for_19_inch_rack.jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
-  },
-  "internet-radio": {
-    "author": "Geertivp",
-    "source": "https://commons.wikimedia.org/wiki/File:Listen_to_internet_radio_with_Raspberry_Pi_and_the_Wikimedia_Nederland_soundbox.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "white-noise": {
-    "author": "Trougnouf",
-    "source": "https://commons.wikimedia.org/wiki/File:JBL_Flip_3_bluetooth_speaker_(DSCF2653).jpg",
-    "license": "CC BY 4.0",
-    "link": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "photo-frame": {
-    "author": "Marley Sexton",
-    "source": "https://commons.wikimedia.org/wiki/File:Kobo_H20_e-reader.jpg",
-    "license": "CC0",
-    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "logic-probe": {
-    "author": "Stefan2904",
-    "source": "https://commons.wikimedia.org/wiki/File:Electronics_Lab_in_realraum.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "gesture-glove": {
-    "author": "Evan-Amos",
-    "source": "https://commons.wikimedia.org/wiki/File:NES-Power-Glove.jpg",
-    "license": "Public domain",
-    "link": "https://creativecommons.org/licenses/"
   },
   "camera": {
     "author": "Bertrand Labévue",

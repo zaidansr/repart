@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/se1exin/ESPBlinds/e028124ed53ee51f9c7e39df228ebd4d4292f6d7/img/stepper-board.jpg",
+  "author": "se1exin",
+  "source": "https://github.com/se1exin/ESPBlinds",
+  "license": "MIT License",
+  "link": "https://github.com/se1exin/ESPBlinds/blob/e028124ed53ee51f9c7e39df228ebd4d4292f6d7/LICENSE.md",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "3b187c53e250071a85cf1a9e2a94e632f56c7dcfdb48ec838e7b82cb05c3f708",
+  "webpSha256": "d63079f3869acf60c9227d09b45cd42ad5058cae4303d29c06a16193fa338118"
+}

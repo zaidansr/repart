@@ -4,5 +4,6 @@
   "source": "https://www.flickr.com/photos/31667440@N04/51994026883",
   "license": "CC BY 2.0",
   "link": "https://creativecommons.org/licenses/by/2.0/",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "a81005d65d44b8fa4996e9456c498b2e2bd0325d89e986df056250afbb07e0cd"
 }

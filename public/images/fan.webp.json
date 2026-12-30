@@ -4,5 +4,6 @@
   "source": "https://www.printables.com/model/72449-120mm-desk-fan",
   "license": "CC BY 4.0",
   "link": "https://creativecommons.org/licenses/by/4.0/",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "fbde724c8569c7cdd8d3bc3205ac086589f31ba34fb61d4e17dc86a76ca1e0a3"
 }

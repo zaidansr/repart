@@ -1,0 +1,10 @@
+{
+  "origin": "https://cdn-learn.adafruit.com/assets/assets/000/088/865/original/circuitpython_CLUE_PyBadger_custom_badge.jpg?1583274758",
+  "author": "Kattni Rembor",
+  "source": "https://learn.adafruit.com/assets/88865",
+  "license": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "ba5c1643392a13ea6eb4a6afeb517b93a35af591e0084811f52b1f79fe1ccd05",
+  "webpSha256": "a76f3b0b1def1a0fb39785ab032aabacc39f7f1531baaf6d42ddd9faec0d3086"
+}

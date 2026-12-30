@@ -4,5 +4,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg",
   "license": "CC BY-SA 2.0",
   "link": "https://creativecommons.org/licenses/by-sa/2.0/",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "e45f72952b7bf3552ba373d38d727942738af3ed91b066291c7b5380585e11df"
 }

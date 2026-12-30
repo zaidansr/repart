@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/jjtronics/PetFeeder/4fec52f116172d61021ec7ad742ab834248b9bc8/docs/images/feeder.jpg",
+  "author": "PetFeeder contributors",
+  "source": "https://github.com/jjtronics/PetFeeder",
+  "license": "MIT License",
+  "link": "https://github.com/jjtronics/PetFeeder/blob/4fec52f116172d61021ec7ad742ab834248b9bc8/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "b2791ec742e11ede9e0752ab190b69b585d02aece9c1d237d23ac61829a8f137",
+  "webpSha256": "2c5cd83d0e47f294da94346888a5d6ee5aa451adfff28c05c7c59b17004bd180"
+}

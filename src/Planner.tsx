@@ -32,7 +32,7 @@ import { total } from '../shared/match.mjs'
 import { projects, part } from './catalog'
 import { projectInstructions } from './instructions'
 import { Back, Modal, CopyLink, Save } from './ui'
-import { Credit } from './Photos'
+import { Credit, photoAlt } from './Photos'
 import { api } from './api'
 import './planner.css'
 
@@ -351,7 +351,7 @@ export default function Planner({
       <div className="split">
         <div>
           <div className="feature">
-            {p && <img className="cover" src={img(p.id)} alt="" />}
+            {p && <img className="cover" src={img(p.id)} alt={photoAlt(p.id)} />}
             <div className="between">
               <h1>{plan.title}</h1>
               {p && <Save active={saved} onClick={toggle} name={p.title} />}

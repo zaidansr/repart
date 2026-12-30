@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/romilly/pico-la/b0b6e4130d4b65aebbd6780b3b401baee5d18e77/docs/img/picola.jpg",
+  "author": "Romilly Cocking",
+  "source": "https://github.com/romilly/pico-la",
+  "license": "MIT License",
+  "link": "https://github.com/romilly/pico-la/blob/b0b6e4130d4b65aebbd6780b3b401baee5d18e77/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "06aa5a9488fe6a096d02ca5a16530aeb5715dd02180e81461b53d0073741d4bc",
+  "webpSha256": "dd4ca8409046a3619629f836d8d322f8743cd8f709c6c3a4653a37304f8e304f"
+}

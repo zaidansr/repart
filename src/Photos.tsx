@@ -1,7 +1,13 @@
 import credits from './credits.json'
-import { projects } from './catalog'
+import { devices, projects } from './catalog'
 import { img } from './model'
 import { Back } from './ui'
+
+export function photoAlt(id: string) {
+  const credit = credits[id as keyof typeof credits]
+  return credit && 'alt' in credit ? credit.alt : ''
+}
+
 export function Credit({ id }: { id: string }) {
   const c = credits[id as keyof typeof credits]
   if (!c) return null
@@ -22,7 +28,7 @@ export function Photos() {
   return (
     <div className="wrap page help">
       <Back />
-      <h1>Project photography</h1>
+      <h1>Photo credits</h1>
       <p>
         These are real builds from other makers. Each parts list suggests one way to build a similar
         project. The exact components in a photo may differ.
@@ -34,20 +40,27 @@ export function Photos() {
           Read photo licences
         </a>
       </p>
-      {projects.map((p) => (
-        <div key={p.id} className="rowlink">
-          <a href={'/plan/' + p.id}>
-            <img src={img(p.id)} alt={p.title} />
-          </a>
-          <div>
-            <b>{p.title}</b>
-            <Credit id={p.id} />
-          </div>
-        </div>
+      {[
+        { title: 'Projects', path: '/plan/', items: projects },
+        { title: 'Device guides', path: '/guides/', items: devices },
+      ].map(({ title, path, items }) => (
+        <section key={path}>
+          <h2>{title}</h2>
+          {items.map(({ id, title }) => (
+            <div key={id} className="rowlink">
+              <a href={path + id}>
+                <img src={img(id)} alt={title} loading="lazy" width="70" height="60" />
+              </a>
+              <div>
+                <b>{title}</b>
+                <Credit id={id} />
+              </div>
+            </div>
+          ))}
+        </section>
       ))}
       <p>
-        The search banner and device guide images are AI illustrations. Photographs attached to free
-        offers are supplied by the people posting them.
+        People posting free offers supply their own photos.
       </p>
     </div>
   )

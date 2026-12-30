@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/GuitarML/FunBox/c0409dde8e381027688f3cc212951c605247a18f/hardware/images/funbox_v3_front.jpg",
+  "author": "Keith Bloemer",
+  "source": "https://github.com/GuitarML/FunBox",
+  "license": "MIT License",
+  "link": "https://github.com/GuitarML/FunBox/blob/c0409dde8e381027688f3cc212951c605247a18f/LICENSE.txt",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "01fb33913bcbd4c73fd9a5165eb000ce3421d68dfc2d3b50e4df67351475ee82",
+  "webpSha256": "2f2a75f7f9c2697967b3acd4a87c1c11d3cd2d6174264f9453f02b221b9cfab1"
+}

@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/pbosio72/SmartGuardian_RobotCam/fb85b706adaa017b2cf71f8bf0f271cb858e3b10/Images/Robot_Cam/Img_04.jpg",
+  "author": "Paolo Bosio",
+  "source": "https://github.com/pbosio72/SmartGuardian_RobotCam",
+  "license": "MIT License",
+  "link": "https://github.com/pbosio72/SmartGuardian_RobotCam/blob/fb85b706adaa017b2cf71f8bf0f271cb858e3b10/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "9e6cf413cc43ef625a5c4751c94d1f11c7eec0af11eb5c6f6eb0c0fd8571689a",
+  "webpSha256": "e8dad6af85a23d962413f959a3fcdf1ffc818f13e10958dac83bcbfa57f1fe20"
+}

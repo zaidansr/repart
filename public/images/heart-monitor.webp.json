@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/Brx86/esp32c3-pulse-oximeter/094f879a8e1bfb66dfe029b211371893ebc3c82d/image.jpg",
+  "author": "Brx86",
+  "source": "https://github.com/Brx86/esp32c3-pulse-oximeter",
+  "license": "MIT License",
+  "link": "https://github.com/Brx86/esp32c3-pulse-oximeter/blob/094f879a8e1bfb66dfe029b211371893ebc3c82d/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "511cd2cacd9f5f6de897a0ccd50544ea7986446bbffd21429ebf2550f94f0349",
+  "webpSha256": "ca6bb8058436b294b7c2cdc2796ce2bc17b8f48c37ff9e8c9190096a200fc1d5"
+}

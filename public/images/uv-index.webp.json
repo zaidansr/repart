@@ -1,0 +1,10 @@
+{
+  "origin": "https://user-images.githubusercontent.com/90351952/190196803-2f000818-7dcc-4e06-9d93-1d86f619c929.png",
+  "author": "Sharmitha Ganesan",
+  "source": "https://github.com/sharmithag/UV_wearable",
+  "license": "MIT License",
+  "link": "https://github.com/sharmithag/UV_wearable/blob/156b859016292902c32fafa399762b3760598858/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "99285b76050770ce81b6009101434a59d16afadefa816943387915db15a316bc",
+  "webpSha256": "aceeb22efaaddecedae2ab5c377a3eac2617f2a90f72e940c00cf763c80680ba"
+}

@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/tudorbaranai/esp32-wifi-rc-car/9d5f007dc7036fb2da0a2c4c6fafd8f39e23bd6d/docs/car.jpg",
+  "author": "Tudor Baranai",
+  "source": "https://github.com/tudorbaranai/esp32-wifi-rc-car",
+  "license": "MIT License",
+  "link": "https://github.com/tudorbaranai/esp32-wifi-rc-car/blob/9d5f007dc7036fb2da0a2c4c6fafd8f39e23bd6d/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "119ed84c9c00d3303d7ae315a9b66d36e130a6a681ce3f392fba318bd6e4464d",
+  "webpSha256": "25b6cfb3d6bec86a7b38bb67d7137fdcc1635e74b83275767d30a6a9b2b7df88"
+}

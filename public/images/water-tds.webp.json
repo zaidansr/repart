@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/lnx13/spectra-watermaker-monitor/4337e621e36a253ada11815543918a1b9326c7ee/docs/1.jpeg",
+  "author": "Lynxie",
+  "source": "https://github.com/lnx13/spectra-watermaker-monitor",
+  "license": "MIT License",
+  "link": "https://github.com/lnx13/spectra-watermaker-monitor/blob/4337e621e36a253ada11815543918a1b9326c7ee/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "c58500ffe422bffdc5a5e07a36d0d41ae07907cce595c20a3a613edc4400f0e3",
+  "webpSha256": "060e6d00a7f8b291ece8260eebdb883849008f0a85da9e3fb494681d5a8d51aa"
+}

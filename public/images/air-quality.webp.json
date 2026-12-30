@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/el-bakkali/esphome-air-quality-monitor/0e73833ae6d89a02368058cd380e23bf1275f12a/images/device-preview.png",
+  "author": "el-bakkali",
+  "source": "https://github.com/el-bakkali/esphome-air-quality-monitor",
+  "license": "MIT License",
+  "link": "https://github.com/el-bakkali/esphome-air-quality-monitor/blob/0e73833ae6d89a02368058cd380e23bf1275f12a/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "04f374ccdb339a712fe5a0d03880a9b43f6af5c70cb9ca5a1a038d7b0a27e2be",
+  "webpSha256": "0e5b05510e096edd3e43dbc713587e1835b985a4d9a34ff4762d4962929a9579"
+}

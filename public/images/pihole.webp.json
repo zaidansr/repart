@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/kitsor/ZeroDash/a2870870d055915297ac5b1bfb67cf62b71d788b/docs/disp_main.jpg",
+  "author": "Kitsor Lab",
+  "source": "https://github.com/kitsor/ZeroDash",
+  "license": "MIT License",
+  "link": "https://github.com/kitsor/ZeroDash/blob/a2870870d055915297ac5b1bfb67cf62b71d788b/LICENSE.txt",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "daf655442d85321a22c3cb0f18f00e9943e892c68202be1832ccfd32fa991b37",
+  "webpSha256": "14fbb878cf63d334f029bd00cc04aba45c6cf7658bad8dec1ad30a327d90c13e"
+}

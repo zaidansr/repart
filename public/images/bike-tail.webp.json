@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/thatdecade/eBike-Brake-Light/84191f1fb25321a9dee7b1341b9709c24349990d/photos/IMG_1095.jpg",
+  "author": "Dustin Westaby",
+  "source": "https://github.com/thatdecade/eBike-Brake-Light",
+  "license": "MIT License",
+  "link": "https://github.com/thatdecade/eBike-Brake-Light/blob/84191f1fb25321a9dee7b1341b9709c24349990d/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "b44d4adedb6524e7886b5b6ee29c6e4c4e944af46541420582a62c37c3c9a6ba",
+  "webpSha256": "4dff6c3adc66dff614f3862dc9c8d0375f5aee9733756880f876b9d32d21711e"
+}

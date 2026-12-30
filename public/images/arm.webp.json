@@ -4,5 +4,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Braccio_robotico_con_Arduino_01.jpg",
   "license": "CC BY-SA 4.0",
   "link": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "c7349c4ebbdb71aafc4c606ff709c70fd8e9b7678f2c670d9248fa430b5c0449"
 }

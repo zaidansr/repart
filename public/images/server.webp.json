@@ -4,5 +4,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Nextcloud_Box_(30968328210).png",
   "license": "CC BY-SA 2.0",
   "link": "https://creativecommons.org/licenses/by-sa/2.0/",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "cbeb7abe67b9da202b4cd2ea605b8a3f5d15ec7ac922dbf3e4e62a9f1d61ccf5"
 }

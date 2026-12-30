@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/ZitaoTech/HackberryPiCM5/479b852055ee31c6611b50ff1d67851e9b29ee4a/img/HackberryPi_Q10.jpg",
+  "author": "Zitao",
+  "source": "https://github.com/ZitaoTech/HackberryPiCM5",
+  "license": "MIT License",
+  "link": "https://github.com/ZitaoTech/HackberryPiCM5/blob/479b852055ee31c6611b50ff1d67851e9b29ee4a/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "a8ae87057af24758e5e2d818d62f6f0c3285476f7b19b74a1f831b8825c860f6",
+  "webpSha256": "cf6edfb04c9fede0de5b7e6958f2f884ae76058ff4db999bd7863b00579b88cd"
+}

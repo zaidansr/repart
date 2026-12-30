@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/rodin04/esp32-Scale/7499a4229e1806bc1ae209b13a0a7e029c5a2d5b/1_IMGS/final_scale.jpg",
+  "author": "Rodin",
+  "source": "https://github.com/rodin04/esp32-Scale",
+  "license": "MIT License",
+  "link": "https://github.com/rodin04/esp32-Scale/blob/7499a4229e1806bc1ae209b13a0a7e029c5a2d5b/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "bca2b6d6c7cbcfb18be1360c2fdccf5453b9e1ae5b040399e6cd8ddd1b2ce28b",
+  "webpSha256": "12f5f9ed1418b2829664403413b97735dfe9f7f767f0a53d8b590fbb78963bdf"
+}

@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/FlippinFinAdventures/workout-room-magicmirror/b4175c066847edf2bdc7b3fb5bced479b9e4fcc6/docs/images/photo-mirror-on-wall-timer.jpg",
+  "author": "FlippinFinAdventures",
+  "source": "https://github.com/FlippinFinAdventures/workout-room-magicmirror",
+  "license": "MIT License",
+  "link": "https://github.com/FlippinFinAdventures/workout-room-magicmirror/blob/b4175c066847edf2bdc7b3fb5bced479b9e4fcc6/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "aa4f5c99dc3d368967960c6e77bede07aac99ed23c099ee03f971a4b8f2ab5fd",
+  "webpSha256": "0f3c712d79184ef10c4bc9a83c63d2e924d9da23b76d20afa0f355a97feae6e4"
+}

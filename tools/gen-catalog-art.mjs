@@ -3,30 +3,9 @@ import sharp from 'sharp'
 
 const catalogSrc = await readFile('src/catalog.ts', 'utf8')
 
-// Preserve the 12 curated real-build photographs and original 8 device photos
-const KEEP_EXISTING = new Set([
-  'arm',
-  'weather',
-  'speaker',
-  'server',
-  'rover',
-  'plant',
-  'arcade',
-  'keypad',
-  'plotter',
-  'clock',
-  'synth',
-  'fan',
-  'printer',
-  'computer',
-  'keyboard',
-  'stereo',
-  'drive',
-  'toy',
-  'gamepad',
-  'scanner',
-  'bench',
-])
+// Never overwrite a credited photograph with generated artwork.
+const credits = JSON.parse(await readFile('src/credits.json', 'utf8'))
+const KEEP_EXISTING = new Set(['bench', ...Object.keys(credits)])
 
 const groupNames = [
   'All projects',

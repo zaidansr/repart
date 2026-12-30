@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/VexilonHacker/DoorSecuirtyEsp8266/6565b4e8b176bedf1754de736729e84eb4ff28d3/imgs/imgs1.jpg",
+  "author": "VexilonHacker",
+  "source": "https://github.com/VexilonHacker/DoorSecuirtyEsp8266",
+  "license": "MIT License",
+  "link": "https://github.com/VexilonHacker/DoorSecuirtyEsp8266/blob/6565b4e8b176bedf1754de736729e84eb4ff28d3/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "588bb3420302848da892dc6ddf73cd27ee0c095eb0940dabd0c37e8492828b17",
+  "webpSha256": "ca54861a67454edf92ffdb0a10ad80035e276d96177b7dcef5866f44a070b90c"
+}

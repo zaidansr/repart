@@ -4,5 +4,6 @@
   "source": "https://learn.adafruit.com/assets/103261",
   "license": "CC BY-SA 3.0",
   "link": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "71b075aab33092fa2c2dd24b46a0779bf853efc64aca523b210de867d78769e0"
 }

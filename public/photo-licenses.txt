@@ -1,58 +1,254 @@
-RePart project photos
-weather — Kota Morishita (kotamorishi) — MIT License
-https://github.com/kotamorishi/weather-crow5.7
-https://github.com/kotamorishi/weather-crow5.7/blob/main/LICENSE
+FindHardware project photographs
 
-plant — Lev (Levon24) — MIT License
-https://github.com/Levon24/ch32-auto-watering
-https://github.com/Levon24/ch32-auto-watering/blob/master/LICENSE
+Photos are resized and converted to static WebP. The website crops thumbnails for display. Each photo retains the licence indicated below.
 
-clock — Noah Williamsson (noahwilliamsson) — MIT License
-https://github.com/noahwilliamsson/lamatrix
-https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE
-
-speaker — pockethifi — CC BY 2.0
-https://www.flickr.com/photos/31667440@N04/51994026883
-https://creativecommons.org/licenses/by/2.0/
-
-synth — Doctor Popular — CC BY-SA 2.0
-https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg
-https://creativecommons.org/licenses/by-sa/2.0/
-
-fan — Dmytro — CC BY 4.0
-https://www.printables.com/model/72449-120mm-desk-fan
-https://creativecommons.org/licenses/by/4.0/
-
-server — Gareth Halfacree — CC BY-SA 2.0
-https://commons.wikimedia.org/wiki/File:Nextcloud_Box_(30968328210).png
-https://creativecommons.org/licenses/by-sa/2.0/
-
-arcade — Xeoteam2 — CC BY-SA 4.0
-https://commons.wikimedia.org/wiki/File:Arcade_bartop.jpg
-https://creativecommons.org/licenses/by-sa/4.0/
-
-keypad — Adafruit Industries / Kattni Rembor — CC BY-SA 3.0
-https://learn.adafruit.com/assets/103261
-https://creativecommons.org/licenses/by-sa/3.0/
-
-arm — Nicolò Bertuccioli — CC BY-SA 4.0
+Robotic arm (arm) — Nicolò Bertuccioli
 https://commons.wikimedia.org/wiki/File:Braccio_robotico_con_Arduino_01.jpg
-https://creativecommons.org/licenses/by-sa/4.0/
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
 
-rover — Marcmccomb — CC BY-SA 3.0
-https://commons.wikimedia.org/wiki/File:Line_follower.jpg
-https://creativecommons.org/licenses/by-sa/3.0/
+Mini weather station (weather) — Mon‘tsang
+https://github.com/montsang/ESP32_Weather_Station
+MIT License — https://github.com/montsang/ESP32_Weather_Station/blob/3e87c170b8b2058e8103cff7593eab15e55cbf16/LICENSE
 
-plotter — Daniel (DAguirreAg) — MIT
+Bluetooth speaker (speaker) — pockethifi
+https://www.flickr.com/photos/31667440@N04/51994026883
+CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+
+Raspberry Pi home server (server) — Gareth Halfacree
+https://commons.wikimedia.org/wiki/File:Nextcloud_Box_(30968328210).png
+CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
+
+Line-following robot (rover) — Felipe Silva
+https://github.com/FeoSilva/Seguidor-de-Linha-WC2017
+MIT License — https://github.com/FeoSilva/Seguidor-de-Linha-WC2017/blob/9b693026da803d76b161fc2333d5699af37a5af9/LICENSE
+
+Self-watering planter (plant) — Lev (Levon24)
+https://github.com/Levon24/ch32-auto-watering
+MIT License — https://github.com/Levon24/ch32-auto-watering/blob/master/LICENSE
+
+Mini arcade cabinet (arcade) — Xeoteam2
+https://commons.wikimedia.org/wiki/File:Arcade_bartop.jpg
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+Custom macro pad (keypad) — Adafruit Industries / Kattni Rembor
+https://learn.adafruit.com/assets/103261
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+Mini pen plotter (plotter) — Daniel (DAguirreAg)
 https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg
-https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENSE
+MIT License — https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENSE
 
-Converted to WebP and resized, displayed cropped in thumbnails. Each photo remains under the licence shown above.
+LED matrix clock (clock) — Noah Williamsson (noahwilliamsson)
+https://github.com/noahwilliamsson/lamatrix
+MIT License — https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE
 
-weather — https://github.com/kotamorishi/weather-crow5.7
+Pocket synthesizer (synth) — Doctor Popular
+https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg
+CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
+
+Desktop fan (fan) — Dmytro
+https://www.printables.com/model/72449-120mm-desk-fan
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Obstacle-avoiding rover (obstacle-bot) — Anani A. George
+https://commons.wikimedia.org/wiki/File:Obstacle_avoidance_robot_car.jpg
+CC0 — https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Self-balancing robot (balancer) — Abdullah Saedan
+https://github.com/AbdullahSaedan/Self-Balancing-Robot
+MIT License — https://github.com/AbdullahSaedan/Self-Balancing-Robot/blob/5a368fabc1b0790448522e869163a61aaf8338f8/LICENSE
+
+Mini spider quadruped (hexapod) — M. Jai manikanta
+https://github.com/Learner-dev-coder/Spider-Robot
+MIT License — https://github.com/Learner-dev-coder/Spider-Robot/blob/c6da3ba43a1e803bb121603a96eeef0061f30e83/LICENSE
+
+Pan-tilt camera tracker (pan-tilt) — Paolo Bosio
+https://github.com/pbosio72/SmartGuardian_RobotCam
+MIT License — https://github.com/pbosio72/SmartGuardian_RobotCam/blob/fb85b706adaa017b2cf71f8bf0f271cb858e3b10/LICENSE
+
+Mini sumo robot (sumo-bot) — Trsumo
+https://commons.wikimedia.org/wiki/File:Mini-sumo_no_Brasil.jpg
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+
+Mecanum omnidirectional bot (mecanum) — leerne
+https://github.com/leandro-3rne/pid-line-follower-rc
+MIT License — https://github.com/leandro-3rne/pid-line-follower-rc/blob/f5725919f92022c59c439102db4f88af8a97a3be/LICENSE
+
+Phone-controlled RC car (bt-car) — Tudor Baranai
+https://github.com/tudorbaranai/esp32-wifi-rc-car
+MIT License — https://github.com/tudorbaranai/esp32-wifi-rc-car/blob/9d5f007dc7036fb2da0a2c4c6fafd8f39e23bd6d/LICENSE
+
+Automated pet feeder (feeder) — PetFeeder contributors
+https://github.com/jjtronics/PetFeeder
+MIT License — https://github.com/jjtronics/PetFeeder/blob/4fec52f116172d61021ec7ad742ab834248b9bc8/LICENSE
+
+Indoor air quality monitor (air-quality) — el-bakkali
+https://github.com/el-bakkali/esphome-air-quality-monitor
+MIT License — https://github.com/el-bakkali/esphome-air-quality-monitor/blob/0e73833ae6d89a02368058cd380e23bf1275f12a/LICENSE
+
+Smart AC IR controller (ir-blaster) — AC Web Remote Contributors
+https://github.com/Alexeyisme/ACWebRemote
+MIT License — https://github.com/Alexeyisme/ACWebRemote/blob/90bd4bd2db028bf465bd06d877bd3afd26c32845/LICENSE
+
+Door & window open alert (door-sensor) — VexilonHacker
+https://github.com/VexilonHacker/DoorSecuirtyEsp8266
+MIT License — https://github.com/VexilonHacker/DoorSecuirtyEsp8266/blob/6565b4e8b176bedf1754de736729e84eb4ff28d3/LICENSE
+
+Motion-activated desk strip (motion-light) — MejezZZ
+https://github.com/Mejez6603/PIR-Sensor---Striplight
+MIT License — https://github.com/Mejez6603/PIR-Sensor---Striplight/blob/a2e843a9a7bdb5588907b1998f9118b0330a0535/LICENSE
+
+RFID locker & cabinet latch (rfid-lock) — Rahul Ramteke
+https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock
+MIT License — https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock/blob/3a597edb3a24d3a6232fb792c13eecc49955cbe3/LICENSE
+
+SG bus arrival desk board (bus-display) — Lionel Tan
+https://github.com/awesomelionel/singapore-bus-timing-edisplay
+MIT License — https://github.com/awesomelionel/singapore-bus-timing-edisplay/blob/d84f005d5a84ce3a7f054bc376ddc7181734da39/README.md
+
+Motorized roller blind opener (smart-blinds) — se1exin
+https://github.com/se1exin/ESPBlinds
+MIT License — https://github.com/se1exin/ESPBlinds/blob/e028124ed53ee51f9c7e39df228ebd4d4292f6d7/LICENSE.md
+
+USB MIDI knob controller (midi-deck) — c-g.
+https://commons.wikimedia.org/wiki/File:MIDI_Fighter_DIY_copy_merging_with_Knob_Grid_-_replaced_with_8_knobs_-_Some_temporary_knobs_for_now_(2014-10-23_15.32.49_by_c-g.).jpg
+CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+
+LED decibel level meter (sound-meter) — Ruiz Brothers
+https://learn.adafruit.com/assets/108515
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+Wi-Fi internet radio (internet-radio) — makepkg
+https://github.com/makepkg/ESP32-C3-Internet-Radio
+MIT License — https://github.com/makepkg/ESP32-C3-Internet-Radio/blob/d530889b6e01e02256ae96113a2c2c7ec38f5a60/LICENSE
+
+Piezo MIDI drum pad (drum-pad) — Leandro SQ
+https://github.com/LeandroSQ/arduino-midi-drum
+MIT License — https://github.com/LeandroSQ/arduino-midi-drum/blob/727d3fbe20e2529e37fbb47956378aa311f85bd9/LICENSE
+
+Digital multi-effects pedal (guitar-pedal) — Keith Bloemer
+https://github.com/GuitarML/FunBox
+MIT License — https://github.com/GuitarML/FunBox/blob/c0409dde8e381027688f3cc212951c605247a18f/LICENSE.txt
+
+Focus sound & white noise box (white-noise) — Davey Kropf
+https://github.com/daveykropf/diy-white-noise-box
+MIT License — https://github.com/daveykropf/diy-white-noise-box/blob/d92e33e2c227d8bc6e30314d3a7d9ed482731101/LICENSE
+
+Network ad-blocker (Pi-hole) (pihole) — Kitsor Lab
+https://github.com/kitsor/ZeroDash
+MIT License — https://github.com/kitsor/ZeroDash/blob/a2870870d055915297ac5b1bfb67cf62b71d788b/LICENSE.txt
+
+Portable Linux cyberdeck (cyberdeck) — Zitao
+https://github.com/ZitaoTech/HackberryPiCM5
+MIT License — https://github.com/ZitaoTech/HackberryPiCM5/blob/479b852055ee31c6611b50ff1d67851e9b29ee4a/LICENSE
+
+Smart desk dashboard screen (magic-mirror) — FlippinFinAdventures
+https://github.com/FlippinFinAdventures/workout-room-magicmirror
+MIT License — https://github.com/FlippinFinAdventures/workout-room-magicmirror/blob/b4175c066847edf2bdc7b3fb5bced479b9e4fcc6/LICENSE
+
+3D printer OctoPrint hub (print-server) — Ruiz Brothers
+https://learn.adafruit.com/assets/32757
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+PC hardware telemetry screen (status-screen) — moomdate
+https://github.com/moomdate/CYD-Resource-Monitor
+MIT License — https://github.com/moomdate/CYD-Resource-Monitor/blob/dd7ec31208660033983cb43b6e12764e9f478971/LICENSE
+
+E-ink digital photo frame (photo-frame) — Thomas Smith
+https://github.com/ToolKnox/hawkridge-piink-eink-photo-frame
+MIT License — https://github.com/ToolKnox/hawkridge-piink-eink-photo-frame/blob/f95e3482dc27c3cdf6692e379d0db4ebd63e2a91/LICENSE.txt
+
+Soldering fume extractor (fume-extractor) — Pharez Ajibade
+https://github.com/Pharez-Ajibade/DIY-SOLDERING-FUME-EXTRACTOR
+MIT License — https://github.com/Pharez-Ajibade/DIY-SOLDERING-FUME-EXTRACTOR/blob/f87508d0a99ed03c356c5caf3c4f458f2a63c06e/LICENSE
+
+Adjustable bench power supply (bench-psu) — Kushal Gollen
+https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit
+MIT License — https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit/blob/f2b4127d5ed049bfc9eb59015f74ccd224004b13/LICENSE
+
+Component & resistor tester (component-tester) — KP1533TM2
+https://github.com/ioRobertus/transistor-tester-case
+MIT License — https://github.com/ioRobertus/transistor-tester-case/blob/829beb59a021d7625ac9ab379e90e181047b28c1/LICENSE
+
+Motorized photography turntable (turntable) — Ruiz Brothers
+https://learn.adafruit.com/assets/134555
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+USB logic analyzer & debugger (logic-probe) — Romilly Cocking
+https://github.com/romilly/pico-la
+MIT License — https://github.com/romilly/pico-la/blob/b0b6e4130d4b65aebbd6780b3b401baee5d18e77/LICENSE
+
+Precision digital kitchen/lab scale (smart-scale) — Rodin
+https://github.com/rodin04/esp32-Scale
+MIT License — https://github.com/rodin04/esp32-Scale/blob/7499a4229e1806bc1ae209b13a0a7e029c5a2d5b/LICENSE
+
+Pulse & SpO₂ health monitor (heart-monitor) — Brx86
+https://github.com/Brx86/esp32c3-pulse-oximeter
+MIT License — https://github.com/Brx86/esp32c3-pulse-oximeter/blob/094f879a8e1bfb66dfe029b211371893ebc3c82d/LICENSE
+
+Solar panel power logger (solar-logger) — Karl Berger
+https://github.com/W4KRL/SolarPowerMonitor
+MIT License — https://github.com/W4KRL/SolarPowerMonitor/blob/406794bd89ed8b771cb99a192a2f5020387e5668/LICENSE
+
+Singapore UV index badge (uv-index) — Sharmitha Ganesan
+https://github.com/sharmithag/UV_wearable
+MIT License — https://github.com/sharmithag/UV_wearable/blob/156b859016292902c32fafa399762b3760598858/LICENSE
+
+Cycling GPS route logger (gps-tracker) — Maxwell Jay
+https://github.com/MaxwellJay256/Bike-Computer
+MIT License — https://github.com/MaxwellJay256/Bike-Computer/blob/31a39151a05b1a640f99874e0f766e5d0f7e8e05/LICENSE
+
+Aquarium water quality monitor (water-tds) — Lynxie
+https://github.com/lnx13/spectra-watermaker-monitor
+MIT License — https://github.com/lnx13/spectra-watermaker-monitor/blob/4337e621e36a253ada11815543918a1b9326c7ee/LICENSE
+
+Vibration & earthquake monitor (seismic-node) — Islam Yekiya and Nurtas Nazarbayev
+https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-
+MIT License — https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-/blob/b6b73d1c7301b76d6faf6eaadcab8bc2153a623d/LICENSE
+
+Off-grid LoRa text pager (lora-pager) — Mike (its-mike-dev)
+https://github.com/its-mike-dev/core-lora-pager
+MIT License — https://github.com/its-mike-dev/core-lora-pager/blob/b5e8fed2868365594020a4e137e011c5db6e8dda/LICENSE
+
+LED Pomodoro study timer (pomodoro) — TFJune2025
+https://github.com/TFJune2025/pomodoro-led-timer
+MIT License — https://github.com/TFJune2025/pomodoro-led-timer/blob/cc8e7961a21521cb842c4c4ca7d7238f94fc32a7/LICENSE
+
+Smart brake-sensing bike light (bike-tail) — Dustin Westaby
+https://github.com/thatdecade/eBike-Brake-Light
+MIT License — https://github.com/thatdecade/eBike-Brake-Light/blob/84191f1fb25321a9dee7b1341b9709c24349990d/LICENSE
+
+Sound-reactive sunrise lamp (ambient-lamp) — Sentouka008
+https://github.com/Sentouka008/camper-van-sunset-lamp
+MIT License — https://github.com/Sentouka008/camper-van-sunset-lamp/blob/9855e8f5b0ac1b05cd532a595cd6d4794d576cb2/LICENSE
+
+Scrolling hackathon LED badge (name-badge) — Kattni Rembor
+https://learn.adafruit.com/assets/88865
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+Gesture-control smart glove (gesture-glove) — devika-lakshmi
+https://github.com/devika-lakshmi/ESP32-Smart-Glove
+MIT License — https://github.com/devika-lakshmi/ESP32-Smart-Glove/blob/fb3332fd5305b5155d13a6bcdaafe4ec3a5ab8b3/LICENSE
+
+Mini illuminated word clock (word-clock) — Qlocktwo
+https://commons.wikimedia.org/wiki/File:Qlocktwo_Touch_mit_rotem_Frontcover.JPG
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
+
+DIY pocket pedometer (step-counter) — Liz Clark
+https://learn.adafruit.com/assets/90300
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+LED infinity mirror coaster (infinity-mirror) — Ruiz Brothers
+https://learn.adafruit.com/assets/87257
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+Full notices for MIT-licensed projects
+
+weather — https://github.com/montsang/ESP32_Weather_Station
+
 MIT License
 
-Copyright (c) 2025 Kota Morishita
+Copyright (c) 2023 Mon‘tsang
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -72,8 +268,32 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+rover — https://github.com/FeoSilva/Seguidor-de-Linha-WC2017
+
+MIT License
+
+Copyright (c) 2017 Felipe Silva
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 plant — https://github.com/Levon24/ch32-auto-watering
+
 MIT License
 
 Copyright (c) 2025 Lev
@@ -96,8 +316,32 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+plotter — https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg
+
+MIT License
+
+Copyright (c) 2019 Daniel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 clock — https://github.com/noahwilliamsson/lamatrix
+
 The MIT License (MIT)
 
 Copyright (c) 2018
@@ -120,11 +364,887 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+balancer — https://github.com/AbdullahSaedan/Self-Balancing-Robot
 
-plotter — https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg
 MIT License
 
-Copyright (c) 2019 Daniel
+Copyright (c) 2026 Abdullah Saedan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+hexapod — https://github.com/Learner-dev-coder/Spider-Robot
+
+MIT License
+
+Copyright (c) 2026 M. Jai manikanta
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+pan-tilt — https://github.com/pbosio72/SmartGuardian_RobotCam
+
+MIT License
+
+Copyright (c) 2025 Paolo Bosio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+mecanum — https://github.com/leandro-3rne/pid-line-follower-rc
+
+MIT License
+
+Copyright (c) 2026 leerne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+bt-car — https://github.com/tudorbaranai/esp32-wifi-rc-car
+
+MIT License
+
+Copyright (c) 2025 Tudor Baranai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+feeder — https://github.com/jjtronics/PetFeeder
+
+MIT License
+
+Copyright (c) 2024 PetFeeder contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+air-quality — https://github.com/el-bakkali/esphome-air-quality-monitor
+
+MIT License
+
+Copyright (c) 2026 el-bakkali
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ir-blaster — https://github.com/Alexeyisme/ACWebRemote
+
+MIT License
+
+Copyright (c) 2025 AC Web Remote Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+door-sensor — https://github.com/VexilonHacker/DoorSecuirtyEsp8266
+
+MIT License
+
+Copyright (c) 2025 VexilonHacker
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+motion-light — https://github.com/Mejez6603/PIR-Sensor---Striplight
+
+MIT License
+
+Copyright (c) 2025 MejezZZ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+rfid-lock — https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock
+
+MIT License
+
+Copyright (c) 2026 Rahul Ramteke
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+bus-display — https://github.com/awesomelionel/singapore-bus-timing-edisplay
+
+MIT License
+
+Copyright (c) 2024 Lionel Tan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+smart-blinds — https://github.com/se1exin/ESPBlinds
+
+MIT License
+
+Copyright (c) [2022] [se1exin]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+internet-radio — https://github.com/makepkg/ESP32-C3-Internet-Radio
+
+MIT License
+
+Copyright (c) 2025 makepkg
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+drum-pad — https://github.com/LeandroSQ/arduino-midi-drum
+
+MIT License
+
+Copyright (c) 2022 Leandro SQ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+guitar-pedal — https://github.com/GuitarML/FunBox
+
+The MIT License (MIT)
+
+Copyright (c) 2024 Keith Bloemer
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+white-noise — https://github.com/daveykropf/diy-white-noise-box
+
+MIT License
+
+Copyright (c) 2026 Davey Kropf
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+pihole — https://github.com/kitsor/ZeroDash
+
+MIT License
+
+Copyright (c) 2025 Kitsor Lab
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+cyberdeck — https://github.com/ZitaoTech/HackberryPiCM5
+
+MIT License
+
+Copyright (c) 2025 Zitao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+magic-mirror — https://github.com/FlippinFinAdventures/workout-room-magicmirror
+
+MIT License
+
+Copyright (c) 2026 FlippinFinAdventures
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+status-screen — https://github.com/moomdate/CYD-Resource-Monitor
+
+MIT License
+
+Copyright (c) 2026 moomdate
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+photo-frame — https://github.com/ToolKnox/hawkridge-piink-eink-photo-frame
+
+MIT License
+
+Copyright (c) 2023 Thomas Smith
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+fume-extractor — https://github.com/Pharez-Ajibade/DIY-SOLDERING-FUME-EXTRACTOR
+
+MIT License
+
+Copyright (c) 2026 Pharez Ajibade
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+bench-psu — https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit
+
+MIT License
+
+Copyright (c) 2026 Kushal Gollen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+component-tester — https://github.com/ioRobertus/transistor-tester-case
+
+The MIT License (MIT)
+
+Copyright (c) 2015 KP1533TM2
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+logic-probe — https://github.com/romilly/pico-la
+
+MIT License
+
+Copyright (c) 2022 Romilly Cocking
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+smart-scale — https://github.com/rodin04/esp32-Scale
+
+MIT License
+
+Copyright (c) 2026 Rodin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+heart-monitor — https://github.com/Brx86/esp32c3-pulse-oximeter
+
+MIT License
+
+Copyright (c) 2026 Your Name
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+solar-logger — https://github.com/W4KRL/SolarPowerMonitor
+
+MIT License
+
+Copyright (c) 2020 Karl Berger
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+uv-index — https://github.com/sharmithag/UV_wearable
+
+MIT License
+
+Copyright (c) 2022 Sharmitha Ganesan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+gps-tracker — https://github.com/MaxwellJay256/Bike-Computer
+
+MIT License
+
+Copyright (c) 2023 Maxwell Jay
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+water-tds — https://github.com/lnx13/spectra-watermaker-monitor
+
+MIT License
+
+Copyright (c) 2025 Lynxie
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+seismic-node — https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-
+
+MIT License
+
+Copyright (c) 2026 Islam Yekiya and Nurtas Nazarbayev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+lora-pager — https://github.com/its-mike-dev/core-lora-pager
+
+MIT License
+
+Copyright (c) 2026 Mike (its-mike-dev)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+pomodoro — https://github.com/TFJune2025/pomodoro-led-timer
+
+MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+bike-tail — https://github.com/thatdecade/eBike-Brake-Light
+
+MIT License
+
+Copyright (c) 2021 Dustin Westaby
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ambient-lamp — https://github.com/Sentouka008/camper-van-sunset-lamp
+
+MIT License
+
+Copyright (c) 2026 Sentouka008
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+gesture-glove — https://github.com/devika-lakshmi/ESP32-Smart-Glove
+
+MIT License
+
+Copyright (c) 2026 devika-lakshmi
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

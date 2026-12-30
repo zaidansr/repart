@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/ToolKnox/hawkridge-piink-eink-photo-frame/f95e3482dc27c3cdf6692e379d0db4ebd63e2a91/images/cover.jpg",
+  "author": "Thomas Smith",
+  "source": "https://github.com/ToolKnox/hawkridge-piink-eink-photo-frame",
+  "license": "MIT License",
+  "link": "https://github.com/ToolKnox/hawkridge-piink-eink-photo-frame/blob/f95e3482dc27c3cdf6692e379d0db4ebd63e2a91/LICENSE.txt",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "c4d17a51f9c840cd22d47e8a4c5c06689b5523fe11b3b0ea377957b8278852c1",
+  "webpSha256": "87d4561627b074ba165ca8dbd4aa857dbbdf6e095c095dff6ccce244129bfa58"
+}

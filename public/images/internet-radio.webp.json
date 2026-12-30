@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/makepkg/ESP32-C3-Internet-Radio/d530889b6e01e02256ae96113a2c2c7ec38f5a60/assets/images/hero-complete-device.jpg",
+  "author": "makepkg",
+  "source": "https://github.com/makepkg/ESP32-C3-Internet-Radio",
+  "license": "MIT License",
+  "link": "https://github.com/makepkg/ESP32-C3-Internet-Radio/blob/d530889b6e01e02256ae96113a2c2c7ec38f5a60/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "9277a20e01ad27307480fc688f00e2c0771e823548a200bd6855768776ed2e1f",
+  "webpSha256": "96ba679db83a154ae8a9ef50de75a8a47fbdae083409ba102d8a3e5631db58fc"
+}

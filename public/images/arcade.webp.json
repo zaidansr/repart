@@ -4,5 +4,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Arcade_bartop.jpg",
   "license": "CC BY-SA 4.0",
   "link": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "048bd24a4d11456a8f048834d5871bfc135a0752a071bde90786d548f18ca0e9"
 }

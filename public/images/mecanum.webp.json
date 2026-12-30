@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/leandro-3rne/pid-line-follower-rc/f5725919f92022c59c439102db4f88af8a97a3be/media/v1_sideview.png",
+  "author": "leerne",
+  "source": "https://github.com/leandro-3rne/pid-line-follower-rc",
+  "license": "MIT License",
+  "link": "https://github.com/leandro-3rne/pid-line-follower-rc/blob/f5725919f92022c59c439102db4f88af8a97a3be/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "fea62623ffd9e5233707bf6b785281e779938f6a46fb0d7f2fd9726d60f82fcc",
+  "webpSha256": "95e1a4d71e9f3d06ebf572aa4711926528e7cbc69e769fdf9f92c43d2624be25"
+}

@@ -307,4 +307,50 @@ small {
 .shareLink input {
   min-width: 0;
 }
-.credit{display:block;font-weight:400;line-height:1.55}.credit a{text-decoration:underline;color:var(--green)}.photo-note{margin:14px 0}.shot-clock img{object-position:center 90%}.shot-plant img{object-position:center 58%}.shot-speaker img{object-position:35% center}.shot-weather img{object-position:center center}.feature .cover{max-height:400px;background:#f5f6f5}.feature .photo-note small{display:block}
+.credit {
+  display: block;
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.credit a {
+  text-decoration: underline;
+  color: var(--green);
+}
+.photo-note {
+  margin: 14px 0;
+}
+.rowlink img[height='60'] {
+  object-fit: contain;
+}
+.shot-clock img,
+.shot-feeder img {
+  object-position: center 90%;
+}
+.shot-plant img,
+.shot-smart-blinds img,
+.shot-guitar-pedal img {
+  object-position: center 58%;
+}
+.shot-speaker img {
+  object-position: 35% center;
+}
+.shot-pan-tilt img,
+.shot-gps-tracker img,
+.shot-lora-pager img {
+  object-position: center 28%;
+}
+.shot-component-tester img {
+  object-position: center 81%;
+}
+.shot-gesture-glove img,
+.shot-white-noise img {
+  object-position: center 65%;
+}
+.feature .cover {
+  max-height: 400px;
+  background: #f5f6f5;
+}
+.feature .photo-note small {
+  display: block;
+}

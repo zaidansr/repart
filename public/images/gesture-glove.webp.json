@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/devika-lakshmi/ESP32-Smart-Glove/fb3332fd5305b5155d13a6bcdaafe4ec3a5ab8b3/images/Smart_Glove.png",
+  "author": "devika-lakshmi",
+  "source": "https://github.com/devika-lakshmi/ESP32-Smart-Glove",
+  "license": "MIT License",
+  "link": "https://github.com/devika-lakshmi/ESP32-Smart-Glove/blob/fb3332fd5305b5155d13a6bcdaafe4ec3a5ab8b3/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "2eb954470ac8d7d290ba81085a324dbe932eaf3691472803105504089a2f8fcb",
+  "webpSha256": "1b238ab00fa066e3ed77b7e69e66726b5eedc54721c5c78b0423f75115558abf"
+}

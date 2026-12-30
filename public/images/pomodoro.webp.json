@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/TFJune2025/pomodoro-led-timer/cc8e7961a21521cb842c4c4ca7d7238f94fc32a7/docs/img/final-full-cycle.jpg",
+  "author": "TFJune2025",
+  "source": "https://github.com/TFJune2025/pomodoro-led-timer",
+  "license": "MIT License",
+  "link": "https://github.com/TFJune2025/pomodoro-led-timer/blob/cc8e7961a21521cb842c4c4ca7d7238f94fc32a7/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "e8a5c8d33fc6524f0292d41034dc9318c5940dbf1b24853b47c038b93c1ff889",
+  "webpSha256": "86309a94e66b905aecd6782e13bcadd88ce558155310ff1da10fc32ca57d4216"
+}

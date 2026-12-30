@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/W4KRL/SolarPowerMonitor/406794bd89ed8b771cb99a192a2f5020387e5668/images/Crayon_box_unit.jpg",
+  "author": "Karl Berger",
+  "source": "https://github.com/W4KRL/SolarPowerMonitor",
+  "license": "MIT License",
+  "link": "https://github.com/W4KRL/SolarPowerMonitor/blob/406794bd89ed8b771cb99a192a2f5020387e5668/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "ba4400c61401452f883df9853677762b37e18cbcb575e88d088a9c040f091e42",
+  "webpSha256": "f2484827f43742167c2c022ec7064f4eece8bd9fa6302ed764dc48e1a55424f0"
+}

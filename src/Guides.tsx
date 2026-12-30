@@ -3,6 +3,7 @@ import { ArrowRight, ExternalLink, Layers, Search, ShieldAlert, Wrench, X } from
 import { devices, projects } from './catalog'
 import { img, type Device, type Project } from './model'
 import { Back } from './ui'
+import { Credit } from './Photos'
 import { matches } from '../shared/match.mjs'
 import './guides.css'
 
@@ -52,6 +53,7 @@ export default function Guides({ id }: { id?: string }) {
         <div className="split guides-detail">
           <div className="feature guides-overview">
             <img className="cover" src={img(device.id)} alt="" />
+            <Credit id={device.id} />
             <h1>{device.title}</h1>
             <div className="meta guides-stats">
               <span>

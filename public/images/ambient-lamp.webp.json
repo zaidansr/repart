@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/Sentouka008/camper-van-sunset-lamp/9855e8f5b0ac1b05cd532a595cd6d4794d576cb2/docs/photo_front.jpg",
+  "author": "Sentouka008",
+  "source": "https://github.com/Sentouka008/camper-van-sunset-lamp",
+  "license": "MIT License",
+  "link": "https://github.com/Sentouka008/camper-van-sunset-lamp/blob/9855e8f5b0ac1b05cd532a595cd6d4794d576cb2/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "e21038d8935b5830e57fdc8474f49d8619cb3c05f5d9fe8d47acd3a6de13b39a",
+  "webpSha256": "817bfb475a8723fcdc14d290f5032bc79d844d4833490d20b6496f0490d98235"
+}

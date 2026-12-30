@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/moomdate/CYD-Resource-Monitor/dd7ec31208660033983cb43b6e12764e9f478971/images/photo-live-mac.jpg",
+  "author": "moomdate",
+  "source": "https://github.com/moomdate/CYD-Resource-Monitor",
+  "license": "MIT License",
+  "link": "https://github.com/moomdate/CYD-Resource-Monitor/blob/dd7ec31208660033983cb43b6e12764e9f478971/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "c3d8b9f66de47761d17cc5dbe0926005d4c526b678b3db72724ac8dd0b63f5b0",
+  "webpSha256": "f467917575a4cbaef84c2228ac1433d2fe9bfdc5c73c2a91d7d59a92d32d0e38"
+}

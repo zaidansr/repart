@@ -1,8 +1,10 @@
 {
-  "origin": "https://raw.githubusercontent.com/kotamorishi/weather-crow5.7/main/weatherCrow.jpg",
-  "author": "Kota Morishita (kotamorishi)",
-  "source": "https://github.com/kotamorishi/weather-crow5.7",
+  "origin": "https://raw.githubusercontent.com/montsang/ESP32_Weather_Station/3e87c170b8b2058e8103cff7593eab15e55cbf16/preview-disp.jpg",
+  "author": "Mon‘tsang",
+  "source": "https://github.com/montsang/ESP32_Weather_Station",
   "license": "MIT License",
-  "link": "https://github.com/kotamorishi/weather-crow5.7/blob/main/LICENSE",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "link": "https://github.com/montsang/ESP32_Weather_Station/blob/3e87c170b8b2058e8103cff7593eab15e55cbf16/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "b72b4036f3ca00806bc29f0fea5f48b5cb27ea1877d85e9c36aff6485fbec23f",
+  "webpSha256": "4db97f179eb66501823ccd1b9eca59859e0beb36fed2703e7b44faee8d5d0e25"
 }

@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/Rahul-Ramteke-11/rfid-smart-door-lock/3a597edb3a24d3a6232fb792c13eecc49955cbe3/assets/hardware_setup.jpg",
+  "author": "Rahul Ramteke",
+  "source": "https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock",
+  "license": "MIT License",
+  "link": "https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock/blob/3a597edb3a24d3a6232fb792c13eecc49955cbe3/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "477620c9851ebbeb092dc71d4a2fcae5207639c42736f6eca063e14e5cc9832e",
+  "webpSha256": "df933ace4da0d96c93009bd6a36776399bfd02c4f300fb2384a072e33034ba77"
+}

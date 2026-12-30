@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/Alexeyisme/ACWebRemote/90bd4bd2db028bf465bd06d877bd3afd26c32845/images/3d-case-wizard.jpg",
+  "author": "AC Web Remote Contributors",
+  "source": "https://github.com/Alexeyisme/ACWebRemote",
+  "license": "MIT License",
+  "link": "https://github.com/Alexeyisme/ACWebRemote/blob/90bd4bd2db028bf465bd06d877bd3afd26c32845/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "1e7ce55b7285b9d4bd1169452c83c633975259c4056f75b0834bf06b1ad033c4",
+  "webpSha256": "469c1f078a885b6a16ba5906d55dc1718e4883a700684ea1c465465ef9e9b070"
+}

@@ -2,7 +2,8 @@
   "origin": "https://raw.githubusercontent.com/DAguirreAg/CNC-pen-plotter/master/images/img1.jpg",
   "author": "Daniel (DAguirreAg)",
   "source": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg",
-  "license": "MIT",
+  "license": "MIT License",
   "link": "https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENSE",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "d0d940b5624304aa43a12a93198ac4d116685d2e098a12efe7d4518adc5e1f1c"
 }

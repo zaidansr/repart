@@ -1,0 +1,10 @@
+{
+  "origin": "https://raw.githubusercontent.com/daveykropf/diy-white-noise-box/d92e33e2c227d8bc6e30314d3a7d9ed482731101/docs/images/device.jpg",
+  "author": "Davey Kropf",
+  "source": "https://github.com/daveykropf/diy-white-noise-box",
+  "license": "MIT License",
+  "link": "https://github.com/daveykropf/diy-white-noise-box/blob/d92e33e2c227d8bc6e30314d3a7d9ed482731101/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "d403a4c59fabd0ec230b334aff78b7d3af7702a4573bb6de536dd5f2b07ef839",
+  "webpSha256": "f652d3eeb17801a26a9a2bd23a7c0efeedefdba40cbc0e074a7c8abc8e8fea0d"
+}

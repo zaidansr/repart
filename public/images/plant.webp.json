@@ -4,5 +4,6 @@
   "source": "https://github.com/Levon24/ch32-auto-watering",
   "license": "MIT License",
   "link": "https://github.com/Levon24/ch32-auto-watering/blob/master/LICENSE",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "webpSha256": "b4f5b0ba26814787658141c8b59515b375962fd000b6ce00e352aca6f9741472"
 }

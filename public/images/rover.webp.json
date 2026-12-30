@@ -1,8 +1,10 @@
 {
-  "origin": "https://upload.wikimedia.org/wikipedia/commons/4/42/Line_follower.jpg",
-  "author": "Marcmccomb",
-  "source": "https://commons.wikimedia.org/wiki/File:Line_follower.jpg",
-  "license": "CC BY-SA 3.0",
-  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "change": "Scaled and converted to WebP. Landscape thumbnails use CSS cropping."
+  "origin": "https://raw.githubusercontent.com/FeoSilva/Seguidor-de-Linha-WC2017/9b693026da803d76b161fc2333d5699af37a5af9/MarcosJohn.jpg",
+  "author": "Felipe Silva",
+  "source": "https://github.com/FeoSilva/Seguidor-de-Linha-WC2017",
+  "license": "MIT License",
+  "link": "https://github.com/FeoSilva/Seguidor-de-Linha-WC2017/blob/9b693026da803d76b161fc2333d5699af37a5af9/LICENSE",
+  "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
+  "originalSha256": "b03fb70707f1ee0c6d68da6a631ce0011335f370ebcc134329fa498a52153548",
+  "webpSha256": "1416fdd1506579633f5944a6b34fa17ec8cb1661e2db2a0b01eb5aeffdaf9699"
 }
