@@ -114,8 +114,8 @@
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "solar-logger": {
-    "author": "Diego Delso",
-    "source": "https://commons.wikimedia.org/wiki/File:Paneles_solares_en_Cari%C3%B1ena,_Espa%C3%B1a,_2015-01-08,_DD_09-12_PAN.JPG",
+    "author": "WhistlingBird",
+    "source": "https://commons.wikimedia.org/wiki/File:Silicon_solar_cell_(PERC)_front_and_back.jpg",
     "license": "CC BY-SA 4.0",
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -174,10 +174,10 @@
     "link": "https://creativecommons.org/licenses/"
   },
   "obstacle-bot": {
-    "author": "SparkFun",
-    "source": "https://commons.wikimedia.org/wiki/File:SparkFun_HC-SR04_Ultrasonic-Sensor_13959-01a.jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0"
+    "author": "Anani A. George",
+    "source": "https://commons.wikimedia.org/wiki/File:Obstacle_avoidance_robot_car.jpg",
+    "license": "CC0",
+    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   "balancer": {
     "author": "Mitultakiar",
@@ -192,8 +192,8 @@
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "pan-tilt": {
-    "author": "Testosterossa",
-    "source": "https://commons.wikimedia.org/wiki/File:NEWTON-S2-gimbal-RED-camera-Teradek_lens-motors-and-Angeniuex-lens.jpg",
+    "author": "ZippeyKeys12",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_with_Camera_Module.jpg",
     "license": "CC BY-SA 4.0",
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -234,22 +234,22 @@
     "link": "https://creativecommons.org/licenses/by/2.0"
   },
   "magic-mirror": {
-    "author": "Антон Пищулин",
-    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_PI_to_monitor_connectors.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "Open Knowledge Foundation Deutschland from Deutschland",
+    "source": "https://commons.wikimedia.org/wiki/File:Smart_Mirror_(22091860708).jpg",
+    "license": "CC BY 2.0",
+    "link": "https://creativecommons.org/licenses/by/2.0"
   },
   "fume-extractor": {
-    "author": "Berthold Werner",
-    "source": "https://commons.wikimedia.org/wiki/File:Ventilator_BW_2026-06-19_16-42-30_running.jpg",
+    "author": "Jacek Halicki",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Wentylator_be_quiet!_Silent_Wings_135_mm.jpg",
     "license": "CC BY-SA 4.0",
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "component-tester": {
-    "author": "Mister rf",
-    "source": "https://commons.wikimedia.org/wiki/File:2N1307_transistor_die_with_bond_wires_attached.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "Zeroping",
+    "source": "https://commons.wikimedia.org/wiki/File:Multimeter_probes_on_breadboard.jpg",
+    "license": "CC BY 4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0"
   },
   "smart-scale": {
     "author": "Ser Amantio di Nicolao",
@@ -258,8 +258,8 @@
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "uv-index": {
-    "author": "Retired electrician",
-    "source": "https://commons.wikimedia.org/wiki/File:Iskra_Nano_Pro_(Arduino_Nano_clone)_top.jpg",
+    "author": "Andy Oakley",
+    "source": "https://commons.wikimedia.org/wiki/File:Cjam-lego-traffic-lights-breadboard.jpg",
     "license": "CC0",
     "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
@@ -276,10 +276,10 @@
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "word-clock": {
-    "author": "Matti Blume",
-    "source": "https://commons.wikimedia.org/wiki/File:LED_display,_Oberursel_(LRM_20230603_102353).jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    "author": "Qlocktwo",
+    "source": "https://commons.wikimedia.org/wiki/File:Qlocktwo_Touch_mit_rotem_Frontcover.JPG",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "keyboard": {
     "author": "SolarMainframe",
@@ -300,14 +300,14 @@
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "monitor": {
-    "author": "Bill Bertram",
-    "source": "https://commons.wikimedia.org/wiki/File:Amiga500_system.jpg",
-    "license": "CC BY-SA 2.5",
-    "link": "https://creativecommons.org/licenses/by-sa/2.5"
+    "author": "florisla from Mechelen, Belgium",
+    "source": "https://commons.wikimedia.org/wiki/File:LG_L194WT-SF_LCD_monitor.jpg",
+    "license": "CC BY-SA 2.0",
+    "link": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "usbhub": {
-    "author": "Grandmaster Huon",
-    "source": "https://commons.wikimedia.org/wiki/File:USB_ports_inside_bus.jpg",
+    "author": "А. Кабанов",
+    "source": "https://commons.wikimedia.org/wiki/File:USB_hub_Gembird.jpg",
     "license": "CC0",
     "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
@@ -324,16 +324,16 @@
     "link": "https://creativecommons.org/licenses/by-sa/2.5"
   },
   "status-screen": {
-    "author": "Junyu-K",
-    "source": "https://commons.wikimedia.org/wiki/File:202604_Nikon%E7%9B%B8%E6%A9%9F_TFT-LCD_%E8%9E%A2%E5%B9%95%E9%BB%91%E6%96%91.jpg",
-    "license": "CC BY 4.0",
-    "link": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "bench-psu": {
-    "author": "Mithilrkadam",
-    "source": "https://commons.wikimedia.org/wiki/File:24V_DC_power_supply_din_mount_1A.jpg",
+    "author": "Turbospok",
+    "source": "https://commons.wikimedia.org/wiki/File:MicroSD_card_connected_to_Arduino_nano_with_OLED_display.jpg",
     "license": "CC BY-SA 4.0",
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "bench-psu": {
+    "author": "Derrick Parker",
+    "source": "https://commons.wikimedia.org/wiki/File:Bench_power_supply.jpg",
+    "license": "CC0",
+    "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   "heart-monitor": {
     "author": "ParasharSarthak",
@@ -342,10 +342,10 @@
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "water-tds": {
-    "author": "Zeroping",
-    "source": "https://commons.wikimedia.org/wiki/File:Capacitive_touch_buttons.jpg",
-    "license": "CC BY 4.0",
-    "link": "https://creativecommons.org/licenses/by/4.0"
+    "author": "SparkFun Electronics",
+    "source": "https://commons.wikimedia.org/wiki/File:SparkFun_DS18B20_1.jpg",
+    "license": "CC BY 2.0",
+    "link": "https://creativecommons.org/licenses/by/2.0"
   },
   "seismic-node": {
     "author": "Raimond Spekking",
@@ -360,10 +360,10 @@
     "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   "ambient-lamp": {
-    "author": "Common Member code specialist",
-    "source": "https://commons.wikimedia.org/wiki/File:Blue_LED_light.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "Arne Groh",
+    "source": "https://commons.wikimedia.org/wiki/File:RGB_LED_Lamp.jpg",
+    "license": "Public domain",
+    "link": "https://creativecommons.org/licenses/"
   },
   "step-counter": {
     "author": "Shatton8111",
@@ -372,10 +372,10 @@
     "link": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "infinity-mirror": {
-    "author": "Basile Morin",
-    "source": "https://commons.wikimedia.org/wiki/File:Infinity_mirror,_hand-washing_sink_and_wardrobes_in_the_spa_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "Billie Grace Ward from New York, USA",
+    "source": "https://commons.wikimedia.org/wiki/File:LED_cube_(30780823977).jpg",
+    "license": "CC BY 2.0",
+    "link": "https://creativecommons.org/licenses/by/2.0"
   },
   "laptop": {
     "author": "André Karwath aka Aka",
@@ -396,16 +396,16 @@
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "motion-light": {
-    "author": "Mister rf",
-    "source": "https://commons.wikimedia.org/wiki/File:RGB_LED_5mm.jpg",
-    "license": "CC BY-SA 4.0",
-    "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    "author": "SparkFun Electronics",
+    "source": "https://commons.wikimedia.org/wiki/File:16346-SMD_LED_-_RGB_WS2812B_Strip_of_50_-01.jpg",
+    "license": "CC BY 2.0",
+    "link": "https://creativecommons.org/licenses/by/2.0"
   },
   "drill": {
-    "author": "Alfred T. Palmer",
-    "source": "https://commons.wikimedia.org/wiki/File:PalmercarpenterA.jpg",
-    "license": "Public domain",
-    "link": "https://creativecommons.org/licenses/"
+    "author": "LoMit",
+    "source": "https://commons.wikimedia.org/wiki/File:MacAllister_cordless_screwdriver_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "tv-remote": {
     "author": "Dmitry Makeev",
@@ -420,10 +420,10 @@
     "link": "https://creativecommons.org/licenses/by/2.0"
   },
   "internet-radio": {
-    "author": "E. W. Murtfeldt",
-    "source": "https://commons.wikimedia.org/wiki/File:GE_FM_radio_antistatic_demonstration_1940.jpg",
-    "license": "Public domain",
-    "link": "https://creativecommons.org/licenses/"
+    "author": "Geertivp",
+    "source": "https://commons.wikimedia.org/wiki/File:Listen_to_internet_radio_with_Raspberry_Pi_and_the_Wikimedia_Nederland_soundbox.jpg",
+    "license": "CC BY-SA 4.0",
+    "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "white-noise": {
     "author": "Trougnouf",
@@ -444,8 +444,8 @@
     "link": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "gesture-glove": {
-    "author": "NASA",
-    "source": "https://commons.wikimedia.org/wiki/File:STS-114_Steve_Robinson_on_Canadarm2.jpg",
+    "author": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:NES-Power-Glove.jpg",
     "license": "Public domain",
     "link": "https://creativecommons.org/licenses/"
   },
