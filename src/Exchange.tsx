@@ -24,7 +24,7 @@ import { Back, CopyLink } from './ui'
 import { Report, ClosePost } from './actions'
 import { Access } from './Account'
 import { Chat, InboxPage } from './Inbox'
-import { projects } from './catalog'
+import { devices, projects } from './catalog'
 import { countryName, locationLabel } from './location'
 import { countryOf } from '../shared/regions.mjs'
 import { PickupFields, type Pickup, validPickup } from './Pickup'
@@ -32,13 +32,15 @@ import { useRegion, LocationButton } from './Preferences'
 import { hasPhoto } from './Photos'
 
 function Offer({ listing }: { listing?: Listing }) {
+  const deviceId = listing ? null : new URLSearchParams(location.search).get('device')
+  const device = devices.find((d) => d.id === deviceId)
   const agreement = useAgreement()
   const [error, fail] = useState('')
   const [jpeg, photo] = useState('')
   const [keep, keepPhoto] = useState(!!listing?.photo)
   const [busy, wait] = useState(false)
   const [processing, setProcessing] = useState(false)
-  const [name, title] = useState(listing?.title || '')
+  const [name, title] = useState(listing?.title || device?.title || '')
   const { country } = useRegion()
   const [chosen, change] = useState<Pickup | null>(listing ? { country: countryOf(listing), area: listing.area } : null)
   const pickup = chosen || { country, area: '' }
@@ -46,7 +48,7 @@ function Offer({ listing }: { listing?: Listing }) {
   const image = jpeg ? 'data:image/jpeg;base64,' + jpeg : keep && listing ? photoUrl(listing) : ''
   return (
     <div className="wrap page">
-      <Back to="/exchange" text="Exchange" />
+      {device ? <Back to={'/guides/' + device.id} text={device.title} /> : <Back to="/exchange" text="Exchange" />}
       <div className="split form-layout">
         <form
           className="stack"
@@ -91,7 +93,7 @@ function Offer({ listing }: { listing?: Listing }) {
           <div className="pair">
             <label>
               Category
-              <select name="category" defaultValue={listing?.category || ''} required>
+              <select name="category" defaultValue={listing?.category || (device ? 'Whole devices' : '')} required>
                 <option disabled value="">
                   Select category
                 </option>

@@ -57,6 +57,7 @@ import { Access } from './Account'
 import { AuthPage, AccountPage } from './Auth'
 import { Photos, ProjectImage } from './Photos'
 import { ProjectCost, reuseCount } from './Costs'
+import { RecyclingLink } from './RecyclingLink'
 import { LocationButton, ThemeButton, useRegion } from './Preferences'
 import { Trust } from './Trust'
 import Onboarding from './Onboarding'
@@ -518,7 +519,7 @@ export default function App() {
           <Tutorials />
         ) : (
           <Exchange
-            key={page === 'exchange' ? pathname + country : pathname}
+            key={page === 'exchange' ? pathname + country : pathname + search}
             page={page}
             id={id}
             posts={posts}
@@ -1002,7 +1003,6 @@ function ProjectCard({
   )
 }
 function Help() {
-  const { country } = useRegion()
   return (
     <div className="wrap page help">
       <h1>How FindHardware works</h1>
@@ -1067,21 +1067,11 @@ function Help() {
       </p>
       <p>
         Never send payment for a FindHardware offer. Report inappropriate content or block someone
-        in chat. For unusable devices, look for a local e-waste collection service.
-        {country === 'SG' && (
-          <>
-            {' '}
-            <a
-              href="https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/where-to-recycle-e-waste"
-              target="_blank"
-              rel="noreferrer"
-              className="text"
-            >
-              Singapore e-waste collection options
-            </a>
-            .
-          </>
-        )}
+        in chat.
+      </p>
+      <p>
+        Offer working devices whole. If a device can’t be repaired or reused, check what your local
+        collection service accepts. <RecyclingLink />
       </p>
       <h2>Accounts, guest access, and privacy</h2>
       <p>

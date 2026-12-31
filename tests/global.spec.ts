@@ -147,13 +147,39 @@ test('unpictured projects invite a reviewed photo submission and do not put it o
   await expect(page.locator('input[type=url]')).toHaveCount(0)
 })
 
+test('a usable device can go from a salvage guide to a local offer', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/guides/laptop')
+  await expect(page.locator('.recycling-link')).toHaveAttribute(
+    'href',
+    /^https:\/\/www\.epa\.gov\//,
+  )
+  await changeCountry(page, 'BR')
+  await expect(page.locator('.recycling-link')).toHaveAttribute('href', /query=.*Brazil/)
+  await page.getByRole('link', { name: 'Offer this device' }).click()
+  await expect(page.getByLabel('What are you giving away?')).toHaveValue('Old laptop')
+  await expect(page.getByLabel('Category')).toHaveValue('Whole devices')
+  await expect(page.getByRole('combobox', { name: 'Condition', exact: true })).toHaveValue('')
+  await expect(page.locator('select[name=country]')).toHaveValue('BR')
+  await page.getByRole('combobox', { name: 'Condition', exact: true }).selectOption('Working')
+  await page.getByLabel('Pickup area').fill('São Paulo')
+  await page.getByLabel('Details').fill('Local integration test. Laptop with a wiped drive.')
+  await page.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
+  await page.getByRole('button', { name: 'Post free offer' }).click()
+  await expect(page.locator('main h1')).toHaveText('Old laptop')
+  await expect(page.locator('main')).toContainText('São Paulo, Brazil')
+  await page.getByRole('button', { name: 'Close listing' }).click()
+  await page.getByRole('button', { name: 'Pickup completed' }).click()
+  await expect(page).toHaveURL(/\/inbox$/)
+})
+
 for (const width of [375, 1366]) {
   test(
     'dark mode accessible at ' + width + 'px including the location picker',
     async ({ page }) => {
       await page.setViewportSize({ width, height: 850 })
       await page.emulateMedia({ colorScheme: 'dark' })
-      for (const path of ['/', '/plan/arm', '/build', '/give', '/exchange']) {
+      for (const path of ['/', '/plan/arm', '/build', '/give', '/exchange', '/guides/laptop']) {
         await page.goto(path)
         await page.locator('main h1').waitFor()
         if (path === '/plan/arm') await part(page, 'servo').locator('[aria-expanded]').click()

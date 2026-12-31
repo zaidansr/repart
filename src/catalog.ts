@@ -1283,7 +1283,7 @@ export const devices: Device[] = [
   {
     id: 'laptop',
     title: 'Old laptop',
-    note: 'Remove and recycle swollen lithium batteries safely. Never puncture a battery pouch.',
+    note: 'If the battery is swollen or damaged, stop using the laptop. Do not open it or offer it for pickup. Ask the manufacturer or a qualified repair service for help.',
     finds: [
       ['19 V power brick', 'For a compatible bench converter only. Check its input limits, plug and polarity. Never connect this directly to a 5 V board.', ['supply19']],
       ['Webcam module', 'Identify the model, pinout and supply voltage first. Only a compatible USB camera will work.', ['webcam']],
@@ -1294,7 +1294,7 @@ export const devices: Device[] = [
   {
     id: 'router',
     title: 'Wi-Fi router',
-    note: 'External antennas and 12V DC wall adapters are among the most reusable parts in e-waste.',
+    note: 'Reset the router and remove account details before giving it away. Keep the original power adapter with a working router.',
     finds: [
       ['12 V DC power adapter', 'Only for a matching 12 V load. Check plug, polarity and current rating.', ['supply12']],
       ['External antennas', 'Keep these with compatible Wi-Fi equipment. The connector alone does not tell you the supported frequency.', []],
@@ -1335,7 +1335,7 @@ export const devices: Device[] = [
   {
     id: 'synth-toy',
     title: 'Toy musical keyboard',
-    note: 'Battery-powered toys are safe, low-voltage treasure troves for beginner audio builds.',
+    note: 'Look for removable speakers and knobs. Leave toys with leaking or damaged batteries to a qualified repair or collection service.',
     finds: [
       ['Small speaker driver', 'Typically 8 Ω 0.5W–2W, ready for synth or radio projects.', ['speaker']],
       ['Volume potentiometer', 'Check resistance value with a multimeter.', ['pot']],
@@ -1346,7 +1346,7 @@ export const devices: Device[] = [
   {
     id: 'drill',
     title: 'Old cordless drill',
-    note: 'Use only low-voltage battery-powered drills. Recycle dead battery packs at an NEA e-waste bin.',
+    note: 'Leave the charger and battery pack intact. Ask a local battery collection service which packs it accepts before bringing one in.',
     finds: [
       ['High-torque DC motor & gearbox', 'Powerful drive unit for larger rovers and actuators.', ['dc']],
       ['Trigger switch', 'High-current variable switch for bench builds.', ['buttons']],

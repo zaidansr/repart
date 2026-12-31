@@ -23,6 +23,8 @@
 
 Keep working hardware intact if possible. Device guides describe what you might recover. Check the actual model, ratings, connectors, size and condition before counting a part. The app cannot verify that a recovered component is suitable.
 
+Each [salvage guide](https://findhardware.xyz/guides) lets you offer a device whole. You choose its condition and pickup area before posting. For items beyond repair, the recycling link opens a local collection programme where available, or searches for electronics recycling on Google Maps. Check accepted items with the collection site.
+
 [Project photos](https://findhardware.xyz/photos) are credited examples. Their components may differ from the suggested build. If no suitable photo is available, the project invites its builder to submit a photo link for review. Only use a photo you took or have permission to share. The [licence notices](public/photo-licenses.txt) travel with the app. Donors provide their own exchange photos.
 
 ## Accounts and privacy

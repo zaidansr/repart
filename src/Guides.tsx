@@ -5,6 +5,7 @@ import { img, type Device, type Project } from './model'
 import { Back } from './ui'
 import { Credit, ProjectImage } from './Photos'
 import { ProjectCost } from './Costs'
+import { RecyclingLink } from './RecyclingLink'
 import { matches, recoveryKey } from '../shared/match.mjs'
 import './guides.css'
 
@@ -65,6 +66,12 @@ export default function Guides({ id }: { id?: string }) {
                 {related.length} {related.length === 1 ? 'project' : 'projects'}
               </span>
             </div>
+            <div className="guide-reuse">
+              <p>Still working? Another builder could use it whole.</p>
+              <a className="outline" href={'/give?device=' + device.id}>
+                Offer this device <ArrowRight size={16} />
+              </a>
+            </div>
             <section className="guides-safety" aria-label="Safety and inspection notes">
               <div className="guides-safety-head">
                 <ShieldAlert size={19} />
@@ -72,10 +79,11 @@ export default function Guides({ id }: { id?: string }) {
               </div>
               <p>{device.note}</p>
               <p className="guides-safety-tip">
-                Always unplug the device before opening, avoid mains power supplies and capacitors,
-                and check part condition before collecting.
+                Check the condition before collection. Leave mains power supplies and damaged
+                batteries to qualified technicians.
               </p>
             </section>
+            <RecyclingLink />
             {device.reference && (
               <a
                 className="outline guides-ref"

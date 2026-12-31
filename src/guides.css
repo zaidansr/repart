@@ -56,6 +56,31 @@
 .guides-stats {
   margin-bottom: 20px;
 }
+.guide-reuse {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  margin-bottom: 20px;
+}
+.guide-reuse p {
+  margin: 0;
+  flex: 1 1 190px;
+}
+.guide-reuse .outline {
+  background: var(--reuse-wash);
+  color: var(--reuse-ink);
+  border-color: var(--reuse-line);
+}
+.recycling-link {
+  white-space: normal;
+  text-align: left;
+}
+.guides-overview .recycling-link {
+  display: flex;
+  min-height: 40px;
+  margin-bottom: 10px;
+}
 .guides-safety {
   background: var(--amber-wash);
   border: 1px solid var(--amber-line);

@@ -152,6 +152,15 @@ try {
       await page.locator('main h1').first().waitFor()
       assert.ok((await page.title()).includes('FindHardware'))
       await check()
+      if (path === 'guides') {
+        await page.locator('a[href="/guides/laptop"]').first().click()
+        await page.locator('.recycling-link').waitFor()
+        await page.getByRole('link', { name: 'Offer this device' }).click()
+        assert.equal(await page.locator('input[name="title"]').inputValue(), 'Old laptop')
+        assert.equal(await page.locator('select[name="category"]').inputValue(), 'Whole devices')
+        assert.equal(await page.locator('select[name="condition"]').inputValue(), '')
+        await check()
+      }
     }
     assert.deepEqual(errors, [])
     console.log(
