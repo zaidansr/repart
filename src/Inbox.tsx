@@ -7,7 +7,6 @@ import {
   Send,
   ShieldCheck,
   Ban,
-  MessageCircle,
   ChevronRight,
   Archive,
 } from 'lucide-react'
@@ -76,7 +75,7 @@ export function InboxPage({
         <div className="inbox">
           <section>
             <h2>
-              <MessageCircle /> Messages
+              <Box /> Messages
             </h2>
             {data?.threads.map((t) => (
               <Caption key={t.id} row={t} />

@@ -18,7 +18,7 @@ import {
   Recycle,
   ArrowDownNarrowWide,
   Menu,
-  MessageCircle,
+  Inbox as InboxIcon,
   User as UserIcon,
   X,
 } from 'lucide-react'
@@ -445,7 +445,7 @@ export default function App() {
               title="Inbox"
               aria-label="Inbox"
             >
-              <MessageCircle />
+              <InboxIcon />
               {unread > 0 && <span className="unread">{unread > 99 ? '99+' : unread}</span>}
             </a>
             <a
