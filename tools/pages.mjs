@@ -15,6 +15,7 @@ for (const path of [
   'robots.txt',
   'sitemap.xml',
   'llms.txt',
+  'BingSiteAuth.xml',
   'plan',
   'guides',
 ]) {
