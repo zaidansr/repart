@@ -1,6 +1,7 @@
 import { LegacyBoard } from './server/v1.mjs'
 import { Exchange } from './server/board.mjs'
 import { api } from './server/api.mjs'
+export { Presence } from './server/presence.mjs'
 
 export default { fetch: api }
 

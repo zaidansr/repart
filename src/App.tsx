@@ -66,6 +66,8 @@ import Tutorials from './Tutorials'
 import Forum from './Forum'
 import Matcher from './Matcher'
 import { Mascot } from './Mascot'
+import { usePresence } from './presence'
+import { RoverTrack } from './RoverTrack'
 
 const Mascot3D = React.lazy(() => import('./Mascot3D'))
 const Planner = React.lazy(() => import('./Planner'))
@@ -127,6 +129,7 @@ function normalizePath() {
 }
 export default function App() {
   const { country } = useRegion()
+  const online = usePresence()
   const [pathname, setPathname] = useState(normalizePath)
   const [search, setSearch] = useState(location.search)
   const [user, setUser] = useState<User | null>(null)
@@ -476,7 +479,14 @@ export default function App() {
           </div>
         )}
         {!page || page === 'saved' ? (
-          <Catalog key={page} lib={lib} toggle={toggle} saved={page === 'saved'} start={start} />
+          <Catalog
+            key={page}
+            lib={lib}
+            toggle={toggle}
+            saved={page === 'saved'}
+            start={start}
+            online={online}
+          />
         ) : page === 'plan' && plan ? (
           <Suspense
             fallback={
@@ -600,11 +610,13 @@ function Catalog({
   saved,
   toggle,
   start,
+  online,
 }: {
   lib: Library
   saved: boolean
   toggle: (id: string) => void
   start: () => void
+  online: number | null
 }) {
   const { budget } = useRegion()
   const [q, query] = useState(saved ? '' : last.q)
@@ -721,6 +733,7 @@ function Catalog({
               </Suspense>
             </div>
           </div>
+          <RoverTrack count={online} />
         </div>
       )}
       {!saved && <Onboarding start={start} />}

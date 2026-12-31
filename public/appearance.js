@@ -4,9 +4,8 @@
   try {
     choice = localStorage.getItem('fh-theme')
   } catch {}
-  const device = matchMedia('(prefers-color-scheme: dark)')
   function paint() {
-    const dark = choice === 'dark' || (choice !== 'light' && device.matches)
+    const dark = choice === 'dark'
     const theme = dark ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
@@ -27,6 +26,5 @@
       paint()
     }
   })
-  device.addEventListener('change', paint)
   paint()
 })()

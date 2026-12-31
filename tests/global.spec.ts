@@ -16,7 +16,7 @@ async function changeCountry(page: Page, code: string) {
   await expect(page.locator('.region-form')).toHaveCount(0)
 }
 
-test('automatic country, storefronts, manual override, device theme and mobile navigation', async ({
+test('automatic country, storefronts, manual override, light default and mobile navigation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
@@ -26,9 +26,10 @@ test('automatic country, storefronts, manual override, device theme and mobile n
   )
   await page.goto('/plan/arm')
   await expect(location(page)).toHaveAttribute('title', 'Japan · JPY')
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await page.locator('.theme-switch').click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await page.locator('.theme-switch').click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.emulateMedia({ colorScheme: 'light' })
   await part(page, 'uno').locator('[aria-expanded]').click()
   await expect(page.locator('.sources-shops a[href*="amazon.co.jp"]')).toHaveCount(1)
   await changeCountry(page, 'IN')
@@ -36,6 +37,8 @@ test('automatic country, storefronts, manual override, device theme and mobile n
   await expect(page.locator('.sources-shops a[href*="flipkart.com"]')).toHaveCount(1)
   await page.reload()
   await expect(location(page)).toHaveAttribute('title', 'India · INR')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.locator('.theme-switch').click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await page.locator('.menu-button').click()
   await page.locator('.mobile-links a[href="/exchange"]').click()
@@ -178,7 +181,7 @@ for (const width of [375, 1366]) {
     'dark mode accessible at ' + width + 'px including the location picker',
     async ({ page }) => {
       await page.setViewportSize({ width, height: 850 })
-      await page.emulateMedia({ colorScheme: 'dark' })
+      await page.addInitScript(() => localStorage.setItem('fh-theme', 'dark'))
       for (const path of ['/', '/plan/arm', '/build', '/give', '/exchange', '/guides/laptop']) {
         await page.goto(path)
         await page.locator('main h1').waitFor()
@@ -205,3 +208,34 @@ for (const width of [375, 1366]) {
     },
   )
 }
+
+test('live visitor tracker adds one 2D rover per active person and deduplicates tabs', async ({
+  browser,
+}) => {
+  const first = await browser.newContext({ viewport: { width: 1366, height: 850 } })
+  const second = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  try {
+    const page1 = await first.newPage()
+    await page1.goto('/')
+    await expect(page1.locator('.rover-badge')).toContainText('1 person online')
+    await expect(page1.locator('.rover')).toHaveCount(1)
+
+    const duplicateTab = await first.newPage()
+    await duplicateTab.goto('/')
+    await expect(duplicateTab.locator('.rover-badge')).toContainText('1 person online')
+    await expect(page1.locator('.rover')).toHaveCount(1)
+
+    const page2 = await second.newPage()
+    await page2.goto('/')
+    await expect(page1.locator('.rover-badge')).toContainText('2 people online')
+    await expect(page1.locator('.rover')).toHaveCount(2)
+    await expect(page2.locator('.rover')).toHaveCount(2)
+
+    await second.close()
+    await expect(page1.locator('.rover-badge')).toContainText('1 person online')
+    await expect(page1.locator('.rover')).toHaveCount(1)
+  } finally {
+    await first.close().catch(() => {})
+    await second.close().catch(() => {})
+  }
+})

@@ -2,6 +2,12 @@
  "name":"repart-board",
  "main":"worker.mjs",
  "compatibility_date":"2026-04-01",
- "durable_objects":{"bindings":[{"name":"BOARD","class_name":"Board"}]},
- "migrations":[{"tag":"v1","new_sqlite_classes":["Board"]}]
+ "durable_objects":{"bindings":[
+   {"name":"BOARD","class_name":"Board"},
+   {"name":"PRESENCE","class_name":"Presence"}
+ ]},
+ "migrations":[
+   {"tag":"v1","new_sqlite_classes":["Board"]},
+   {"tag":"v2","new_sqlite_classes":["Presence"]}
+ ]
 }

@@ -68,6 +68,9 @@ try {
       'Waiting for GitHub Pages release ' + expected,
     )
     await page.locator('.hero-mascot .mascot3d').waitFor()
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light')
+    await page.locator('.rover-badge').waitFor()
+    assert.ok((await page.locator('.rover').count()) >= 1)
     await check()
     await page.getByRole('button', { name: 'Get started', exact: true }).click()
     const modal = page.getByRole('dialog')

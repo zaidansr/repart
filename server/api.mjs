@@ -46,6 +46,12 @@ export async function api(req, env) {
   const send = (value, status = 200) => Response.json(value, { headers, status })
   const fail = (error, status) => send({ error }, status)
   if (req.method === 'OPTIONS') return send({})
+  if (path === '/v2/presence') {
+    if (!origin) return fail('Origin required.', 403)
+    if (req.method !== 'GET' || req.headers.get('Upgrade')?.toLowerCase() !== 'websocket')
+      return fail('WebSocket required.', 426)
+    return env.PRESENCE.getByName('site').fetch(req)
+  }
   if (path === '/v2/health') return send({ version: 2 })
   if (req.method === 'GET' && path === '/v2/region') {
     // Never infer location from a user-supplied header. Development uses the browser fallback.

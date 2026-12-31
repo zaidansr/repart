@@ -284,6 +284,8 @@ footer button:hover {
   text-decoration: underline;
 }
 .hero {
+  position: relative;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.22), transparent 46%),
     linear-gradient(180deg, var(--tint) 0%, var(--pale) 68%, var(--paper) 100%);
