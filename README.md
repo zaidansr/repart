@@ -2,6 +2,15 @@
 
 [Open FindHardware](https://findhardware.xyz/) to plan an electronics project on a student budget, reuse old hardware or find a local maker who needs spare parts. Guests can plan, share a wishlist and offer hardware without creating an account.
 
+## Explore the site
+
+- [60 electronics project build guides](https://findhardware.xyz/) with parts lists, cost estimates and steps, such as the [robot arm](https://findhardware.xyz/plan/arm) and [weather station](https://findhardware.xyz/plan/weather)
+- [Salvage guides](https://findhardware.xyz/guides) for recovering parts from old laptops, printers, routers and more
+- [Tutorials](https://findhardware.xyz/tutorials) on electronics basics, Arduino and ESP32, motors, CAD, soldering and PCB design
+- [Live maker chat](https://findhardware.xyz/chat) to ask other builders for help
+- [Hardware exchange](https://findhardware.xyz/exchange) for free local offers and wishlists
+- [Help and FAQ](https://findhardware.xyz/help)
+
 ## Try it
 
 1. Choose **Plan a project** and enter the parts you have, or browse the catalogue using **Lowest cost** and **Filters & budget**.
@@ -31,7 +40,7 @@ Each [salvage guide](https://findhardware.xyz/guides) lets you offer a device wh
 
 Guests can back up the private access key in **Inbox**. Anyone with that key can manage the guest’s posts and read their messages. The key does not copy a guest’s local project library. Signed-in users can sync their account library across devices. Public offers and wishlists expire after 30 days. Share a broad pickup area, coordinate in the app and use a public meeting place.
 
-See the [launch checklist](LAUNCH.md), [privacy notice](https://findhardware.xyz/privacy) and [support page](https://findhardware.xyz/support).
+See the [launch checklist](LAUNCH.md), [privacy notice](https://findhardware.xyz/privacy) and [help page](https://findhardware.xyz/help).
 
 ## Local Development
 
