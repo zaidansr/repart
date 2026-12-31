@@ -120,3 +120,5 @@ export const projectIds = [
 export const siteOrigin = 'https://findhardware.xyz'
 export const wwwOrigin = 'https://www.findhardware.xyz'
 export const legacyOrigin = 'https://zaidansr.github.io'
+// Live chat rooms. Keep ids stable: stored messages and links refer to them.
+export const chatRooms = ['general', 'wiring', 'code', 'salvage', 'cad', 'show']

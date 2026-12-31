@@ -63,7 +63,9 @@ import { Trust } from './Trust'
 import Onboarding from './Onboarding'
 import Exchange from './Exchange'
 import Tutorials from './Tutorials'
-import Forum from './Forum'
+import Chat, { roomName } from './Chat'
+import { FAQ } from './faq'
+import { titles as seo } from './seoTitles'
 import Matcher from './Matcher'
 import { Mascot } from './Mascot'
 import { usePresence } from './presence'
@@ -124,6 +126,11 @@ function normalizePath() {
     const clean = '/' + location.hash.slice(2).replace(/^\/+/, '')
     history.replaceState(null, '', clean)
     return clean
+  }
+  // The thread forum became a live chat. Keep old shared links working.
+  if (/^\/forum(?:\/|$)/.test(location.pathname)) {
+    history.replaceState(null, '', '/chat')
+    return '/chat'
   }
   return location.pathname || '/'
 }
@@ -331,15 +338,15 @@ export default function App() {
   const plan = (Object.hasOwn(lib.plans, id) && lib.plans[id]) || (project && planFor(project))
   useEffect(() => {
     const titles: Record<string, string> = {
-      '': 'FindHardware — Budget electronics projects and free hardware',
+      '': seo.home,
       saved: 'Saved projects — FindHardware',
       guides: id
-        ? (devices.find((d) => d.id === id)?.title || 'Device') + ' salvage guide — FindHardware'
-        : 'Salvage guide — FindHardware',
-      exchange: 'Hardware exchange — FindHardware',
-      build: 'Plan a project from your parts — FindHardware',
-      forum: 'Maker forum — FindHardware',
-      tutorials: 'Robotics & hardware tutorials — FindHardware',
+        ? seo.guide(devices.find((d) => d.id === id)?.title || 'device')
+        : seo.guides,
+      exchange: seo.exchange,
+      build: seo.build,
+      chat: id && roomName(id) ? roomName(id) + ' · Live maker chat — FindHardware' : seo.chat,
+      tutorials: seo.tutorials,
       give: 'Give hardware — FindHardware',
       listing: 'Hardware listing — FindHardware',
       edit: 'Edit listing — FindHardware',
@@ -347,18 +354,20 @@ export default function App() {
       login: 'Sign in — FindHardware',
       signup: 'Create account — FindHardware',
       account: 'Account settings — FindHardware',
-      privacy: 'Privacy notice — FindHardware',
-      terms: 'Terms & community rules — FindHardware',
+      privacy: seo.privacy,
+      terms: seo.terms,
       support: new URLSearchParams(search).has('project')
         ? 'Share your build — FindHardware'
         : 'Support — FindHardware',
       delete: 'Delete data — FindHardware',
-      help: 'How it works — FindHardware',
+      help: seo.help,
       photos: 'Photo credits — FindHardware',
     }
     document.title =
       page === 'plan' && plan
-        ? `${plan.title} — FindHardware`
+        ? project && plan.title === project.title
+          ? seo.project(plan.title)
+          : `${plan.title} — FindHardware`
         : titles[page] || 'FindHardware — Local hardware exchange'
   }, [page, id, plan?.title, search])
   const start = () => {
@@ -368,7 +377,7 @@ export default function App() {
   const links = [
     ['', 'Projects'],
     ['build', 'Plan a project'],
-    ['forum', 'Forum'],
+    ['chat', 'Chat'],
     ['tutorials', 'Tutorials'],
     ['guides', 'Salvage'],
     ['exchange', 'Exchange'],
@@ -523,8 +532,8 @@ export default function App() {
           <Guides id={id} />
         ) : page === 'build' ? (
           <Matcher save={save} existingPlans={lib.plans} />
-        ) : page === 'forum' ? (
-          <Forum id={id} user={user} />
+        ) : page === 'chat' ? (
+          <Chat room={id} user={user} />
         ) : page === 'tutorials' ? (
           <Tutorials />
         ) : (
@@ -1019,92 +1028,42 @@ function Help() {
   return (
     <div className="wrap page help">
       <h1>How FindHardware works</h1>
-      <h2>Make the most of what you have</h2>
-      <p>
-        Choose{' '}
-        <a className="text" href="/build">
-          Plan a project
-        </a>{' '}
-        to match parts you own to builds. Use{' '}
-        <a className="text" href="/guides">
-          Salvage
-        </a>{' '}
-        to check what an old device might contain. Reuse a working device whole when you can, and
-        offer spare parts to other builders.
-      </p>
-      <h2>Find parts for a build</h2>
-      <p>
-        Open a project and tick what you already own. Choose Find for each missing part to see free
-        offers, potential salvage sources and shops for your region. Enter the price of a listing or
-        a local quote to update your budget. Only missing quantities count toward the total.
-      </p>
-      <p>
-        Project photos show example builds. A device guide describes possible parts, not a guarantee
-        of fit. Check the actual model, specifications and condition. Shop links go to third
-        parties. Prices and availability can change.
-      </p>
-      <h2>Set your location and prices</h2>
-      <p>
-        Use the globe in the header to change country or switch to worldwide prices in US dollars.
-        Automatic mode checks your network’s country, then your browser settings. It never asks for
-        GPS. We use regional prices for selected parts and convert other estimates using{' '}
-        <a className="text" href="https://frankfurter.dev/" target="_blank" rel="noreferrer">
-          Frankfurter
-        </a>
-        . The figures exclude tools, shipping and taxes. Currency data uses{' '}
-        <a
-          className="text"
-          href={import.meta.env.BASE_URL + 'Unicode-LICENSE.txt'}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Unicode CLDR
-        </a>
-        .
-      </p>
-      <h2>Share a wishlist or give hardware</h2>
-      <p>
-        Publish your missing parts or a free offer with a general pickup area. Posts, photos and
-        notes are public for up to 30 days. Keep names, addresses and contact details out of posts
-        and photos. If your needs change, choose Update wishlist to refresh the public list.
-      </p>
-      <h2>Get replies and arrange pickup</h2>
-      <p>
-        Check your{' '}
-        <a href="/inbox" className="text">
-          inbox
-        </a>{' '}
-        for messages. There are no email alerts. Reserve an offer from the chat, meet at a
-        supervised public location, and close the listing after pickup. If you are under 18, involve
-        a trusted adult.
-      </p>
-      <p>
-        Never send payment for a FindHardware offer. Report inappropriate content or block someone
-        in chat.
-      </p>
-      <p>
-        Offer working devices whole. If a device can’t be repaired or reused, check what your local
-        collection service accepts. <RecyclingLink />
-      </p>
-      <h2>Accounts, guest access, and privacy</h2>
-      <p>
-        You can browse and use FindHardware as a guest or create an optional account to sync your
-        saved projects, listings, and inbox across devices. If you stay in guest mode, save a
-        private copy of your browser key before switching devices — anyone with that key can read
-        your chats and manage your posts, and we cannot recover a lost guest key.
-      </p>
-      <div className="horizontal" style={{ gap: 12, flexWrap: 'wrap' }}>
-        <a className="outline" href="/login">
-          Sign in or create account
-        </a>
-        <Access />
-      </div>
-      <p>
-        Messages are stored on the server and hidden from other guests. Moderators can review
-        reported conversations. Posts and linked messages are scheduled for deletion within a day of
-        expiry or seven days after closing, whichever comes first. A daily network identifier helps
-        limit spam. A record of confirmed handoffs is kept for up to 90 days.
-      </p>
+      {FAQ.map((item) => (
+        <section key={item.q}>
+          <h2>{item.q}</h2>
+          {item.a.map((text) => (
+            <p key={text.slice(0, 24)}>{text}</p>
+          ))}
+          {item.q === 'Do I need an account?' && (
+            <div className="horizontal" style={{ gap: 12, flexWrap: 'wrap' }}>
+              <a className="outline" href="/login">
+                Sign in or create account
+              </a>
+              <Access />
+            </div>
+          )}
+          {item.q.startsWith('What should I do with a device') && (
+            <p>
+              <RecyclingLink />
+            </p>
+          )}
+          {item.links && (
+            <p className="help-links">
+              {item.links.map(([label, href]) =>
+                href.startsWith('http') ? (
+                  <a key={href} className="text" href={href} target="_blank" rel="noreferrer">
+                    {label}
+                  </a>
+                ) : (
+                  <a key={href} className="text" href={href}>
+                    {label}
+                  </a>
+                ),
+              )}
+            </p>
+          )}
+        </section>
+      ))}
       <a className="text" href="/">
         Explore projects <ArrowRight />
       </a>

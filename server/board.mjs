@@ -14,9 +14,7 @@ import {
   optionalEmail,
   loginIdentifier,
   libraryPayload,
-  forumPost,
-  forumReply,
-  seededForumIds,
+  sanitizeGuestAuthor,
 } from './validate.mjs'
 import { setup } from './schema.mjs'
 import {
@@ -28,6 +26,7 @@ import {
   verifyPassword,
   generateSessionToken,
   hashSessionToken,
+  randomHex,
 } from './auth.mjs'
 
 const day = 86400000
@@ -57,6 +56,30 @@ export class Exchange {
     this.run('DELETE FROM handoffs WHERE completed<=?', now - 90 * day)
     this.run('DELETE FROM tickets WHERE created<=?', now - lifetime)
     this.run('DELETE FROM sessions WHERE expires<=?', now)
+    this.run('DELETE FROM chat_tickets WHERE expires<=?', now)
+  }
+  // A one-time, one-minute pass that lets the Worker attach a verified name to a
+  // chat socket. Browsers can't send Authorization headers on WebSockets.
+  async chatTicket(input, identity, account) {
+    const name = account ? '@' + account.username : sanitizeGuestAuthor(input.name)
+    const ticket = 'c_' + randomHex(32)
+    this.run(
+      'INSERT INTO chat_tickets(hash,identity,name,verified,expires) VALUES(?,?,?,?,?)',
+      await sha256Hex('repart-chat/' + ticket),
+      identity,
+      name,
+      account ? 1 : 0,
+      Date.now() + 60000,
+    )
+    return { ticket, name, verified: !!account }
+  }
+  async redeemChat(ticket) {
+    if (typeof ticket !== 'string' || !/^c_[a-f0-9]{64}$/.test(ticket)) return null
+    const key = await sha256Hex('repart-chat/' + ticket)
+    const row = this.one('SELECT * FROM chat_tickets WHERE hash=?', key)
+    this.run('DELETE FROM chat_tickets WHERE hash=?', key)
+    if (!row || row.expires <= Date.now()) return null
+    return { identity: row.identity, name: row.name, verified: !!row.verified }
   }
   limit(key, max, duration = 60000) {
     const now = Date.now()
@@ -105,6 +128,7 @@ export class Exchange {
     this.run('DELETE FROM forum_votes WHERE voter=? OR post_id IN (SELECT id FROM forum_posts WHERE owner=?)', me, me)
     this.run('DELETE FROM forum_replies WHERE owner=? OR post_id IN (SELECT id FROM forum_posts WHERE owner=?)', me, me)
     this.run('DELETE FROM forum_posts WHERE owner=?', me)
+    this.run('DELETE FROM chat_tickets WHERE identity=?', me)
   }
   migrateGuest(guestId, accountId) {
     if (!guestId || guestId === accountId || guestId.startsWith('acct:')) return false
@@ -241,14 +265,14 @@ export class Exchange {
       }
       if (action === 'register') {
         const fallbackGuest = !account && !sessionHash ? identity : ''
-        return { result: await this.register(input, guestIdentity || fallbackGuest, network, local) }
+        const guest = guestIdentity || fallbackGuest
+        const result = await this.register(input, guest, network, local)
+        return { result, rekey: guest ? [guest, result.user.id] : undefined }
       }
       if (action === 'login') {
         return { result: await this.login(input, network, local) }
       }
       if (action === 'browse' || action === 'read') return { result: this.read(input, identity) }
-      if (action === 'forumList') return { result: this.forumList(identity) }
-      if (action === 'forumRead') return { result: this.forumRead(input.id, identity) }
       if (action === 'admin' && admin) return { result: this.moderate(input) }
       insist(
         identity,
@@ -354,93 +378,17 @@ export class Exchange {
           this.purgeIdentity(account.id, now)
           this.run('DELETE FROM accounts WHERE id=?', account.id)
         })
-        return { result: { deleted: true } }
+        return { result: { deleted: true }, purged: account.id }
       }
-      if (action === 'forumCreate') {
-        this.limit('forum:' + network, local ? 100 : 12, 3600000)
-        insist(
-          this.one('SELECT count(*) AS n FROM forum_posts WHERE owner=?', identity).n < 30,
-          409,
-          'You have reached the 30 forum post limit.',
-        )
-        const data = forumPost(input)
-        const id = 'fp-' + crypto.randomUUID()
-        const author = account ? '@' + account.username : data.author
-        this.run(
-          'INSERT INTO forum_posts(id,owner,author,category,title,body,created,updated) VALUES(?,?,?,?,?,?,?,?)',
-          id,
-          identity,
-          author,
-          data.category,
-          data.title,
-          data.body,
-          now,
-          now,
-        )
-        return {
-          result: {
-            id,
-            author,
-            category: data.category,
-            title: data.title,
-            body: data.body,
-            created: now,
-            updated: now,
-            replies: 0,
-            votes: 0,
-            voted: false,
-            mine: true,
-          },
-        }
-      }
-      if (action === 'forumReply') {
-        this.limit('forum:' + network, local ? 200 : 25, 3600000)
-        const data = forumReply(input)
-        const validPost =
-          seededForumIds.has(data.postId) ||
-          !!this.one('SELECT 1 FROM forum_posts WHERE id=?', data.postId)
-        insist(validPost, 404, 'This forum thread does not exist.')
-        insist(
-          this.one('SELECT count(*) AS n FROM forum_replies WHERE post_id=?', data.postId).n < 200,
-          409,
-          'This thread has reached the 200 reply limit.',
-        )
-        const id = 'fr-' + crypto.randomUUID()
-        const author = account ? '@' + account.username : data.author
-        this.store.transactionSync(() => {
-          this.run(
-            'INSERT INTO forum_replies(id,post_id,owner,author,body,created) VALUES(?,?,?,?,?,?)',
-            id,
-            data.postId,
-            identity,
-            author,
-            data.body,
-            now,
-          )
-          this.run('UPDATE forum_posts SET updated=? WHERE id=?', now, data.postId)
-        })
-        return { result: { id, postId: data.postId, author, body: data.body, created: now, mine: true } }
-      }
-      if (action === 'forumVote') {
-        const postId = typeof input.postId === 'string' ? input.postId.trim() : ''
-        insist(postId.length >= 2 && postId.length <= 80, 400, 'Invalid thread.')
-        const validPost =
-          seededForumIds.has(postId) || !!this.one('SELECT 1 FROM forum_posts WHERE id=?', postId)
-        insist(validPost, 404, 'This forum thread does not exist.')
-        const exists = this.one('SELECT 1 FROM forum_votes WHERE post_id=? AND voter=?', postId, identity)
-        if (exists) {
-          this.run('DELETE FROM forum_votes WHERE post_id=? AND voter=?', postId, identity)
-        } else {
-          this.run('INSERT OR IGNORE INTO forum_votes(post_id,voter) VALUES(?,?)', postId, identity)
-        }
-        const votes = this.one('SELECT count(*) AS n FROM forum_votes WHERE post_id=?', postId).n
-        return { result: { votes, voted: !exists } }
+      if (action === 'chatTicket') {
+        this.limit('chat:' + identity, local ? 300 : 30, 3600000)
+        return { result: await this.chatTicket(input, identity, account) }
       }
       if (action === 'create') this.limit('new:' + network, local ? 500 : 25, 3600000)
       if (action === 'report') this.limit('report:' + identity, local ? 100 : 10, 3600000)
       if (action === 'support') this.limit('support:' + identity, local ? 50 : 5, 3600000)
       const result = this.store.transactionSync(() => this.write(input, identity))
-      return { result }
+      return action === 'deleteGuest' ? { result, purged: identity } : { result }
     } catch (e) {
       if (e instanceof Problem) return { status: e.status, error: e.message }
       throw e
@@ -452,63 +400,6 @@ export class Exchange {
       id,
       Date.now() - lifetime,
     )?.jpeg
-  }
-  forumList(me) {
-    const posts = this.all(
-      `SELECT p.*,
-        (SELECT count(*) FROM forum_replies r WHERE r.post_id=p.id) AS replies,
-        (SELECT count(*) FROM forum_votes v WHERE v.post_id=p.id) AS votes,
-        (SELECT count(*) FROM forum_votes v WHERE v.post_id=p.id AND v.voter=?) AS voted
-       FROM forum_posts p ORDER BY p.updated DESC LIMIT 100`,
-      me || '',
-    )
-    const extraReplies = this.all(
-      'SELECT post_id, count(*) AS n FROM forum_replies WHERE post_id NOT IN (SELECT id FROM forum_posts) GROUP BY post_id',
-    )
-    const extraVotes = this.all(
-      `SELECT post_id, count(*) AS n, SUM(CASE WHEN voter=? THEN 1 ELSE 0 END) AS mine
-       FROM forum_votes WHERE post_id NOT IN (SELECT id FROM forum_posts) GROUP BY post_id`,
-      me || '',
-    )
-    return {
-      posts: posts.map((p) => ({
-        id: p.id,
-        author: p.author,
-        category: p.category,
-        title: p.title,
-        body: p.body,
-        created: p.created,
-        updated: p.updated,
-        replies: p.replies,
-        votes: p.votes,
-        voted: !!p.voted,
-        mine: p.owner === me,
-      })),
-      extraReplies: Object.fromEntries(extraReplies.map((r) => [r.post_id, r.n])),
-      extraVotes: Object.fromEntries(
-        extraVotes.map((v) => [v.post_id, { n: v.n, voted: !!v.mine }]),
-      ),
-    }
-  }
-  forumRead(id, me) {
-    const postId = String(id || '')
-    const replies = this.all(
-      'SELECT id, post_id, owner, author, body, created FROM forum_replies WHERE post_id=? ORDER BY created ASC LIMIT 200',
-      postId,
-    )
-    const votes = this.one('SELECT count(*) AS n FROM forum_votes WHERE post_id=?', postId).n
-    const voted = !!this.one('SELECT 1 FROM forum_votes WHERE post_id=? AND voter=?', postId, me || '')
-    return {
-      replies: replies.map((r) => ({
-        id: r.id,
-        author: r.author,
-        body: r.body,
-        created: r.created,
-        mine: r.owner === me,
-      })),
-      votes,
-      voted,
-    }
   }
   visible(l, me) {
     const mine = l.owner === me

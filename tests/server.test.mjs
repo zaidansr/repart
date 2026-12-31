@@ -663,104 +663,67 @@ test('Account auth supports signup, guest migration, login, library sync, passwo
   assert.equal(db.prepare('SELECT count(*) AS n FROM listings').get().n, 0)
 })
 
-test('Security hardening: weak passwords, forum anti-impersonation, postId allowlist, erasure, and headers', async () => {
+test('Security hardening: weak passwords, chat names, one-time tickets, retired forum and erasure', async () => {
   const { db, exchange } = makeExchange()
   const guest = 'guest-sec-1'
   const net = 'net-sec-1'
+  const call = (input, extra = {}) =>
+    exchange.dispatch({ input, identity: guest, network: net, admin: false, local: true, ...extra })
 
   // Weak password rejected on register
   assert.equal(
-    (
-      await exchange.dispatch({
-        input: { action: 'register', username: 'sec_user', password: 'password123' },
-        network: net,
-        admin: false,
-        local: true,
-      })
-    ).status,
+    (await call({ action: 'register', username: 'sec_user', password: 'password123' }, { identity: '' })).status,
     400,
   )
 
-  // Guest cannot impersonate @handles or reserved names in forum posts
-  const created = await exchange.dispatch({
-    input: {
-      action: 'forumCreate',
-      category: 'Wiring & Power',
-      title: 'Testing servo power supply setup',
-      body: 'Should I use a separate 5V 2A adapter for four SG90 servos?',
-      author: '@admin',
-    },
-    identity: guest,
-    network: net,
-    admin: false,
-    local: true,
-  })
-  assert.equal(created.status, undefined)
-  assert.equal(created.result.author, 'Maker')
+  // Guests cannot impersonate @handles or reserved names in chat
+  const reserved = await call({ action: 'chatTicket', name: '@admin' })
+  assert.equal(reserved.status, undefined)
+  assert.equal(reserved.result.name, 'Maker')
+  assert.equal(reserved.result.verified, false)
+  const stripped = await call({ action: 'chatTicket', name: '@real_user' })
+  assert.equal(stripped.result.name, 'real_user')
+  assert.match(stripped.result.ticket, /^c_[a-f0-9]{64}$/)
+  assert.equal((await call({ action: 'chatTicket', name: 'call 91234567' })).status, 400)
 
-  const stripped = await exchange.dispatch({
-    input: {
-      action: 'forumReply',
-      postId: created.result.id,
-      body: 'Yes use a separate 5V supply with shared GND.',
-      author: '@real_user',
-    },
+  // Tickets are stored hashed, redeem once, and expire
+  assert.equal(db.prepare('SELECT count(*) AS n FROM chat_tickets WHERE hash=?').get(stripped.result.ticket).n, 0)
+  assert.deepEqual(await exchange.redeemChat(stripped.result.ticket), {
     identity: guest,
-    network: net,
-    admin: false,
-    local: true,
+    name: 'real_user',
+    verified: false,
   })
-  assert.equal(stripped.status, undefined)
-  assert.equal(stripped.result.author, 'real_user')
+  assert.equal(await exchange.redeemChat(stripped.result.ticket), null)
+  assert.equal(await exchange.redeemChat('not-a-ticket'), null)
+  const late = await call({ action: 'chatTicket', name: 'Late' })
+  db.prepare('UPDATE chat_tickets SET expires=?').run(Date.now() - 1)
+  assert.equal(await exchange.redeemChat(late.result.ticket), null)
 
-  // Orphan/non-existent forum postId rejected on reply and vote
-  assert.equal(
-    (
-      await exchange.dispatch({
-        input: { action: 'forumReply', postId: 'nonexistent-id', body: 'spam' },
-        identity: guest,
-        network: net,
-        admin: false,
-        local: true,
-      })
-    ).status,
-    404,
-  )
-  assert.equal(
-    (
-      await exchange.dispatch({
-        input: { action: 'forumVote', postId: 'nonexistent-id' },
-        identity: guest,
-        network: net,
-        admin: false,
-        local: true,
-      })
-    ).status,
-    404,
-  )
+  // A ticket needs an identity
+  assert.equal((await call({ action: 'chatTicket' }, { identity: '' })).status, 401)
 
-  // Voting on valid seeded thread succeeds
-  const vote = await exchange.dispatch({
-    input: { action: 'forumVote', postId: 'seed-sg90-twitch' },
-    identity: guest,
-    network: net,
-    admin: false,
-    local: true,
-  })
-  assert.deepEqual(vote.result, { votes: 1, voted: true })
+  // Signed-in tickets carry the verified @username
+  const reg = await call({ action: 'register', username: 'kai_chat', password: 'correct-horse-battery' }, { identity: '' })
+  const sessionHash = await hashSessionToken(reg.result.token)
+  const verified = await call({ action: 'chatTicket', name: 'ignored' }, { identity: '', sessionHash })
+  assert.equal(verified.result.name, '@kai_chat')
+  assert.equal(verified.result.verified, true)
+  assert.equal((await exchange.redeemChat(verified.result.ticket)).identity, reg.result.user.id)
 
-  // deleteGuest erases forum posts, replies, and votes completely
-  const del = await exchange.dispatch({
-    input: { action: 'deleteGuest', confirm: 'DELETE' },
-    identity: guest,
-    network: net,
-    admin: false,
-    local: true,
-  })
+  // The thread forum endpoints are retired
+  for (const action of ['forumList', 'forumRead', 'forumCreate', 'forumReply', 'forumVote']) {
+    const r = await call({ action, postId: 'seed-sg90-twitch', title: 'x', body: 'y' })
+    assert.ok(r.status >= 400, action + ' should no longer be served')
+  }
+
+  // deleteGuest erases old forum rows and unused tickets, and asks the Worker to purge chat
+  db.prepare("INSERT INTO forum_posts VALUES('fp-1',?,'Maker','Show & Tell','Old post','Old body',1,1)").run(guest)
+  await call({ action: 'chatTicket', name: 'Again' })
+  const del = await call({ action: 'deleteGuest', confirm: 'DELETE' })
   assert.deepEqual(del.result, { deleted: true })
+  assert.equal(del.purged, guest)
   assert.equal(db.prepare('SELECT count(*) AS n FROM forum_posts WHERE owner=?').get(guest).n, 0)
-  assert.equal(db.prepare('SELECT count(*) AS n FROM forum_replies WHERE owner=?').get(guest).n, 0)
-  assert.equal(db.prepare('SELECT count(*) AS n FROM forum_votes WHERE voter=?').get(guest).n, 0)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM chat_tickets WHERE identity=?').get(guest).n, 0)
 
   // Security headers present on API responses
   const env = makeEnv()

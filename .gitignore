@@ -24,3 +24,4 @@ dist-native/
 *.p12
 *.mobileprovision
 *.ipa
+dist-seo/

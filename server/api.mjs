@@ -1,4 +1,4 @@
-import { siteOrigin, wwwOrigin, legacyOrigin } from '../shared/rules.mjs'
+import { siteOrigin, wwwOrigin, legacyOrigin, chatRooms } from '../shared/rules.mjs'
 import { constantTimeEqual } from './auth.mjs'
 import { isCountry } from '../shared/regions.mjs'
 import { exchangeRates } from './rates.mjs'
@@ -51,6 +51,31 @@ export async function api(req, env) {
     if (req.method !== 'GET' || req.headers.get('Upgrade')?.toLowerCase() !== 'websocket')
       return fail('WebSocket required.', 426)
     return env.PRESENCE.getByName('site').fetch(req)
+  }
+  if (path === '/v2/chat') {
+    if (!origin) return fail('Origin required.', 403)
+    if (req.method !== 'GET' || req.headers.get('Upgrade')?.toLowerCase() !== 'websocket')
+      return fail('WebSocket required.', 426)
+    const params = new URL(req.url).searchParams
+    const room = params.get('room') || 'general'
+    if (!chatRooms.includes(room)) return fail('Unknown room.', 404)
+    const ticket = params.get('ticket') || ''
+    const who = /^c_[a-f0-9]{64}$/.test(ticket)
+      ? await env.BOARD.getByName('public').redeemChat(ticket)
+      : null
+    const ip = req.headers.get('CF-Connecting-IP') || 'local'
+    // Build the inner request from scratch so a client can't supply identity headers.
+    const inner = new Headers({
+      Upgrade: 'websocket',
+      'X-Chat-Room': room,
+      'X-Chat-Net': await hash(Math.floor(Date.now() / 86400000) + '|' + ip),
+    })
+    if (who) {
+      inner.set('X-Chat-Identity', who.identity)
+      inner.set('X-Chat-Name', encodeURIComponent(who.name))
+      inner.set('X-Chat-Verified', who.verified ? '1' : '0')
+    }
+    return env.CHAT.getByName('site').fetch(new Request('https://chat.internal/connect', { headers: inner }))
   }
   if (path === '/v2/health') return send({ version: 2 })
   if (req.method === 'GET' && path === '/v2/region') {
@@ -108,6 +133,10 @@ export async function api(req, env) {
   const identity = guestRaw ? await hash('repart-v2/' + guestRaw) : ''
   const guestIdentity = headerGuestRaw ? await hash('repart-v2/' + headerGuestRaw) : ''
   if (input.action === 'admin' && !authorized) return fail('Access denied.', 403)
+  if (input.action === 'admin' && input.kind === 'chat') {
+    const chat = env.CHAT.getByName('site')
+    return send(input.message ? await chat.remove(String(input.message)) : await chat.reported())
+  }
   const outcome = await board.handle({
     input,
     identity,
@@ -117,5 +146,9 @@ export async function api(req, env) {
     admin: !!authorized,
     local: isLocal,
   })
-  return outcome.status ? fail(outcome.error, outcome.status) : send(outcome.result)
+  if (outcome.status) return fail(outcome.error, outcome.status)
+  // Keep live chat in step with account erasure and guest-to-account upgrades.
+  if (outcome.purged && env.CHAT) await env.CHAT.getByName('site').purge(outcome.purged)
+  if (outcome.rekey && env.CHAT) await env.CHAT.getByName('site').rekey(...outcome.rekey)
+  return send(outcome.result)
 }

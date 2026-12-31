@@ -7,7 +7,7 @@ const [cmd = 'list', targetId] = process.argv.slice(2)
 if (
   cmd === '--help' ||
   cmd === '-h' ||
-  !['list', 'remove', 'dismiss', 'support', 'resolve'].includes(cmd)
+  !['list', 'remove', 'dismiss', 'support', 'resolve', 'chat', 'chat-remove'].includes(cmd)
 ) {
   console.log(`Usage:
   REPART_MODERATOR=<secret> node tools/moderate.mjs list
@@ -15,6 +15,8 @@ if (
   REPART_MODERATOR=<secret> node tools/moderate.mjs dismiss <report-id>
   REPART_MODERATOR=<secret> node tools/moderate.mjs support
   REPART_MODERATOR=<secret> node tools/moderate.mjs resolve <ticket-id>
+  REPART_MODERATOR=<secret> node tools/moderate.mjs chat
+  REPART_MODERATOR=<secret> node tools/moderate.mjs chat-remove <message-id>
 
 Environment:
   REPART_MODERATOR  Required moderator bearer secret (never printed)
@@ -28,8 +30,10 @@ if (!secret) {
   process.exit(1)
 }
 
-if ((cmd === 'remove' || cmd === 'dismiss' || cmd === 'resolve') && !targetId) {
-  console.error(`Missing <${cmd === 'resolve' ? 'ticket-id' : 'report-id'}> for "${cmd}".`)
+if (['remove', 'dismiss', 'resolve', 'chat-remove'].includes(cmd) && !targetId) {
+  console.error(
+    `Missing <${cmd === 'resolve' ? 'ticket-id' : cmd === 'chat-remove' ? 'message-id' : 'report-id'}> for "${cmd}".`,
+  )
   process.exit(1)
 }
 
@@ -37,6 +41,10 @@ const endpoint = process.env.REPART_API || 'http://127.0.0.1:8791/v2'
 const payload =
   cmd === 'list'
     ? { action: 'admin' }
+    : cmd === 'chat'
+      ? { action: 'admin', kind: 'chat' }
+      : cmd === 'chat-remove'
+        ? { action: 'admin', kind: 'chat', message: targetId }
     : cmd === 'support'
       ? { action: 'admin', kind: 'support' }
       : cmd === 'resolve'
@@ -81,6 +89,24 @@ if (cmd === 'support') {
     console.log(`[${t.id}] ${when}${contact}`)
     console.log(`  ${t.message}`)
   }
+  process.exit(0)
+}
+
+if (cmd === 'chat') {
+  if (!Array.isArray(data) || data.length === 0) {
+    console.log('No reported chat messages.')
+    process.exit(0)
+  }
+  for (const m of data) {
+    const state = m.hidden === 2 ? 'auto-hidden' : m.hidden ? 'deleted by author' : 'visible'
+    console.log(`[${m.id}] #${m.room} | ${m.author}${m.verified ? '' : ' (guest)'} | ${m.reports} reports | ${state}`)
+    console.log(`  ${new Date(m.sent).toISOString()}: ${m.body}`)
+  }
+  process.exit(0)
+}
+
+if (cmd === 'chat-remove') {
+  console.log(`Chat message ${targetId}: ${data?.removed ? 'removed' : 'not found'}.`)
   process.exit(0)
 }
 

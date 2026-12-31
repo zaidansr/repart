@@ -1,0 +1,95 @@
+# FindHardware
+
+> FindHardware is a free planner for students and hobbyists building electronics projects on a budget. It has 60 project guides with parts lists, tools, step-by-step instructions, safety notes and estimated costs in 152 currencies, salvage guides for reusing parts from old devices, and a community exchange where spare hardware is given away to local makers.
+
+Prices on these pages are worldwide estimates in US dollars for new parts, before tools, shipping and taxes. In the app they adjust to the visitor's country.
+
+## Projects
+- [Robotic arm](https://findhardware.xyz/plan/arm): Move small objects with a desktop arm. Choose the frame first so your servos and gripper fit the mounting points. Intermediate, about US$68.
+- [Mini weather station](https://findhardware.xyz/plan/weather): Display room temperature and humidity on a desk. Leave a vent near the sensor and keep it clear of warm components. Beginner, about US$33.
+- [Bluetooth speaker](https://findhardware.xyz/plan/speaker): Give a spare speaker driver a new enclosure. Match a mono Bluetooth amplifier to its impedance and power rating. Intermediate, about US$24.
+- [Raspberry Pi home server](https://findhardware.xyz/plan/server): Set up network storage for your home. Use a blank drive and keep a separate backup of important files. Intermediate, about US$114.
+- [Line-following robot](https://findhardware.xyz/plan/rover): Build a small two-wheel rover that follows a dark line. Look for a matching pair of motors so both sides drive at a similar speed. Intermediate, about US$40.
+- [Self-watering planter](https://findhardware.xyz/plan/plant): Use a soil sensor to monitor a potted plant and a small pump to dispense water. Plan a splash-free spot for the electronics. Intermediate, about US$28.
+- [Mini arcade cabinet](https://findhardware.xyz/plan/arcade): Turn a small display and spare controls into a tabletop arcade. Check the screen size and available depth before choosing the case. Advanced, about US$148.
+- [Custom macro pad](https://findhardware.xyz/plan/keypad): Put your most-used shortcuts on nine dedicated keys. Choose a compatible switch plate or a ready-made keypad PCB. Intermediate, about US$23.10.
+- [Mini pen plotter](https://findhardware.xyz/plan/plotter): Draw small patterns on paper with two short travel axes. Look for pairs of matching optical drive mechanisms. Advanced, about US$49.
+- [LED matrix clock](https://findhardware.xyz/plan/clock): Make a Wi-Fi desk clock that reads time from the network. Check that your controller library supports the display module. Beginner, about US$29.50.
+- [Pocket synthesizer](https://findhardware.xyz/plan/synth): Experiment with a small digital sound generator. Use the knobs to change the pitch and tone. Advanced, about US$27.
+- [Desktop fan](https://findhardware.xyz/plan/fan): Reuse a computer fan on a small stand. Check the fan label before choosing a power source and use guards on both sides. Beginner, about US$21.
+- [Obstacle-avoiding rover](https://findhardware.xyz/plan/obstacle-bot): An autonomous rover that scans ahead with an ultrasonic sensor on a servo mount and steers around objects. Beginner, about US$43.50.
+- [Self-balancing robot](https://findhardware.xyz/plan/balancer): A two-wheeled inverted pendulum robot using PID control and a 6-axis IMU to stay upright on its own. Advanced, about US$77.
+- [Mini spider quadruped](https://findhardware.xyz/plan/hexapod): A four-legged walking robot driven by micro servos. Start with a simple alternating trot gait before inverse kinematics. Advanced, about US$86.
+- [Pan-tilt camera tracker](https://findhardware.xyz/plan/pan-tilt): A two-axis desktop gimbal that tracks motion or faces using a pair of servos and a compact camera. Intermediate, about US$45.
+- [Mini sumo robot](https://findhardware.xyz/plan/sumo-bot): A compact competition robot that detects the ring edge with IR sensors and locates opponents with an ultrasonic rangefinder. Intermediate, about US$42.50.
+- [Mecanum omnidirectional bot](https://findhardware.xyz/plan/mecanum): Strafe sideways and rotate in place using four independently driven mecanum wheels controlled over Wi-Fi. Advanced, about US$62.
+- [Phone-controlled RC car](https://findhardware.xyz/plan/bt-car): Repurpose a toy RC car chassis or build a fresh one controlled over Bluetooth or a local Wi-Fi web page. Beginner, about US$30.
+- [Automated pet feeder](https://findhardware.xyz/plan/feeder): Dispense timed portions of dry kibble using a servo-driven auger or trapdoor controlled over Wi-Fi. Intermediate, about US$26.50.
+- [Indoor air quality monitor](https://findhardware.xyz/plan/air-quality): Track CO₂, VOCs, temperature and humidity in a study room or makerspace with live OLED readouts. Intermediate, about US$69.
+- [Smart AC IR controller](https://findhardware.xyz/plan/ir-blaster): Turn a compatible split-unit air conditioner or fan into a Wi-Fi smart device using an ESP32 infrared transmitter. Intermediate, about US$34.
+- [Door & window open alert](https://findhardware.xyz/plan/door-sensor): Detect when a room door or cabinet opens using a magnetic reed switch and log events over Wi-Fi. Beginner, about US$13.50.
+- [Motion-activated desk strip](https://findhardware.xyz/plan/motion-light): Automatically fade on an under-desk LED strip when you walk up and turn it off after inactivity. Beginner, about US$26.
+- [RFID locker & cabinet latch](https://findhardware.xyz/plan/rfid-lock): Unlock a personal storage box or club cabinet with a tap of an RFID card and a 5V solenoid or servo latch. Intermediate, about US$35.
+- [Bus arrival desk board](https://findhardware.xyz/plan/bus-display): Show upcoming buses on an e-paper display. The guide uses Singapore’s LTA feed as an example. Intermediate, about US$37.
+- [Motorized roller blind opener](https://findhardware.xyz/plan/smart-blinds): Automate a beaded-chain window blind with a quiet stepper motor on a morning schedule. Advanced, about US$45.
+- [USB MIDI knob controller](https://findhardware.xyz/plan/midi-deck): Control DAW filters, volumes and synth parameters with 4 potentiometers and 4 arcade buttons over USB MIDI. Intermediate, about US$23.
+- [LED decibel level meter](https://findhardware.xyz/plan/sound-meter): Visualize room volume or music beats in real time on a vertical bar of addressable RGB LEDs. Beginner, about US$28.
+- [Wi-Fi internet radio](https://findhardware.xyz/plan/internet-radio): Stream online radio stations and lo-fi feeds on a compact desk box with a rotary tuning dial. Intermediate, about US$37.
+- [Piezo MIDI drum pad](https://findhardware.xyz/plan/drum-pad): Build a velocity-sensitive tabletop drum pad using inexpensive piezo discs and a Raspberry Pi Pico. Intermediate, about US$21.
+- [Digital multi-effects pedal](https://findhardware.xyz/plan/guitar-pedal): Process electric guitar or synth audio with delay, chorus and distortion using a fast DSP microcontroller. Advanced, about US$37.50.
+- [Focus sound & white noise box](https://findhardware.xyz/plan/white-noise): Generate soothing rain, brown noise or study tones without a phone using a microcontroller and spare speaker. Beginner, about US$30.
+- [Network ad-blocker (Pi-hole)](https://findhardware.xyz/plan/pihole): Block ads and trackers across every phone and laptop on your home Wi-Fi using a tiny Raspberry Pi. Beginner, about US$41.
+- [Portable Linux cyberdeck](https://findhardware.xyz/plan/cyberdeck): Combine a Raspberry Pi, compact display and mini keyboard inside a rugged case for a field-ready Linux terminal. Advanced, about US$161.
+- [Smart desk dashboard screen](https://findhardware.xyz/plan/magic-mirror): Repurpose an old laptop screen or spare monitor into a wall-mounted calendar, weather and transit dashboard. Intermediate, about US$101.
+- [3D printer OctoPrint hub](https://findhardware.xyz/plan/print-server): Monitor and control a 3D printer remotely over Wi-Fi with live webcam timelapses and print alerts. Beginner, about US$93.
+- [PC hardware telemetry screen](https://findhardware.xyz/plan/status-screen): Display live CPU/GPU temperatures, RAM usage and clock speeds on a tiny USB desk monitor. Beginner, about US$24.
+- [E-ink digital photo frame](https://findhardware.xyz/plan/photo-frame): A glare-free e-paper frame that rotates artwork or family photos every day and lasts weeks on a charge. Intermediate, about US$110.
+- [Soldering fume extractor](https://findhardware.xyz/plan/fume-extractor): Pull solder smoke away from your face through an activated carbon filter using a salvaged 120 mm PC fan. Beginner, about US$20.50.
+- [Adjustable bench power supply](https://findhardware.xyz/plan/bench-psu): Convert an old laptop power brick into a variable 1.2V–20V lab supply with live voltage and current readout. Intermediate, about US$44.
+- [Component & resistor tester](https://findhardware.xyz/plan/component-tester): Identify unknown resistors, capacitors, transistors and diodes from scrap boards with a single button press. Intermediate, about US$20.50.
+- [Motorized photography turntable](https://findhardware.xyz/plan/turntable): Spin small projects smoothly for 360° product photos, demo videos or 3D photogrammetry scans. Beginner, about US$29.
+- [USB logic analyzer & debugger](https://findhardware.xyz/plan/logic-probe): Turn a Raspberry Pi Pico into an 8-channel PulseView logic analyzer for inspecting I²C, SPI and UART signals. Intermediate, about US$18.
+- [Precision digital kitchen/lab scale](https://findhardware.xyz/plan/smart-scale): Measure parts, resin or coffee beans to 0.1 g accuracy with a load cell, HX711 amplifier and tare button. Intermediate, about US$31.
+- [Pulse & SpO₂ health monitor](https://findhardware.xyz/plan/heart-monitor): Build an educational optical pulse waveform display using a fingertip photoplethysmography sensor. Intermediate, about US$24.
+- [Solar panel power logger](https://findhardware.xyz/plan/solar-logger): Measure voltage, current and watt-hours from a mini solar panel throughout the day and log to microSD. Intermediate, about US$29.
+- [Wearable UV index badge](https://findhardware.xyz/plan/uv-index): Check live outdoor UV intensity before sports or field work with a compact pocket UV sensor and OLED. Beginner, about US$29.
+- [Cycling GPS route logger](https://findhardware.xyz/plan/gps-tracker): Record speed, elevation and GPX tracks on bike rides without draining your phone battery. Advanced, about US$46.
+- [Aquarium water quality monitor](https://findhardware.xyz/plan/water-tds): Track fish-tank temperature and dissolved solids (TDS) with alerts when water needs changing. Intermediate, about US$32.
+- [Vibration & earthquake monitor](https://findhardware.xyz/plan/seismic-node): Plot real-time 3-axis acceleration graphs from a desk or workbench to measure vibrations and footsteps. Intermediate, about US$22.
+- [Off-grid LoRa text pager](https://findhardware.xyz/plan/lora-pager): Build a pair of radio pagers to exchange short messages without cellular service or Wi-Fi. Advanced, about US$67.
+- [LED Pomodoro study timer](https://findhardware.xyz/plan/pomodoro): Stay focused with a tactile rotary dial and an LED ring that visually counts down 25-minute study blocks. Beginner, about US$20.
+- [Smart brake-sensing bike light](https://findhardware.xyz/plan/bike-tail): An ultra-bright rear bike light that detects sudden deceleration with an accelerometer and flashes brighter. Intermediate, about US$22.
+- [Sound-reactive sunrise lamp](https://findhardware.xyz/plan/ambient-lamp): Diffuse addressable RGB LEDs inside a frosted jar or 3D-printed shade for gentle wake-up lighting. Beginner, about US$31.
+- [Scrolling hackathon LED badge](https://findhardware.xyz/plan/name-badge): Wear a programmable OLED or LED matrix badge that scrolls your name, GitHub handle and project tagline. Beginner, about US$15.
+- [Gesture-control smart glove](https://findhardware.xyz/plan/gesture-glove): Tilt your hand to control a robot, slides or music using a wearable IMU strapped to a lightweight glove. Advanced, about US$42.
+- [Mini illuminated word clock](https://findhardware.xyz/plan/word-clock): Tell the time in glowing English words behind a laser-cut or printed stencil mask over an LED matrix. Advanced, about US$44.
+- [DIY pocket pedometer](https://findhardware.xyz/plan/step-counter): Count daily steps and calibrate your own stride-detection algorithm with an accelerometer and OLED. Beginner, about US$20.50.
+- [LED infinity mirror coaster](https://findhardware.xyz/plan/infinity-mirror): Create an endless tunnel of colour using two-way mirror acrylic and a strip of addressable LEDs. Intermediate, about US$32.50.
+
+## Salvage guides
+- [Inkjet printer](https://findhardware.xyz/guides/printer): The print carriage and paper feed use different motors. A generic motor cannot replace a positional servo.
+- [Desktop PC](https://findhardware.xyz/guides/computer): Look for removable accessories. Leave the power supply intact and keep personal drives with their owner.
+- [Mechanical keyboard](https://findhardware.xyz/guides/keyboard): Check whether the board actually uses discrete switches. Membrane keys use a different mechanism.
+- [Passive speakers](https://findhardware.xyz/guides/stereo): Check that the speaker is passive. Powered systems have extra electronics and are outside this guide.
+- [CD or DVD drive](https://findhardware.xyz/guides/drive): A complete pre-removed carriage is more useful than a loose motor. Avoid the laser assembly.
+- [Remote control car](https://findhardware.xyz/guides/toy): Hobby models may have standard servos. Many toy cars use a different steering mechanism.
+- [Wired gamepad](https://findhardware.xyz/guides/gamepad): Try the complete controller before looking for individual components.
+- [Flatbed scanner](https://findhardware.xyz/guides/scanner): A scanner carriage can provide long straight travel. Avoid the lamp and internal power electronics.
+- [Old laptop](https://findhardware.xyz/guides/laptop): If the battery is swollen or damaged, stop using the laptop. Do not open it or offer it for pickup. Ask the manufacturer or a qualified repair service for help.
+- [Wi-Fi router](https://findhardware.xyz/guides/router): Reset the router and remove account details before giving it away. Keep the original power adapter with a working router.
+- [Spare desktop monitor](https://findhardware.xyz/guides/monitor): Never open an internal mains power board. Focus on external bricks, cables and intact displays.
+- [USB hub or docking station](https://findhardware.xyz/guides/usbhub): Test ports with a low-cost USB tester before wiring into a Raspberry Pi.
+- [Old digital camera](https://findhardware.xyz/guides/camera): WARNING: Camera flash capacitors hold high voltage even without batteries. Avoid the flash board completely.
+- [Toy musical keyboard](https://findhardware.xyz/guides/synth-toy): Look for removable speakers and knobs. Leave toys with leaking or damaged batteries to a qualified repair or collection service.
+- [Old cordless drill](https://findhardware.xyz/guides/drill): Leave the charger and battery pack intact. Ask a local battery collection service which packs it accepts before bringing one in.
+- [Old TV or aircon remote](https://findhardware.xyz/guides/tv-remote): Battery-powered remotes are an easy source of IR emitters and tactile domes.
+
+## Community
+- [Live maker chat](https://findhardware.xyz/chat): real-time help with wiring, code, salvage and 3D printing.
+- [Community exchange](https://findhardware.xyz/exchange): free spare hardware and parts wishlists.
+- [Tutorials](https://findhardware.xyz/tutorials): a free learning path from basic circuits to ROS 2.
+
+## About
+- [How it works and FAQ](https://findhardware.xyz/help)
+- [Privacy notice](https://findhardware.xyz/privacy)
+- [Terms and community rules](https://findhardware.xyz/terms)

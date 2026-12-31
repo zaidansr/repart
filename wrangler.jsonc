@@ -4,10 +4,12 @@
  "compatibility_date":"2026-04-01",
  "durable_objects":{"bindings":[
    {"name":"BOARD","class_name":"Board"},
-   {"name":"PRESENCE","class_name":"Presence"}
+   {"name":"PRESENCE","class_name":"Presence"},
+   {"name":"CHAT","class_name":"Chat"}
  ]},
  "migrations":[
    {"tag":"v1","new_sqlite_classes":["Board"]},
-   {"tag":"v2","new_sqlite_classes":["Presence"]}
+   {"tag":"v2","new_sqlite_classes":["Presence"]},
+   {"tag":"v3","new_sqlite_classes":["Chat"]}
  ]
 }

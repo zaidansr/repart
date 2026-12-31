@@ -123,7 +123,7 @@ export const seededForumIds = new Set([
   'seed-3dp-tolerance',
   'seed-pico-macropad',
 ])
-function sanitizeGuestAuthor(raw) {
+export function sanitizeGuestAuthor(raw) {
   if (typeof raw !== 'string') return 'Maker'
   const stripped = raw.replace(/^@+/, '').trim()
   if (!stripped) return 'Maker'

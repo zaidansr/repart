@@ -1061,3 +1061,8 @@ dialog::backdrop {
     animation: none !important;
   }
 }
+.help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}

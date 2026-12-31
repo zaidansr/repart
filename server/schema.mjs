@@ -61,6 +61,10 @@ export function setup(sql) {
   author TEXT NOT NULL, body TEXT NOT NULL, created INTEGER NOT NULL
  );
  CREATE INDEX IF NOT EXISTS replies_by_post ON forum_replies(post_id, created ASC);
+ CREATE TABLE IF NOT EXISTS chat_tickets(
+  hash TEXT PRIMARY KEY, identity TEXT NOT NULL, name TEXT NOT NULL,
+  verified INTEGER NOT NULL, expires INTEGER NOT NULL
+ );
  CREATE TABLE IF NOT EXISTS forum_votes(
   post_id TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY(post_id, voter)
  );

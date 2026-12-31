@@ -146,6 +146,22 @@ function Privacy() {
       </section>
 
       <section className="trust-section">
+        <h2>Live maker chat</h2>
+        <p>
+          Chat messages are public. Anyone viewing a room can read them along with your display name,
+          a guest or verified label and the time you sent them. Guests choose their own display name.
+          Signed-in members appear as their @username. Messages are deleted after 7 days. You can
+          delete your own messages at any time, and deleting your account or guest data removes them.
+        </p>
+        <p>
+          A message reported by three people is hidden and kept for moderators to review. To limit
+          spam, the chat checks how often your guest key or account sends messages and how many chat
+          windows your network’s daily hash has open. The chat server never receives your raw guest
+          key or sign-in token.
+        </p>
+      </section>
+
+      <section className="trust-section">
         <h2>Hosting, network hashes, and analytics</h2>
         <ul className="trust-list">
           <li>

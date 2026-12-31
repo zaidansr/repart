@@ -27,4 +27,10 @@
     }
   })
   paint()
+  // Static page copies for crawlers are hidden while the app starts. If the app
+  // hasn't replaced them after a few seconds, show them so the page is never blank.
+  document.documentElement.classList.add('js')
+  setTimeout(() => {
+    if (document.querySelector('.seo-static')) document.documentElement.classList.remove('js')
+  }, 4000)
 })()

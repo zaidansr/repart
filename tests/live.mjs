@@ -41,7 +41,7 @@ try {
       if (
         r.method() === 'POST' &&
         (r.url() !== api ||
-          !['inbox', 'browse', 'me', 'forumList', 'forumRead'].includes(r.postDataJSON().action))
+          !['inbox', 'browse', 'me', 'chatTicket'].includes(r.postDataJSON().action))
       ) {
         errors.push('Blocked unexpected write')
         return route.abort()
@@ -130,7 +130,7 @@ try {
     for (const path of [
       'welcome',
       'build',
-      'forum',
+      'chat',
       'tutorials',
       'give',
       'guides',
@@ -165,6 +165,20 @@ try {
         await check()
       }
     }
+    // Crawlers get real pages with a 200 status, structured data and discovery files.
+    for (const [path, needle] of [
+      ['plan/arm', '"@type":"HowTo"'],
+      ['guides/laptop', '"@type":"BreadcrumbList"'],
+      ['help', '"@type":"FAQPage"'],
+      ['robots.txt', 'Sitemap: https://findhardware.xyz/sitemap.xml'],
+      ['sitemap.xml', '<loc>https://findhardware.xyz/plan/infinity-mirror</loc>'],
+      ['llms.txt', '# FindHardware'],
+    ]) {
+      const res = await fetch(base + path)
+      assert.equal(res.status, 200, '/' + path + ' should return 200')
+      assert.ok((await res.text()).includes(needle), '/' + path + ' is missing ' + needle)
+    }
+    assert.equal((await fetch(base + 'inbox')).status, 404)
     assert.deepEqual(errors, [])
     console.log(
       width + 'px',
