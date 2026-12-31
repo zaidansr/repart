@@ -36,3 +36,44 @@ test('live chat delivers between visitors, blocks contact details and supports d
   await expect(b.locator('.chat-msg p', { hasText: text })).toHaveCount(0)
   await expect(a.locator('.chat-msg p', { hasText: text })).toHaveCount(0)
 })
+
+test('chat messages pop up bottom right on other pages with a countdown', async ({ browser }) => {
+  const sender = await (await browser.newContext()).newPage()
+  const viewer = await (await browser.newContext()).newPage()
+  const sameRoom = await (await browser.newContext()).newPage()
+  const text = 'Anyone have a spare TP4056 board ' + Date.now().toString(36).replace(/[0-9]/g, 'q')
+
+  await sender.goto('/chat/wiring')
+  await sameRoom.goto('/chat/wiring')
+  await viewer.goto('/guides')
+  for (const page of [sender, sameRoom]) await expect(page.locator('.chat-status.live')).toBeVisible()
+  await viewer.waitForTimeout(1500)
+
+  await sender.getByLabel('Message #Wiring & power').fill(text)
+  await sender.keyboard.press('Enter')
+  const toast = viewer.locator('.chat-toast', { hasText: text })
+  await expect(toast).toBeVisible()
+  await expect(toast.locator('.chat-toast-room')).toHaveText('#wiring')
+  const box = (await toast.boundingBox())!
+  const view = viewer.viewportSize()!
+  expect(view.width - (box.x + box.width)).toBeLessThan(40)
+  expect(view.height - (box.y + box.height)).toBeLessThan(40)
+  // Neither the sender nor someone already in the room gets a popup.
+  await expect(sameRoom.locator('.chat-msg p', { hasText: text })).toBeVisible()
+  await expect(sender.locator('.chat-toast')).toHaveCount(0)
+  await expect(sameRoom.locator('.chat-toast')).toHaveCount(0)
+
+  // Hovering pauses the countdown; leaving lets it run out.
+  await toast.hover()
+  await viewer.waitForTimeout(6500)
+  await expect(toast).toBeVisible()
+  await viewer.mouse.move(5, 5)
+  await expect(toast).toHaveCount(0, { timeout: 9000 })
+
+  // Clicking a popup opens its room.
+  await sender.getByLabel('Message #Wiring & power').fill(text + ' again')
+  await sender.keyboard.press('Enter')
+  await viewer.locator('.chat-toast-link', { hasText: 'again' }).click()
+  await expect(viewer).toHaveURL(/\/chat\/wiring$/)
+  await expect(viewer.locator('.chat-toast')).toHaveCount(0)
+})

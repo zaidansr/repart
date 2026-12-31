@@ -168,6 +168,17 @@ export class Chat extends DurableObject {
         message: this.#view(row, them.identity),
       })
     }
+    // Site-wide popups ride on the visitor tracker's socket, so no extra connection per visitor.
+    this.#notify({
+      type: 'chat',
+      id: row.id,
+      room: state.room,
+      author: state.name,
+      verified: !!state.verified,
+      body: body.length > 160 ? body.slice(0, 159) + '…' : body,
+      sent: now,
+      nonce,
+    })
   }
 
   #delete(state, id) {
@@ -199,6 +210,13 @@ export class Chat extends DurableObject {
   #removed(room, ids) {
     if (!ids.length) return
     for (const socket of this.#sockets(room)) this.#reply(socket, { type: 'removed', ids })
+    this.#notify({ type: 'chat-removed', ids })
+  }
+
+  #notify(value) {
+    try {
+      this.env?.PRESENCE?.getByName('site').notice(value)?.catch?.(() => {})
+    } catch {}
   }
 
   #reply(socket, value) {

@@ -32,6 +32,36 @@ export function presenceUrl() {
 
 type Listener = (count: number | null) => void
 
+export type ChatNotice =
+  | { type: 'chat'; id: number; room: string; author: string; verified: boolean; body: string; sent: number; nonce?: string }
+  | { type: 'chat-removed'; ids: number[] }
+const noticeListeners = new Set<(notice: ChatNotice) => void>()
+
+/** Hear chat messages posted anywhere on the site, over the visitor tracker's socket. */
+export function onChatNotice(fn: (notice: ChatNotice) => void) {
+  noticeListeners.add(fn)
+  return () => {
+    noticeListeners.delete(fn)
+  }
+}
+
+const sentKey = 'fh-chat-sent'
+/** Remember what this browser sent so its other tabs do not pop up the sender's own message. */
+export function markChatSent(nonce: string) {
+  try {
+    const list = JSON.parse(localStorage.getItem(sentKey) || '[]')
+    localStorage.setItem(sentKey, JSON.stringify([nonce, ...(Array.isArray(list) ? list : [])].slice(0, 20)))
+  } catch {}
+}
+export function sentHere(nonce?: string) {
+  if (!nonce) return false
+  try {
+    return JSON.parse(localStorage.getItem(sentKey) || '[]').includes(nonce)
+  } catch {
+    return false
+  }
+}
+
 let activeCount: number | null = null
 let socket: WebSocket | null = null
 let heartbeat: number | undefined
@@ -94,6 +124,14 @@ function connect() {
 
   ws.addEventListener('message', (event) => {
     if (socket !== ws || typeof event.data !== 'string' || event.data === 'pong') return
+    if (event.data.startsWith('{')) {
+      try {
+        const notice = JSON.parse(event.data) as ChatNotice
+        if (notice.type === 'chat' || notice.type === 'chat-removed')
+          for (const fn of noticeListeners) fn(notice)
+      } catch {}
+      return
+    }
     const parsed = Number(event.data)
     if (Number.isInteger(parsed) && parsed >= 0) notify(parsed)
   })

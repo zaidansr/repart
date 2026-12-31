@@ -64,6 +64,7 @@ import Onboarding from './Onboarding'
 import Exchange from './Exchange'
 import Tutorials from './Tutorials'
 import Chat, { roomName } from './Chat'
+import { ChatToasts } from './ChatToasts'
 import { FAQ } from './faq'
 import { titles as seo } from './seoTitles'
 import Matcher from './Matcher'
@@ -600,6 +601,7 @@ export default function App() {
           </form>
         </Modal>
       )}
+      <ChatToasts page={page} room={id} />
     </>
   )
 }

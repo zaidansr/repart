@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { ArrowDown, Flag, Hash, RefreshCw, Send, Trash2, UserRound, X } from 'lucide-react'
 import { api, base, token } from './api'
+import { markChatSent } from './presence'
 import { type User, labelOf } from './model'
 import './chat.css'
 import { ROOMS } from './rooms'
@@ -190,6 +191,7 @@ function useChat(room: string, guestName: string, signedIn: boolean) {
     const ws = socket.current
     if (!ws || ws.readyState !== WebSocket.OPEN) return false
     const nonce = crypto.randomUUID()
+    markChatSent(nonce)
     setPending((p) => [...p, { nonce, body, sent: Date.now() }])
     ws.send(JSON.stringify({ type: 'send', body, nonce }))
     return true

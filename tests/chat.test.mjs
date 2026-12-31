@@ -26,6 +26,7 @@ globalThis.WebSocketRequestResponsePair ??= class {
 globalThis.WebSocket ??= { OPEN: 1 }
 const { Chat } = await import('../server/chat.mjs')
 const { api } = await import('../server/api.mjs')
+const { Presence } = await import('../server/presence.mjs')
 
 class FakeSocket {
   constructor() {
@@ -51,7 +52,7 @@ class FakeSocket {
   }
 }
 
-function makeChat() {
+function makeChat(env = {}) {
   const db = new DatabaseSync(':memory:')
   const sql = {
     exec(query, ...args) {
@@ -79,7 +80,7 @@ function makeChat() {
     },
     getWebSockets: (tag) => sockets.filter((s) => !tag || s.tags.includes(tag)),
   }
-  const chat = new Chat(ctx, {})
+  const chat = new Chat(ctx, env)
   // Join a room the way fetch() does, without a real WebSocketPair.
   const join = (room, who = null, net = 'a'.repeat(64)) => {
     const socket = new FakeSocket()
@@ -246,4 +247,39 @@ test('the Worker builds chat identity itself and never trusts client headers', a
     (await api(new Request('https://api.example/v2/chat', { headers: { Origin: siteOrigin } }), env)).status,
     426,
   )
+})
+
+test('chat sends site-wide popup notices through the visitor tracker', () => {
+  const tracked = []
+  const sockets = [new FakeSocket(), new FakeSocket(), new FakeSocket()]
+  sockets[0].serializeAttachment({ id: 'a'.repeat(32) })
+  sockets[1].serializeAttachment({ opened: 1 })
+  sockets[2].serializeAttachment({ id: 'b'.repeat(32) })
+  sockets[2].readyState = 3
+  const presence = new Presence(
+    { setWebSocketAutoResponse() {}, getWebSockets: () => sockets, storage: {} },
+    {},
+  )
+  const env = { PRESENCE: { getByName: () => ({ notice: (v) => (tracked.push(v), presence.notice(v)) }) } }
+  const { join, say } = makeChat(env)
+  const a = join('wiring', ana)
+  say(a, { type: 'send', body: 'Is 22 AWG fine for a 2 A motor?', nonce: 'p1' })
+  assert.deepEqual(
+    { ...tracked[0], id: 0, sent: 0 },
+    { type: 'chat', id: 0, room: 'wiring', author: '@ana', verified: true, body: 'Is 22 AWG fine for a 2 A motor?', sent: 0, nonce: 'p1' },
+  )
+  assert.equal('owner' in tracked[0], false)
+  // Only subscribed, open visitor sockets get it
+  assert.equal(sockets[0].last('chat').nonce, 'p1')
+  assert.equal(sockets[1].sent.length, 0)
+  assert.equal(sockets[2].sent.length, 0)
+  say(a, { type: 'send', body: 'y'.repeat(300), nonce: 'p2' })
+  assert.equal(tracked[1].body.length, 160)
+  say(a, { type: 'delete', id: tracked[1].id })
+  assert.deepEqual(sockets[0].last('chat-removed').ids, [tracked[1].id])
+  // A failing tracker never breaks the chat itself
+  const broken = makeChat({ PRESENCE: { getByName: () => { throw new Error('down') } } })
+  const s = broken.join('general', ben)
+  broken.say(s, { type: 'send', body: 'still works', nonce: 'z' })
+  assert.equal(s.last('message').nonce, 'z')
 })

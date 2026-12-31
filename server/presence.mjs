@@ -41,6 +41,17 @@ export class Presence extends DurableObject {
     this.#publish(socket)
   }
 
+  // Called by the Chat object; old clients ignore anything that is not a number.
+  notice(value) {
+    const text = JSON.stringify(value)
+    for (const socket of this.ctx.getWebSockets()) {
+      if (socket.readyState !== WebSocket.OPEN || !socket.deserializeAttachment()?.id) continue
+      try {
+        socket.send(text)
+      } catch {}
+    }
+  }
+
   #publish(leaving) {
     const visitors = new Set()
     const subscribers = []
