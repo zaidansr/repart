@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, Check, Plus, X } from 'lucide-react'
+import { ArrowRight, Check, Minus, Plus, X } from 'lucide-react'
 import { projects } from './catalog'
-import { type Item, type Plan, type Project, go, img, planFor } from './model'
-import { matches } from '../shared/match.mjs'
+import { type Plan, type Project, go, planFor } from './model'
+import { ProjectImage } from './Photos'
+import { ProjectCost } from './Costs'
+import { matches, recoveryKey } from '../shared/match.mjs'
 import { Mascot } from './Mascot'
 import './matcher.css'
 
@@ -48,13 +50,16 @@ const PRESET_GROUPS: [string, [string, string][]][] = [
       ['ultrasonic', 'Ultrasonic sensor'],
       ['imu', 'IMU (MPU6050)'],
       ['pir', 'PIR motion'],
-      ['bme', 'Temp / humidity'],
+      ['bme', 'BME280'],
+      ['humidity', 'DHT22'],
       ['pot', 'Potentiometer'],
       ['buttons', 'Push buttons'],
       ['encoder', 'Rotary encoder'],
       ['wires', 'Jumper wires'],
       ['board', 'Breadboard'],
-      ['power', 'Power adapter'],
+      ['supply5', '5 V adapter'],
+      ['supply12', '12 V adapter'],
+      ['supply19', '19 V adapter'],
       ['pack', 'Battery holder'],
       ['usb', 'USB cable'],
       ['sd', 'microSD card'],
@@ -64,16 +69,8 @@ const PRESET_GROUPS: [string, [string, string][]][] = [
 
 const PRESET_LABELS = Object.fromEntries(PRESET_GROUPS.flatMap(([, list]) => list))
 
-function itemMatchesOwned(item: Item, owned: string[]): boolean {
-  for (const token of owned) {
-    if (token === item.key) return true
-    if (token === 'bme' && (item.key === 'humidity' || item.key === 'bme')) return true
-    if (token === 'uno' && item.key === 'nano') return true
-    if (token === 'pi' && item.key === 'pizero') return true
-    const label = PRESET_LABELS[token] || token
-    if (matches(label, `${item.name} ${item.term} ${item.key}`)) return true
-  }
-  return false
+function labelFor(key: string) {
+  return Object.hasOwn(PRESET_LABELS, key) ? PRESET_LABELS[key] : key
 }
 
 export default function Matcher({
@@ -83,44 +80,79 @@ export default function Matcher({
   save: (plan: Plan) => void
   existingPlans: Record<string, Plan>
 }) {
-  const [owned, setOwned] = useState<string[]>([])
+  const [quantities, setQuantities] = useState<Record<string, number>>({})
+  const owned = Object.keys(quantities)
   const [custom, setCustom] = useState('')
 
+  function setAmount(key: string, qty: number) {
+    setQuantities((prev) => {
+      const next = { ...prev, [key]: Math.min(qty, 999) }
+      if (qty <= 0) delete next[key]
+      return next
+    })
+  }
+
   function togglePart(key: string) {
-    setOwned((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]))
+    setAmount(key, owned.includes(key) ? 0 : 1)
   }
 
   function addCustom(e: FormEvent) {
     e.preventDefault()
     const clean = custom.trim()
     if (!clean) return
-    if (!owned.some((x) => x.toLowerCase() === clean.toLowerCase())) {
-      setOwned((prev) => [...prev, clean])
-    }
+    const query = clean.toLowerCase()
+    const key =
+      Object.keys(PRESET_LABELS).find((k) => labelFor(k).toLowerCase() === query || k === query) ||
+      owned.find((k) => k.toLowerCase() === query) ||
+      clean
+    setAmount(key, owned.includes(key) ? quantities[key] + 1 : 1)
     setCustom('')
   }
 
-  function openWithPreTicked(p: Project) {
+  function withOwned(p: Project) {
     const base = existingPlans[p.id] || planFor(p)
-    const updated: Plan = {
-      ...base,
-      items: base.items.map((item) =>
-        itemMatchesOwned(item, owned) ? { ...item, have: item.qty } : item,
-      ),
+    const counts = new Map<string, number>()
+    for (const token of owned) {
+      let part = base.items.find((i) =>
+        i.key === 'power' ? recoveryKey(i.key, base.template) === token : i.key === token,
+      )
+      if (!part && !Object.hasOwn(PRESET_LABELS, token)) {
+        const results = base.items.filter(
+          (i) => i.key !== 'power' && matches(token, `${i.name} ${i.term} ${i.key}`),
+        )
+        // A broad description such as “board” cannot fill two unrelated rows.
+        if (results.length === 1) part = results[0]
+      }
+      if (part) counts.set(part.key, Math.max(counts.get(part.key) || 0, quantities[token]))
     }
-    save(updated)
-    go('plan/' + p.id)
+    if (!counts.size) return null
+    return {
+      ...base,
+      items: base.items.map((item) => ({
+        ...item,
+        have: Math.max(item.have, Math.min(item.qty, counts.get(item.key) || 0)),
+      })),
+    }
+  }
+  function openWithPreTicked(plan: Plan) {
+    save(plan)
+    go('plan/' + plan.id)
   }
 
   const ranked = owned.length
     ? projects
-        .map((p) => {
-          const haveItems = p.items.filter((i) => itemMatchesOwned(i, owned))
-          const missingItems = p.items.filter((i) => !itemMatchesOwned(i, owned))
-          const ratio = p.items.length ? haveItems.length / p.items.length : 0
-          return { p, haveItems, missingItems, ratio, pct: Math.round(ratio * 100) }
+        .flatMap((p) => {
+          const plan = withOwned(p)
+          if (!plan) return []
+          const haveItems = plan.items.filter((i) => i.have > 0)
+          const missingItems = plan.items.filter((i) => i.have < i.qty)
+          const have = plan.items.reduce((n, i) => n + i.have, 0)
+          const total = plan.items.reduce((n, i) => n + i.qty, 0)
+          const ratio = have / total
+          return [
+            { p, plan, have, total, haveItems, missingItems, ratio, pct: Math.floor(ratio * 100) },
+          ]
         })
-        .filter((r) => r.haveItems.length > 0)
         .sort(
           (a, b) =>
             b.ratio - a.ratio ||
@@ -135,8 +167,8 @@ export default function Matcher({
         <div>
           <h1>Plan a project from your parts</h1>
           <p>
-            Pick or type the parts you already have in your drawer or salvaged from old electronics.
-            We’ll rank all {projects.length} projects by how ready you are to build them.
+            Pick what you have and set the quantities. We’ll estimate what’s left to buy. Check each
+            part’s specifications before using it.
           </p>
         </div>
         <Mascot size={78} />
@@ -149,7 +181,8 @@ export default function Matcher({
             aria-label="Add a part you own"
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
-            placeholder="Type any part you own (e.g. ESP32, SG90 servo, OLED, speaker, printer motor)…"
+            placeholder="e.g. ESP32"
+            maxLength={80}
           />
           <button type="submit" className="primary" disabled={!custom.trim()}>
             <Plus size={17} />
@@ -161,17 +194,34 @@ export default function Matcher({
           <div className="match-selected">
             {owned.map((k) => (
               <span key={k} className="match-selected-chip">
-                {PRESET_LABELS[k] || k}
+                <span>{labelFor(k)}</span>
                 <button
                   type="button"
-                  aria-label={`Remove ${PRESET_LABELS[k] || k}`}
+                  disabled={quantities[k] <= 1}
+                  aria-label={'Decrease ' + labelFor(k)}
+                  onClick={() => setAmount(k, quantities[k] - 1)}
+                >
+                  <Minus size={14} />
+                </button>
+                <strong>{quantities[k]}</strong>
+                <button
+                  type="button"
+                  disabled={quantities[k] >= 999}
+                  aria-label={'Increase ' + labelFor(k)}
+                  onClick={() => setAmount(k, quantities[k] + 1)}
+                >
+                  <Plus size={14} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Remove ${labelFor(k)}`}
                   onClick={() => togglePart(k)}
                 >
                   <X size={14} />
                 </button>
               </span>
             ))}
-            <button type="button" className="text" onClick={() => setOwned([])}>
+            <button type="button" className="text" onClick={() => setQuantities({})}>
               Clear all
             </button>
           </div>
@@ -215,23 +265,26 @@ export default function Matcher({
       ) : (
         <>
           <div className="between titleline">
-            <h2>{ranked.length} projects you can build</h2>
+            <h2>
+              {ranked.length} matching {ranked.length === 1 ? 'project' : 'projects'}
+            </h2>
             <span style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>
               Sorted by highest % of parts you already own
             </span>
           </div>
           <div className="match-results">
-            {ranked.map(({ p, haveItems, missingItems, pct }) => (
+            {ranked.map(({ p, plan, have, total, haveItems, missingItems, pct }) => (
               <article key={p.id} className="match-card">
                 <div className="match-card-top">
-                  <img className="match-thumb" src={img(p.id)} alt="" loading="lazy" />
+                  <ProjectImage id={p.id} mode="thumb" />
                   <div className="match-card-title">
                     <h3>{p.title}</h3>
                     <span className={'match-pct' + (missingItems.length === 0 ? ' ready' : '')}>
                       {missingItems.length === 0
                         ? '100% ready to build!'
-                        : `${haveItems.length}/${p.items.length} parts · ${pct}% match`}
+                        : `${have}/${total} parts · ${pct}% match`}
                     </span>
+                    <ProjectCost plan={plan} />
                   </div>
                 </div>
                 <div className="match-card-body">
@@ -239,12 +292,13 @@ export default function Matcher({
                     {haveItems.map((i) => (
                       <span key={i.key} className="match-have">
                         <Check size={12} />
+                        {i.have > 1 && i.have + ' × '}
                         {i.name}
                       </span>
                     ))}
                     {missingItems.slice(0, 4).map((i) => (
                       <span key={i.key} className="match-need">
-                        Missing: {i.name}
+                        Need {i.qty - i.have} × {i.name}
                       </span>
                     ))}
                     {missingItems.length > 4 && (
@@ -260,7 +314,7 @@ export default function Matcher({
                     type="button"
                     className="outline"
                     style={{ minHeight: 36, padding: '0 12px', fontSize: '0.85rem' }}
-                    onClick={() => openWithPreTicked(p)}
+                    onClick={() => openWithPreTicked(plan)}
                   >
                     Open plan with my parts
                     <ArrowRight size={15} />

@@ -31,7 +31,7 @@
   border-radius: 999px;
   padding: 0 15px;
   min-height: 42px;
-  background: #fff;
+  background: var(--paper);
 }
 .tut-search:focus-within {
   border-color: var(--green);
@@ -61,7 +61,7 @@
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
   color: var(--muted);
   font-size: 0.86rem;
   font-weight: 600;
@@ -72,7 +72,7 @@
   color: var(--ink);
 }
 .tut-tabs button[aria-pressed='true'] {
-  background: var(--green);
+  background: var(--button);
   border-color: var(--green);
   color: #fff;
 }
@@ -88,7 +88,7 @@
 }
 .tut-group-head h2 {
   font-size: 1.15rem;
-  color: #0c4a6e;
+  color: var(--heading);
 }
 .tut-group-head span {
   font-size: 0.84rem;
@@ -97,7 +97,7 @@
 .tut-list {
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--paper);
   overflow: hidden;
 }
 .tut-row {
@@ -106,13 +106,13 @@
   justify-content: space-between;
   gap: 18px;
   padding: 15px 18px;
-  border-top: 1px solid #ebf3fa;
+  border-top: 1px solid var(--line);
 }
 .tut-row:first-child {
   border-top: 0;
 }
 .tut-row:hover {
-  background: #f8fcff;
+  background: var(--surface);
 }
 .tut-row-main {
   display: flex;
@@ -177,15 +177,15 @@
   min-height: 36px;
   padding: 0 13px;
   border-radius: 999px;
-  border: 1px solid #bae6fd;
+  border: 1px solid var(--blue-line);
   background: var(--pale);
-  color: #0369a1;
+  color: var(--dark);
   font-size: 0.84rem;
   font-weight: 650;
   white-space: nowrap;
 }
 .tut-go:hover {
-  background: var(--green);
+  background: var(--button);
   border-color: var(--green);
   color: #fff;
 }

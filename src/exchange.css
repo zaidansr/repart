@@ -21,7 +21,7 @@
   overflow: hidden;
   border-radius: 15px;
   aspect-ratio: 1.5;
-  background: #eef3f1;
+  background: var(--soft-fill);
   color: var(--green);
   margin-bottom: 12px;
 }
@@ -93,9 +93,9 @@
   justify-content: center;
   gap: 4px;
   padding: 22px 16px;
-  border: 1.5px dashed #9fb5ad;
+  border: 1.5px dashed var(--control);
   border-radius: 12px;
-  background: #f7fbf9;
+  background: var(--surface);
   color: var(--ink);
   text-align: center;
   cursor: pointer;
@@ -108,7 +108,7 @@
   background: var(--pale);
 }
 .upload:focus-within {
-  outline: 3px solid #0284c7;
+  outline: 3px solid var(--green);
   outline-offset: 3px;
 }
 .upload svg {
@@ -142,7 +142,7 @@
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #f9fcfa;
+  background: var(--surface);
   display: grid;
   gap: 12px;
 }
@@ -170,8 +170,8 @@
   aspect-ratio: 1.5;
   border-radius: 12px;
   overflow: hidden;
-  background: #eaf1ee;
-  color: #6c827b;
+  background: var(--soft-fill);
+  color: var(--muted);
 }
 .preview-image img {
   width: 100%;
@@ -236,9 +236,9 @@
   gap: 10px;
   padding: 12px 15px;
   border-radius: 10px;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  color: #0c4a6e;
+  background: var(--pale);
+  border: 1px solid var(--blue-line);
+  color: var(--heading);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -294,14 +294,14 @@
   padding: 15px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--paper);
   transition:
     border-color var(--ease),
     background-color var(--ease);
 }
 .thread-row:hover {
-  border-color: #a8c5bb;
-  background: #f8fcfa;
+  border-color: var(--control);
+  background: var(--surface);
 }
 .thread-row b {
   font-weight: 700;
@@ -328,7 +328,7 @@
   height: 22px;
   padding: 0 7px;
   border-radius: 999px;
-  background: var(--green);
+  background: var(--button);
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
@@ -357,7 +357,7 @@
   min-height: 220px;
   max-height: 56vh;
   overflow-y: auto;
-  background: #f5f9f7;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
 }
@@ -383,12 +383,12 @@
   overflow-wrap: anywhere;
 }
 .incoming > div {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-bottom-left-radius: 4px;
 }
 .outgoing > div {
-  background: var(--green);
+  background: var(--button);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
@@ -424,7 +424,7 @@ dialog details {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 14px;
-  background: #f9fcfa;
+  background: var(--surface);
 }
 dialog summary {
   font-weight: 650;

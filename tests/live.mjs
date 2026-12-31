@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
+import { projects } from '../src/catalog.ts'
+import credits from '../src/credits.json' with { type: 'json' }
+import { marketplace } from '../shared/shops.mjs'
 
 const base = 'https://findhardware.xyz/'
 const api = 'https://repart-board.osmo-acks.workers.dev/v2'
@@ -89,12 +92,17 @@ try {
     const stores = await page
       .locator('.sources-shop')
       .evaluateAll((links) => links.map((a) => new URL(a.href).hostname))
-    assert.equal(stores.length, 4)
+    const label = await page.locator('.top .location-button').getAttribute('title')
+    const country = await page.evaluate(() => document.querySelector('.country-code').textContent.split(' ')[0])
+    assert.deepEqual(stores, Object.values(marketplace('Arduino', country)).map((href) => new URL(href).hostname))
     await check()
     assert.deepEqual(errors, [], 'Errors through /plan/arm: ' + errors.join(', '))
     await page.locator('header .brand').click()
     await page.locator('.grid .card img').first().waitFor()
-    assert.equal(await page.locator('.grid .card img').count(), 60)
+    const photos = projects.filter((p) => credits[p.id]).length
+    assert.equal(await page.locator('.grid .card img').count(), photos)
+    assert.equal(await page.locator('.grid .card .build-invite').count(), projects.length - photos)
+    assert.equal(await page.locator('.grid .card .project-cost strong').count(), projects.length)
     await page.locator('.grid .card img').evaluateAll((els) =>
       Promise.all(
         els.map((img) => {
@@ -113,7 +121,7 @@ try {
         r.request().method() === 'POST' &&
         r.request().postDataJSON().action === 'browse',
     )
-    await page.locator('header a[href="/exchange"]').click()
+    await page.locator('.hero-shortcuts a[href="/exchange"]').click()
     assert.equal((await got).status(), 200)
     await check()
     for (const path of [
@@ -149,7 +157,7 @@ try {
     console.log(
       width + 'px',
       expected,
-      'OK. /plan/arm 4 sections, zero overflow or console/page/HTTP errors. 60 photos, tour, exchange, shop hosts',
+      'OK. /plan/arm 4 sections, zero overflow or console/page/HTTP errors.', photos, 'photos,', projects.length, 'estimates, tour, exchange and shops for', label,
       stores.join(', '),
       'and trust routes',
     )

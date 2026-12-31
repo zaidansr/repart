@@ -14,11 +14,11 @@
     "alt": "Yellow desktop weather station with a small black screen showing readings and weather icons"
   },
   "speaker": {
-    "author": "pockethifi",
-    "source": "https://www.flickr.com/photos/31667440@N04/51994026883",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0/",
-    "alt": "Clear cylindrical wireless speaker beside a phone and keyboard"
+    "author": "Ruiz Brothers",
+    "source": "https://learn.adafruit.com/assets/135812",
+    "license": "CC BY-SA 3.0",
+    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Small white Bluetooth speaker with a perforated navy grille and a 3D-printed case"
   },
   "server": {
     "author": "Gareth Halfacree",
@@ -49,11 +49,11 @@
     "alt": "Tabletop arcade cabinet with a joystick, illuminated buttons and a game running on screen"
   },
   "keypad": {
-    "author": "Adafruit Industries / Kattni Rembor",
-    "source": "https://learn.adafruit.com/assets/103261",
-    "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "alt": "Compact programmable keypad with a rotary dial and a grid of clear keys"
+    "author": "Marion Lang",
+    "source": "https://github.com/ml8/3x3",
+    "license": "MIT License",
+    "link": "https://github.com/ml8/3x3/blob/040d3bbd0b865077e494ea5d36328bdc007d30b1/LICENSE",
+    "alt": "Two nine-key macro pads with square keys and a rotary encoder above each grid"
   },
   "plotter": {
     "author": "Daniel (DAguirreAg)",
@@ -68,13 +68,6 @@
     "license": "MIT License",
     "link": "https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE",
     "alt": "White dot-matrix digits showing the time on a long rectangular display"
-  },
-  "synth": {
-    "author": "Doctor Popular",
-    "source": "https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg",
-    "license": "CC BY-SA 2.0",
-    "link": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "alt": "Orange tabletop synthesizer with three large silver knobs and exposed circuitry"
   },
   "fan": {
     "author": "Dmytro",
@@ -160,13 +153,6 @@
     "link": "https://github.com/VexilonHacker/DoorSecuirtyEsp8266/blob/6565b4e8b176bedf1754de736729e84eb4ff28d3/LICENSE",
     "alt": "Magnetic contact at a door frame wired to a small controller on the wall"
   },
-  "motion-light": {
-    "author": "MejezZZ",
-    "source": "https://github.com/Mejez6603/PIR-Sensor---Striplight",
-    "license": "MIT License",
-    "link": "https://github.com/Mejez6603/PIR-Sensor---Striplight/blob/a2e843a9a7bdb5588907b1998f9118b0330a0535/LICENSE",
-    "alt": "Motion-activated LED strip lit along the underside of a corner shelf"
-  },
   "rfid-lock": {
     "author": "Rahul Ramteke",
     "source": "https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock",
@@ -188,13 +174,6 @@
     "link": "https://github.com/se1exin/ESPBlinds/blob/e028124ed53ee51f9c7e39df228ebd4d4292f6d7/LICENSE.md",
     "alt": "Motor, gear and circuit board mounted beside a roller blind"
   },
-  "midi-deck": {
-    "author": "c-g.",
-    "source": "https://commons.wikimedia.org/wiki/File:MIDI_Fighter_DIY_copy_merging_with_Knob_Grid_-_replaced_with_8_knobs_-_Some_temporary_knobs_for_now_(2014-10-23_15.32.49_by_c-g.).jpg",
-    "license": "CC BY 2.0",
-    "link": "https://creativecommons.org/licenses/by/2.0",
-    "alt": "DIY MIDI controller with light and dark knobs beside a grid of round buttons"
-  },
   "sound-meter": {
     "author": "Ruiz Brothers",
     "source": "https://learn.adafruit.com/assets/108515",
@@ -208,13 +187,6 @@
     "license": "MIT License",
     "link": "https://github.com/makepkg/ESP32-C3-Internet-Radio/blob/d530889b6e01e02256ae96113a2c2c7ec38f5a60/LICENSE",
     "alt": "Wireless radio with a small illuminated screen and speaker in an open enclosure"
-  },
-  "drum-pad": {
-    "author": "Leandro SQ",
-    "source": "https://github.com/LeandroSQ/arduino-midi-drum",
-    "license": "MIT License",
-    "link": "https://github.com/LeandroSQ/arduino-midi-drum/blob/727d3fbe20e2529e37fbb47956378aa311f85bd9/LICENSE",
-    "alt": "Electronic drum kit with four coloured round pads, cymbal pads and drumsticks"
   },
   "guitar-pedal": {
     "author": "Keith Bloemer",
@@ -237,26 +209,12 @@
     "link": "https://github.com/kitsor/ZeroDash/blob/a2870870d055915297ac5b1bfb67cf62b71d788b/LICENSE.txt",
     "alt": "Compact Raspberry Pi network appliance in a transparent case with a status display"
   },
-  "cyberdeck": {
-    "author": "Zitao",
-    "source": "https://github.com/ZitaoTech/HackberryPiCM5",
-    "license": "MIT License",
-    "link": "https://github.com/ZitaoTech/HackberryPiCM5/blob/479b852055ee31c6611b50ff1d67851e9b29ee4a/LICENSE",
-    "alt": "Two handheld Linux computers with built-in screens and miniature keyboards"
-  },
   "magic-mirror": {
-    "author": "FlippinFinAdventures",
-    "source": "https://github.com/FlippinFinAdventures/workout-room-magicmirror",
+    "author": "twartzek",
+    "source": "https://github.com/twartzek/familyboard",
     "license": "MIT License",
-    "link": "https://github.com/FlippinFinAdventures/workout-room-magicmirror/blob/b4175c066847edf2bdc7b3fb5bced479b9e4fcc6/LICENSE",
-    "alt": "Wall-mounted smart mirror displaying a digital clock above a shelf of weights"
-  },
-  "print-server": {
-    "author": "Ruiz Brothers",
-    "source": "https://learn.adafruit.com/assets/32757",
-    "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "alt": "Small angled touch display controlling a 3D printer"
+    "link": "https://github.com/twartzek/familyboard/blob/3f264ee2157ff0ce10c69462837e6a8ae6c5c4f1/LICENSE",
+    "alt": "Raspberry Pi dashboard with calendar and weather on a wall-mounted vertical screen"
   },
   "status-screen": {
     "author": "moomdate",
@@ -285,13 +243,6 @@
     "license": "MIT License",
     "link": "https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit/blob/f2b4127d5ed049bfc9eb59015f74ccd224004b13/LICENSE",
     "alt": "Bench power supply with a digital meter, adjustment controls and coloured output terminals"
-  },
-  "component-tester": {
-    "author": "KP1533TM2",
-    "source": "https://github.com/ioRobertus/transistor-tester-case",
-    "license": "MIT License",
-    "link": "https://github.com/ioRobertus/transistor-tester-case/blob/829beb59a021d7625ac9ab379e90e181047b28c1/LICENSE",
-    "alt": "Open component tester with a green display and a test socket inside a blue case"
   },
   "turntable": {
     "author": "Ruiz Brothers",
@@ -343,11 +294,11 @@
     "alt": "Handheld cycling computer with a route display and exposed circuit board"
   },
   "water-tds": {
-    "author": "Lynxie",
-    "source": "https://github.com/lnx13/spectra-watermaker-monitor",
+    "author": "Akira Miyakoda",
+    "source": "https://github.com/AkiraMiyakoda/cobitis-esp32c3",
     "license": "MIT License",
-    "link": "https://github.com/lnx13/spectra-watermaker-monitor/blob/4337e621e36a253ada11815543918a1b9326c7ee/LICENSE",
-    "alt": "Water quality monitor displaying dissolved solids and other readings in colour"
+    "link": "https://github.com/AkiraMiyakoda/cobitis-esp32c3/blob/da00ff4249b342686111aebc37cbfb8962ee1a29/LICENSE.md",
+    "alt": "Aquarium TDS sensor and temperature display wired to an ESP32 controller"
   },
   "seismic-node": {
     "author": "Islam Yekiya and Nurtas Nazarbayev",
@@ -356,40 +307,12 @@
     "link": "https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-/blob/b6b73d1c7301b76d6faf6eaadcab8bc2153a623d/LICENSE",
     "alt": "Vibration monitoring circuit with a small waveform screen in a clear enclosure"
   },
-  "lora-pager": {
-    "author": "Mike (its-mike-dev)",
-    "source": "https://github.com/its-mike-dev/core-lora-pager",
-    "license": "MIT License",
-    "link": "https://github.com/its-mike-dev/core-lora-pager/blob/b5e8fed2868365594020a4e137e011c5db6e8dda/LICENSE",
-    "alt": "Black LoRa pager prototype with a blue text display"
-  },
   "pomodoro": {
     "author": "TFJune2025",
     "source": "https://github.com/TFJune2025/pomodoro-led-timer",
     "license": "MIT License",
     "link": "https://github.com/TFJune2025/pomodoro-led-timer/blob/cc8e7961a21521cb842c4c4ca7d7238f94fc32a7/LICENSE",
     "alt": "Round study timer with a ring of red and green LEDs surrounding two controls"
-  },
-  "bike-tail": {
-    "author": "Dustin Westaby",
-    "source": "https://github.com/thatdecade/eBike-Brake-Light",
-    "license": "MIT License",
-    "link": "https://github.com/thatdecade/eBike-Brake-Light/blob/84191f1fb25321a9dee7b1341b9709c24349990d/LICENSE",
-    "alt": "Illuminated circular brake light on a workbench beside its control circuit"
-  },
-  "ambient-lamp": {
-    "author": "Sentouka008",
-    "source": "https://github.com/Sentouka008/camper-van-sunset-lamp",
-    "license": "MIT License",
-    "link": "https://github.com/Sentouka008/camper-van-sunset-lamp/blob/9855e8f5b0ac1b05cd532a595cd6d4794d576cb2/LICENSE",
-    "alt": "Orange LED lamp casting a sunset behind a van and trees"
-  },
-  "name-badge": {
-    "author": "Kattni Rembor",
-    "source": "https://learn.adafruit.com/assets/88865",
-    "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "alt": "Programmable badge showing a name on a small screen between two buttons"
   },
   "gesture-glove": {
     "author": "devika-lakshmi",
@@ -399,18 +322,11 @@
     "alt": "Black glove fitted with wired finger sensors and a board on the wrist"
   },
   "word-clock": {
-    "author": "Qlocktwo",
-    "source": "https://commons.wikimedia.org/wiki/File:Qlocktwo_Touch_mit_rotem_Frontcover.JPG",
-    "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "Square red clock spelling out the time in illuminated white letters"
-  },
-  "step-counter": {
-    "author": "Liz Clark",
-    "source": "https://learn.adafruit.com/assets/90300",
-    "license": "CC BY-SA 3.0",
-    "link": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "alt": "Yellow wearable step counter showing 4,924 steps on a perforated strap"
+    "author": "schaererurs",
+    "source": "https://github.com/schaererurs/ESP-WordClock",
+    "license": "MIT License",
+    "link": "https://github.com/schaererurs/ESP-WordClock/blob/b05790f2b697d31c67d2e151355bda0497422662/LICENSE",
+    "alt": "A freestanding square word clock with a dark face and LEDs shining through rows of letters"
   },
   "infinity-mirror": {
     "author": "Ruiz Brothers",

@@ -13,9 +13,10 @@ import { type User, labelOf } from './model'
 import { termsKey } from './Agreement'
 import { Access } from './Account'
 import { Back } from './ui'
+import { projects } from './catalog'
 import './trust.css'
 
-const UPDATED = '30 December 2026'
+const UPDATED = '31 December 2026'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const TABS = [
@@ -65,7 +66,7 @@ function Privacy() {
         <h1>Privacy notice</h1>
         <span className="trust-meta">Updated {UPDATED}</span>
         <p className="trust-lead">
-          FindHardware is built for makers in Singapore to plan builds and share spare hardware without
+          FindHardware helps students and makers plan builds and share spare hardware without
           creating an account or password. Here is what stays on your device, what is sent to the
           server, and how long it is kept.
         </p>
@@ -93,24 +94,33 @@ function Privacy() {
       </section>
 
       <section className="trust-section">
-        <h2>What stays on your device</h2>
+        <h2>Project library and preferences</h2>
         <ul className="trust-list">
           <li>
-            <strong>Local project library:</strong> saved projects, custom parts lists, ticked items,
-            and price comparison links stay in local storage on your device and are not synced to the
-            server.
+            <strong>Project library.</strong> In guest mode, saved projects, parts lists, checked items,
+            prices and comparison links stay on your device. When you sign in, FindHardware syncs
+            your account library to the server so you can use it on other devices.
           </li>
           <li>
-            <strong>Guest key and preferences:</strong> your guest access key, onboarding dismissal, and
+            <strong>Guest key and preferences.</strong> Your guest access key, onboarding dismissal, and
             terms acceptance are stored locally.
           </li>
         </ul>
       </section>
 
       <section className="trust-section">
+        <h2>Location and pricing</h2>
+        <p>
+          In automatic mode Cloudflare estimates your country from your network. We also use your browser’s
+          time zone and language as a fallback. We don’t request GPS or publish your detected location.
+          Your location and theme choices stay in this browser. Our server requests a common exchange-rate
+          table without sending your country or account information to the rates provider.
+        </p>
+      </section>
+      <section className="trust-section">
         <h2>What is public on the community exchange</h2>
         <p>
-          If you publish a hardware offer or a parts wishlist, its title, description, general Singapore
+          If you publish a hardware offer or a parts wishlist, its title, description, selected country,
           pickup area, parts list, category, condition, quantity, and any uploaded offer photo are
           visible to anyone browsing FindHardware for up to 30 days.
         </p>
@@ -118,6 +128,11 @@ function Privacy() {
           Uploaded photos are converted to baseline JPEG and stripped of EXIF, ICC profile, thumbnail,
           and comment metadata before being stored. Keep personal names, phone numbers, emails, unit
           numbers, and links out of posts and photos.
+        </p>
+        <p>
+          Build photos sent through “Share a photo” go to the support inbox for review. If selected,
+          your photo and the public credit you provide may appear in the catalogue. Anyone with the
+          link may also be able to view the original on its host.
         </p>
       </section>
 
@@ -204,7 +219,7 @@ function Terms() {
         <h1>Terms &amp; community rules</h1>
         <span className="trust-meta">Updated {UPDATED}</span>
         <p className="trust-lead">
-          FindHardware is a community tool for Singapore makers to plan projects, salvage reusable parts, and
+          FindHardware is a community tool for makers to plan projects, salvage reusable parts, and
           give away spare hardware for free. By posting or messaging on the exchange, you agree to
           follow these practical rules.
         </p>
@@ -228,7 +243,7 @@ function Terms() {
         <h2>Keep personal details private</h2>
         <p>
           Do not post phone numbers, email addresses, home or unit numbers, or external links in public
-          listings, photos, or chat. Use a general Singapore area (such as an MRT area) and arrange
+          listings, photos, or chat. Use a town or district and arrange
           pickup inside FindHardware chat.
         </p>
       </section>
@@ -237,7 +252,7 @@ function Terms() {
         <h2>Meet safely and check hardware yourself</h2>
         <ul className="trust-list">
           <li>
-            <strong>Public handoffs:</strong> meet at a well-lit, supervised public spot (like an MRT
+            <strong>Public handoffs:</strong> meet at a well-lit, supervised public spot (like a train
             station concourse or community centre). If you are under 18, involve a trusted adult.
           </li>
           <li>
@@ -279,7 +294,9 @@ function Terms() {
 }
 
 function Support() {
+  const project = projects.find((p) => p.id === new URLSearchParams(location.search).get('project'))
   const [message, setMessage] = useState('')
+  const [photoLink, setPhotoLink] = useState('')
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -291,7 +308,16 @@ function Support() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setError('')
-    if (trimmed.length < 10) {
+    if (project) {
+      try {
+        const url = new URL(photoLink)
+        if (url.protocol !== 'https:' || url.username || url.password) throw Error()
+      } catch {
+        setError('Use an HTTPS link to a photo you can share.')
+        return
+      }
+    }
+    if (!project && trimmed.length < 10) {
       setError('Please write at least 10 characters so we know how to help.')
       return
     }
@@ -307,10 +333,13 @@ function Support() {
     }
     setBusy(true)
     try {
-      const payload: { message: string; email?: string } = { message: trimmed }
+      const payload: { message: string; email?: string } = { message: project
+        ? ['Build photo for ' + project.title, photoLink.trim(), 'I took this photo and allow FindHardware to feature it for this project.', trimmed].join('\n')
+        : trimmed }
       if (trimmedEmail) payload.email = trimmedEmail
       const res = await api<{ id: string }>('support', payload)
       setRefId(res.id)
+      setPhotoLink('')
       setMessage('')
       setEmail('')
     } catch (err) {
@@ -323,10 +352,11 @@ function Support() {
   return (
     <>
       <div className="trust-head">
-        <h1>Support</h1>
+        <h1>{project ? 'Share your build' : 'Support'}</h1>
         <span className="trust-meta">Updated {UPDATED}</span>
         <p className="trust-lead">
-          Send a private note to the FindHardware operator about a bug, safety concern, or question.
+          {project ? 'Show us your ' + project.title.toLowerCase() + '. We review photos before featuring them.'
+            : 'Send a private note to the FindHardware operator about a bug, safety concern, or question.'}
         </p>
       </div>
 
@@ -343,7 +373,7 @@ function Support() {
           <div className="trust-card" role="status">
             <div className="horizontal">
               <CheckCircle2 size={20} color="var(--green)" />
-              <strong>Support message received</strong>
+              <strong>{project ? 'Build photo submitted for review' : 'Support message received'}</strong>
             </div>
             <p>Keep this reference if you need to follow up:</p>
             <code className="trust-ref">{refId}</code>
@@ -366,21 +396,30 @@ function Support() {
                 {error}
               </div>
             )}
+            {project && (
+              <label>
+                Photo link
+                <input type="url" value={photoLink} onChange={(e) => setPhotoLink(e.target.value)}
+                  maxLength={1200} required placeholder="https://…" disabled={busy} />
+                <small>Share a viewable link to your own photo. Keep faces and contact details out of the shot.
+                  By sending it, you allow FindHardware to feature it for this project.</small>
+              </label>
+            )}
             <label>
-              How can we help?
+              {project ? 'Build notes and credit (optional)' : 'How can we help?'}
               <textarea
-                required
-                minLength={10}
-                maxLength={2000}
+                required={!project}
+                minLength={project ? 0 : 10}
+                maxLength={project ? 500 : 2000}
                 rows={5}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Describe the issue, listing title, or question…"
+                placeholder={project ? 'What did you reuse? How should we credit you?' : 'Describe the issue, listing title, or question…'}
                 disabled={busy}
               />
               <span className="trust-field-hint">
-                <span>10 to 2,000 characters. Do not include your guest key.</span>
-                <span>{trimmed.length}/2000</span>
+                <span>{project ? 'Use a public alias for credit.' : '10 to 2,000 characters. Do not include your guest key.'}</span>
+                <span>{trimmed.length}/{project ? 500 : 2000}</span>
               </span>
             </label>
             <label>
@@ -396,9 +435,9 @@ function Support() {
               />
             </label>
             <div className="trust-actions">
-              <button type="submit" className="primary" disabled={busy || trimmed.length < 10}>
+              <button type="submit" className="primary" disabled={busy || (project ? !photoLink.trim() : trimmed.length < 10)}>
                 <Send />
-                {busy ? 'Sending…' : 'Send support message'}
+                {busy ? 'Sending…' : project ? 'Submit photo link' : 'Send support message'}
               </button>
             </div>
           </form>

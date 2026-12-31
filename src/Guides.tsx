@@ -3,17 +3,17 @@ import { ArrowRight, ExternalLink, Layers, Search, ShieldAlert, Wrench, X } from
 import { devices, projects } from './catalog'
 import { img, type Device, type Project } from './model'
 import { Back } from './ui'
-import { Credit } from './Photos'
-import { matches } from '../shared/match.mjs'
+import { Credit, ProjectImage } from './Photos'
+import { ProjectCost } from './Costs'
+import { matches, recoveryKey } from '../shared/match.mjs'
 import './guides.css'
 
 function projectsForKeys(keys: string[]): Project[] {
-  return projects.filter((p) => p.items.some((i) => keys.includes(i.key)))
+  return projects.filter((p) => p.items.some((i) => keys.includes(recoveryKey(i.key, p.id))))
 }
 
 function projectsForDevice(device: Device): Project[] {
-  const keys = new Set(device.finds.flatMap((f) => f[2]))
-  return projects.filter((p) => p.items.some((i) => keys.has(i.key)))
+  return projectsForKeys(device.finds.flatMap((f) => f[2]))
 }
 
 function deviceSearchText(device: Device, related: Project[]): string {
@@ -72,8 +72,8 @@ export default function Guides({ id }: { id?: string }) {
               </div>
               <p>{device.note}</p>
               <p className="guides-safety-tip">
-                Always unplug the device before opening, avoid mains power supplies and capacitors, and
-                check part condition before collecting.
+                Always unplug the device before opening, avoid mains power supplies and capacitors,
+                and check part condition before collecting.
               </p>
             </section>
             {device.reference && (
@@ -127,11 +127,11 @@ export default function Guides({ id }: { id?: string }) {
                 <div className="guides-project-list">
                   {related.map((p) => (
                     <a className="rowlink guides-project-row" key={p.id} href={'/plan/' + p.id}>
-                      <img src={img(p.id)} alt="" />
+                      <ProjectImage id={p.id} mode="thumb" />
                       <div className="guides-project-info">
                         <span>{p.title}</span>
                         <small>
-                          {p.level} · {p.items.length} parts
+                          {p.level} · {p.items.length} parts · <ProjectCost plan={p} />
                         </small>
                       </div>
                       <ArrowRight size={18} />
@@ -159,10 +159,7 @@ export default function Guides({ id }: { id?: string }) {
       <div className="guides-header">
         <div>
           <h1>Salvage guide</h1>
-          <p>
-            Check what useful parts are inside common spare devices, what to watch out for, and which
-            projects can use them.
-          </p>
+          <p>See which parts you could reuse, how to check them and what you can build.</p>
         </div>
         <div className="guides-search-wrap">
           <div className="guides-search" role="search">
@@ -170,7 +167,7 @@ export default function Guides({ id }: { id?: string }) {
             <input
               type="search"
               aria-label="Search salvageable devices or parts"
-              placeholder="Search devices or parts (e.g. old printer, fan, stepper)"
+              placeholder="Search devices or parts"
               value={q}
               onChange={(e) => setQ(e.target.value)}
             />
@@ -226,8 +223,8 @@ export default function Guides({ id }: { id?: string }) {
         <div className="empty">
           <h2>No matching devices</h2>
           <p>
-            Try searching for a device like &ldquo;old printer&rdquo;, &ldquo;scanner&rdquo;, or a part
-            like &ldquo;fan&rdquo; or &ldquo;servo&rdquo;.
+            Try searching for a device like &ldquo;old printer&rdquo;, &ldquo;scanner&rdquo;, or a
+            part like &ldquo;fan&rdquo; or &ldquo;servo&rdquo;.
           </p>
           <button type="button" className="outline" onClick={() => setQ('')}>
             Reset search

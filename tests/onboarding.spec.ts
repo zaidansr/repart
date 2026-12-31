@@ -58,7 +58,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     await expect(dialog.getByRole('heading', { name: 'Plan your first build' })).toBeVisible()
     await dialog.getByRole('button', { name: /Open robotic arm plan/i }).click()
     await expect(dialog).toBeHidden()
-    await expect(page).toHaveURL(/#\/plan\/arm$/)
+    await expect(page).toHaveURL(/\/plan\/arm$/)
     await expect(page.getByRole('heading', { name: 'Robotic arm' })).toBeVisible()
 
     // Role 2: Give spare hardware -> Post spare hardware
@@ -67,7 +67,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     await expect(dialog.getByRole('heading', { name: 'Give spare hardware locally' })).toBeVisible()
     await dialog.getByRole('button', { name: /Post spare hardware/i }).click()
     await expect(dialog).toBeHidden()
-    await expect(page).toHaveURL(/#\/give$/)
+    await expect(page).toHaveURL(/\/give$/)
     await expect(page.getByRole('heading', { name: 'Give hardware' })).toBeVisible()
 
     // Role 3: Identify parts in a device -> Open Salvage guide
@@ -76,7 +76,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     await expect(dialog.getByRole('heading', { name: 'Find parts inside old gear' })).toBeVisible()
     await dialog.getByRole('button', { name: /Open Salvage guide/i }).click()
     await expect(dialog).toBeHidden()
-    await expect(page).toHaveURL(/#\/guides$/)
+    await expect(page).toHaveURL(/\/guides$/)
     await expect(page.locator('#main')).toBeVisible()
   })
 
@@ -110,7 +110,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     await expect(dialog).toBeHidden()
 
     // Re-open via footer 'Quick tour' from another route
-    await page.goto('./#/guides')
+    await page.goto('./guides')
     await expect(quickTourBtn).toBeVisible()
     await quickTourBtn.click()
     await expect(dialog).toBeVisible()
@@ -131,13 +131,13 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     await createDialog.getByRole('button', { name: /Create parts list/i }).click()
 
     await expect(createDialog).toBeHidden()
-    await expect(page).toHaveURL(/#\/plan\/.+/)
+    await expect(page).toHaveURL(/\/plan\/.+/)
     await expect(page.getByRole('heading', { name: projectName })).toBeVisible()
   })
 
   test('support ticket form validates and submits to local worker', async ({ page }) => {
     const runId = uniqueId()
-    await page.goto('./#/support')
+    await page.goto('./support')
     await expect(page.getByRole('heading', { name: 'Support' })).toBeVisible()
 
     const submitBtn = page.getByRole('button', { name: /Send support message/i })
@@ -172,7 +172,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     const originalGuestKey = await page.evaluate(() => localStorage.getItem('repart-guest-v2') || '')
     expect(originalGuestKey.length).toBeGreaterThan(0)
 
-    await page.goto('./#/delete')
+    await page.goto('./delete')
     await expect(page.getByRole('heading', { name: 'Delete guest data' })).toBeVisible()
 
     const confirmInput = page.getByLabel('Type DELETE to confirm')
@@ -190,7 +190,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
       deleteBtn.click(),
     ])
 
-    await expect(page).toHaveURL(/#\/?$/)
+    await expect(page).toHaveURL(/\/?$/)
     await expect(page.getByRole('heading', { name: 'What do you want to build?' })).toBeVisible()
 
     const newGuestKey = await page.evaluate(() => localStorage.getItem('repart-guest-v2') || '')
@@ -198,7 +198,7 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
     expect(newGuestKey).not.toBe(originalGuestKey)
 
     // Saved projects should be empty for the fresh guest
-    await page.goto('./#/saved')
+    await page.goto('./saved')
     await expect(page.getByRole('heading', { name: 'No saved projects yet' })).toBeVisible()
   })
 
@@ -222,19 +222,19 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
       await dialog.locator('button.onboard-skip').click()
 
       // Trust screens
-      await page.goto('./#/privacy')
+      await page.goto('./privacy')
       await expect(page.getByRole('heading', { name: 'Privacy notice' })).toBeVisible()
       await expectNoOverflow(page, `privacy@${vp.name}`)
 
-      await page.goto('./#/terms')
+      await page.goto('./terms')
       await expect(page.getByRole('heading', { name: /Terms & community rules/i })).toBeVisible()
       await expectNoOverflow(page, `terms@${vp.name}`)
 
-      await page.goto('./#/support')
+      await page.goto('./support')
       await expect(page.getByRole('heading', { name: 'Support' })).toBeVisible()
       await expectNoOverflow(page, `support@${vp.name}`)
 
-      await page.goto('./#/delete')
+      await page.goto('./delete')
       await expect(page.getByRole('heading', { name: 'Delete guest data' })).toBeVisible()
       await expectNoOverflow(page, `delete@${vp.name}`)
     })
@@ -252,19 +252,19 @@ test.describe('Onboarding, Quick tour, Trust, Support, and Guest deletion', () =
       await openWelcomeModal(page)
       await expectNoSeriousOrCriticalA11y(page, `onboarding@${vp.name}`)
 
-      await page.goto('./#/privacy')
+      await page.goto('./privacy')
       await expect(page.getByRole('heading', { name: 'Privacy notice' })).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `privacy@${vp.name}`)
 
-      await page.goto('./#/terms')
+      await page.goto('./terms')
       await expect(page.getByRole('heading', { name: /Terms & community rules/i })).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `terms@${vp.name}`)
 
-      await page.goto('./#/support')
+      await page.goto('./support')
       await expect(page.getByRole('heading', { name: 'Support' })).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `support@${vp.name}`)
 
-      await page.goto('./#/delete')
+      await page.goto('./delete')
       await expect(page.getByRole('heading', { name: 'Delete guest data' })).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `delete@${vp.name}`)
     })

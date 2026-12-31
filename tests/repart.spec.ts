@@ -1,6 +1,9 @@
 import { test, expect, type Page } from '@playwright/test'
 import sharp from 'sharp'
 
+// Verify the Singapore storefronts and the original area picker deterministically.
+test.use({ timezoneId: 'Asia/Singapore' })
+
 const uniqueId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
 
 async function createJpegFixture(): Promise<Buffer> {
@@ -22,7 +25,7 @@ async function closeListingFromPage(page: Page) {
   await closeBtn.click()
   await expect(page.getByRole('heading', { name: 'Close this listing?' })).toBeVisible()
   await page.getByRole('button', { name: 'Pickup completed' }).click()
-  await expect(page).toHaveURL(/#\/inbox$/)
+  await expect(page).toHaveURL(/\/inbox$/)
 }
 
 test.describe('RePart local UI flows', () => {
@@ -82,11 +85,11 @@ test.describe('RePart local UI flows', () => {
 
       const viewLink = planner.getByRole('link', { name: /View wishlist/i })
       const href = await viewLink.getAttribute('href')
-      expect(href).toMatch(/^#\/listing\//)
-      const listingHash = href!
+      expect(href).toMatch(/^\/listing\//)
+      const listingPath = href!
 
       await viewLink.click()
-      await expect(planner).toHaveURL(new RegExp(listingHash.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+      await expect(planner).toHaveURL(new RegExp(listingPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
       for (const name of ownedNames) {
         await expect(planner.locator('.listing-side')).not.toContainText(name)
       }
@@ -95,7 +98,7 @@ test.describe('RePart local UI flows', () => {
       }
 
       // Separate guest offers a missing part
-      await helper.goto(`./${listingHash}`)
+      await helper.goto(listingPath)
       await expect(helper.getByRole('heading', { name: 'Robotic arm' })).toBeVisible()
       for (const name of ownedNames) {
         await expect(helper.locator('.listing-side')).not.toContainText(name)
@@ -109,11 +112,11 @@ test.describe('RePart local UI flows', () => {
       await helper.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await helper.getByRole('button', { name: 'Offer selected parts' }).click()
 
-      await expect(helper).toHaveURL(/#\/inbox\/.+/)
+      await expect(helper).toHaveURL(/\/inbox\/.+/)
       await expect(helper.getByRole('log', { name: 'Messages' })).toContainText(offerMsg)
 
       // Planner receives message in inbox, replies, and closes listing
-      await planner.goto('./#/inbox')
+      await planner.goto('./inbox')
       const threadLink = planner.locator('.thread-row', { hasText: offerMsg }).first()
       await expect(threadLink).toBeVisible()
       await threadLink.click()
@@ -131,7 +134,7 @@ test.describe('RePart local UI flows', () => {
 
       // Planner closes listing
       await closeListingFromPage(planner)
-      await planner.goto(`./${listingHash}`)
+      await planner.goto(listingPath)
       await expect(planner.getByText('This listing has closed.')).toBeVisible()
     } finally {
       await plannerCtx.close()
@@ -155,7 +158,7 @@ test.describe('RePart local UI flows', () => {
     const guest2 = await guest2Ctx.newPage()
 
     try {
-      await donor.goto('./#/give')
+      await donor.goto('./give')
       await expect(donor.getByRole('heading', { name: 'Give hardware' })).toBeVisible()
 
       await donor.getByLabel('What are you giving away?').fill(offerTitle)
@@ -174,35 +177,35 @@ test.describe('RePart local UI flows', () => {
 
       await donor.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await donor.getByRole('button', { name: 'Post free offer' }).click()
-      await expect(donor).toHaveURL(/#\/listing\/.+/)
+      await expect(donor).toHaveURL(/\/listing\/.+/)
       await expect(donor.getByRole('heading', { name: offerTitle })).toBeVisible()
       await expect(donor.getByAltText(offerTitle)).toBeVisible()
 
-      const listingHash = new URL(donor.url()).hash
-      expect(listingHash).toMatch(/^#\/listing\//)
+      const listingPath = new URL(donor.url()).pathname
+      expect(listingPath).toMatch(/^\/listing\//)
 
       // Guest 1 sends message
-      await guest1.goto(`./${listingHash}`)
+      await guest1.goto(listingPath)
       await expect(guest1.getByRole('heading', { name: offerTitle })).toBeVisible()
       const msg1 = `Guest 1 can collect today (${runId})`
       await guest1.getByLabel('Private message').fill(msg1)
       await guest1.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await guest1.getByRole('button', { name: 'Send message' }).click()
-      await expect(guest1).toHaveURL(/#\/inbox\/.+/)
+      await expect(guest1).toHaveURL(/\/inbox\/.+/)
       await expect(guest1.getByRole('log', { name: 'Messages' })).toContainText(msg1)
 
       // Guest 2 sends message
-      await guest2.goto(`./${listingHash}`)
+      await guest2.goto(listingPath)
       await expect(guest2.getByRole('heading', { name: offerTitle })).toBeVisible()
       const msg2 = `Guest 2 interested as backup (${runId})`
       await guest2.getByLabel('Private message').fill(msg2)
       await guest2.getByRole('checkbox', { name: /I agree to FindHardware/ }).check()
       await guest2.getByRole('button', { name: 'Send message' }).click()
-      await expect(guest2).toHaveURL(/#\/inbox\/.+/)
+      await expect(guest2).toHaveURL(/\/inbox\/.+/)
       await expect(guest2.getByRole('log', { name: 'Messages' })).toContainText(msg2)
 
       // Donor reserves for Guest 1
-      await donor.goto('./#/inbox')
+      await donor.goto('./inbox')
       const guest1Thread = donor.locator('.thread-row', { hasText: msg1 }).first()
       await expect(guest1Thread).toBeVisible()
       await guest1Thread.click()
@@ -218,12 +221,12 @@ test.describe('RePart local UI flows', () => {
       // Guest 2 sees reserved in another conversation and reserved on listing
       await guest2.reload()
       await expect(guest2.getByText('Reserved in another conversation')).toBeVisible()
-      await guest2.goto(`./${listingHash}`)
+      await guest2.goto(listingPath)
       await expect(guest2.getByText('This item is reserved for pickup.')).toBeVisible()
 
       // Donor closes listing
       await closeListingFromPage(donor)
-      await donor.goto(`./${listingHash}`)
+      await donor.goto(listingPath)
       await expect(donor.getByText('This listing has closed.')).toBeVisible()
     } finally {
       await donorCtx.close()

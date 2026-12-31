@@ -1,4 +1,5 @@
-import { areas, conditions, categories, contactInfo, projectIds, maxLines } from '../shared/rules.mjs'
+import { areas, conditions, categories, contactInfo, isLocality, projectIds, maxLines } from '../shared/rules.mjs'
+import { isCountry } from '../shared/regions.mjs'
 export class Problem extends Error {
   constructor(status, message) {
     super(message)
@@ -172,6 +173,11 @@ export function support(input) {
 }
 export function listing(input) {
   const kind = choose(input.kind, ['offer', 'wish'])
+  // Pre-global clients only posted from Singapore. Preserve their area allowlist.
+  const country = input.country === undefined ? 'SG' : input.country
+  insist(isCountry(country), 400, 'Choose a pickup country or region.')
+  const area = country === 'SG' ? choose(input.area, areas) : clean(input.area, 64)
+  insist(country === 'SG' || isLocality(area), 400, 'Use a town or city only, without a street address or postcode.')
   const parts = []
   if (kind === 'wish') {
     insist(
@@ -198,7 +204,8 @@ export function listing(input) {
   return {
     kind,
     title: clean(input.title, 80, 2),
-    area: choose(input.area, areas),
+    country,
+    area,
     description: clean(input.description, 600, 0),
     template: kind === 'wish' && input.template ? choose(input.template, projectIds) : null,
     parts,

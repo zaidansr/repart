@@ -368,8 +368,7 @@ export default function Forum({ id, user }: { id?: string; user: User | null }) 
         <div>
           <h1>Maker forum</h1>
           <p>
-            Ask hardware doubts, troubleshoot wiring &amp; code, and swap salvage tips with students
-            and builders in Singapore.
+            Ask about wiring or code, get help with a build, and share what you’ve salvaged.
           </p>
         </div>
         <button type="button" className="primary" onClick={() => setComposing(true)}>
@@ -392,7 +391,7 @@ export default function Forum({ id, user }: { id?: string; user: User | null }) 
             aria-label="Search forum threads"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search servo jitter, ESP32, Sim Lim Tower, KiCad…"
+            placeholder="Search the forum"
           />
         </label>
         <div className="tut-tabs" role="group" aria-label="Filter forum by category">
@@ -419,7 +418,7 @@ export default function Forum({ id, user }: { id?: string; user: User | null }) 
               type="button"
               className="forum-vote"
               aria-pressed={t.voted}
-              aria-label={`Upvote ${t.title}`}
+              aria-label={`Upvote ${t.title}, ${t.votes} votes`}
               onClick={() => toggleVote(t.id)}
             >
               <ChevronUp size={16} />
@@ -577,7 +576,7 @@ function ThreadView({
             type="button"
             className="forum-vote"
             aria-pressed={thread.voted}
-            aria-label="Upvote thread"
+            aria-label={`Upvote thread, ${thread.votes} votes`}
             onClick={onVote}
           >
             <ChevronUp size={16} />

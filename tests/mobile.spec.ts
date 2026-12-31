@@ -1,6 +1,9 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
+// Verify the Singapore storefronts and the original area picker deterministically.
+test.use({ timezoneId: 'Asia/Singapore' })
+
 const VIEWPORTS = [
   { name: 'phone-320', width: 320, height: 640 },
   { name: 'phone-375', width: 375, height: 667 },
@@ -30,7 +33,7 @@ async function openFirstPlanner(page: Page) {
   const firstProject = page.locator('.grid .card a').first()
   await expect(firstProject).toBeVisible()
   await firstProject.click()
-  await expect(page).toHaveURL(/#\/plan\//)
+  await expect(page).toHaveURL(/\/plan\//)
   await expect(page.getByRole('heading', { name: 'Parts list' })).toBeVisible()
 }
 
@@ -98,22 +101,22 @@ test.describe('Responsive layout, shopping links, filters, saved projects, and a
       }
 
       // Inbox
-      await page.goto('./#/inbox')
+      await page.goto('./inbox')
       await expect(page.locator('#main')).toBeVisible()
       await expectNoOverflow(page, `inbox@${vp.name}`)
 
       // Guides
-      await page.goto('./#/guides')
+      await page.goto('./guides')
       await expect(page.locator('#main')).toBeVisible()
       await expectNoOverflow(page, `guides@${vp.name}`)
 
       // Exchange
-      await page.goto('./#/exchange')
+      await page.goto('./exchange')
       await expect(page.getByRole('heading', { name: 'Community exchange' })).toBeVisible()
       await expectNoOverflow(page, `exchange@${vp.name}`)
 
       // Give
-      await page.goto('./#/give')
+      await page.goto('./give')
       await expect(page.getByRole('heading', { name: 'Give hardware' })).toBeVisible()
       await expectNoOverflow(page, `give@${vp.name}`)
     })
@@ -142,11 +145,11 @@ test.describe('Responsive layout, shopping links, filters, saved projects, and a
     await dialog.getByLabel('Six parts or fewer').check()
     await dialog.getByRole('button', { name: /Show \d+ projects/i }).click()
     await expect(dialog).toBeHidden()
-    await expect(page.getByRole('button', { name: /Filters \(3\)/i })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Filters & budget \(3\)/i })).toBeVisible()
     await expectNoOverflow(page, 'home-filtered@375')
 
     // Clear filters
-    await page.getByRole('button', { name: /Filters \(3\)/i }).click()
+    await page.getByRole('button', { name: /Filters & budget \(3\)/i }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Clear filters' }).click()
     await page
       .getByRole('dialog')
@@ -162,7 +165,7 @@ test.describe('Responsive layout, shopping links, filters, saved projects, and a
       .click()
 
     await page.getByRole('link', { name: 'Saved projects' }).click()
-    await expect(page).toHaveURL(/#\/saved/)
+    await expect(page).toHaveURL(/\/saved/)
     await expect(page.getByRole('heading', { name: 'Saved projects' })).toBeVisible()
     await expect(page.locator('.grid .card h3', { hasText: projectTitle })).toBeVisible()
     await expectNoOverflow(page, 'saved@375')
@@ -185,23 +188,23 @@ test.describe('Responsive layout, shopping links, filters, saved projects, and a
       await expandFirstSourcePanel(page)
       await expectNoSeriousOrCriticalA11y(page, `expanded-source-panel@${vp.name}`)
 
-      await page.goto('./#/saved')
+      await page.goto('./saved')
       await expect(page.getByRole('heading', { name: 'Saved projects', exact: true })).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `saved@${vp.name}`)
 
-      await page.goto('./#/inbox')
+      await page.goto('./inbox')
       await expect(page.locator('#main')).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `inbox@${vp.name}`)
 
-      await page.goto('./#/guides')
+      await page.goto('./guides')
       await expect(page.locator('#main')).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `guides@${vp.name}`)
 
-      await page.goto('./#/exchange')
+      await page.goto('./exchange')
       await expect(page.getByRole('heading', { name: 'Community exchange' })).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `exchange@${vp.name}`)
 
-      await page.goto('./#/give')
+      await page.goto('./give')
       await expect(page.getByRole('heading', { name: 'Give hardware' })).toBeVisible()
       await expectNoSeriousOrCriticalA11y(page, `give@${vp.name}`)
     })

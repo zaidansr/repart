@@ -1,8 +1,10 @@
 {
-  "author": "Qlocktwo",
-  "source": "https://commons.wikimedia.org/wiki/File:Qlocktwo_Touch_mit_rotem_Frontcover.JPG",
-  "license": "CC BY-SA 3.0",
-  "link": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origin": "https://raw.githubusercontent.com/schaererurs/ESP-WordClock/b05790f2b697d31c67d2e151355bda0497422662/docs/images/wordclock.jpg",
+  "author": "schaererurs",
+  "source": "https://github.com/schaererurs/ESP-WordClock",
+  "license": "MIT License",
+  "link": "https://github.com/schaererurs/ESP-WordClock/blob/b05790f2b697d31c67d2e151355bda0497422662/LICENSE",
   "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
-  "webpSha256": "fbe4fd54ae06268fea75a7bb4bcc8ebfc36f3025ae49eb246b8a7dd265105f75"
+  "originalSha256": "1b89aa6448898f90f6c7d57e2c852f59808d2fc2c5cb19d268447e2838bb7215",
+  "webpSha256": "55d772518dc2b967653e9946c12b8a81f4dc1dd9d4912ab477f7d8a238990ede"
 }

@@ -9,7 +9,7 @@
   overflow-wrap: anywhere;
 }
 .build-guide :is(h2, h3) {
-  color: #0c4a6e;
+  color: var(--heading);
 }
 .build-guide :is(ul, ol) {
   margin: 14px 0 0;
@@ -24,7 +24,7 @@
 .build-guide code {
   font-size: 0.92em;
   background: var(--pale);
-  color: #0c4a6e;
+  color: var(--heading);
   padding-inline: 3px;
   border-radius: 4px;
 }
@@ -35,7 +35,7 @@
 }
 .build-supplies > div,
 .build-safety {
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: clamp(16px, 2.4vw, 28px);
@@ -62,13 +62,13 @@
   height: 32px;
   border-radius: 50%;
   color: white;
-  background: var(--dark);
+  background: var(--button-hover);
   font-weight: 700;
 }
 .build-safety {
   background: var(--pale);
   border-left: 4px solid var(--green);
-  color: #0c4a6e;
+  color: var(--heading);
 }
 .build-safety h3 {
   display: flex;
@@ -76,7 +76,7 @@
   gap: 9px;
 }
 .build-safety svg {
-  color: #a35408;
+  color: var(--amber-ink);
 }
 @media (max-width: 820px) {
   .build-supplies {
@@ -116,7 +116,7 @@
   gap: 12px;
   padding: 14px 16px;
   background: var(--pale);
-  border: 1px solid #bfe6d5;
+  border: 1px solid var(--reuse-line);
   border-radius: 12px;
   margin: 14px 0;
 }
@@ -133,7 +133,7 @@
 .planner-complete p {
   margin: 3px 0 0;
   font-size: 0.9rem;
-  color: #275146;
+  color: var(--reuse-ink);
 }
 .planner-undo {
   display: flex;
@@ -180,14 +180,14 @@
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 650;
-  background: #e6f2ed;
+  background: var(--reuse-wash);
   color: var(--dark);
   margin-left: 6px;
   vertical-align: middle;
 }
 .planner-badge.partial {
-  background: #fef3db;
-  color: #7a4b00;
+  background: var(--amber-wash);
+  color: var(--amber-ink);
 }
 .planner-badge.done {
   background: var(--pale);
@@ -208,9 +208,9 @@
 .planner-stepper {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #aabbb4;
+  border: 1px solid var(--control);
   border-radius: 9px;
-  background: #fff;
+  background: var(--paper);
   overflow: hidden;
 }
 .planner-stepper button {
@@ -224,13 +224,13 @@
   flex-shrink: 0;
 }
 .planner-stepper button:hover:not(:disabled) {
-  background: #f1f6f4;
+  background: var(--soft-fill);
   color: var(--green);
 }
 .planner-stepper input {
   width: 54px;
   border: 0;
-  border-inline: 1px solid #dce5e1;
+  border-inline: 1px solid var(--line);
   border-radius: 0;
   padding: 8px 4px;
   text-align: center;
@@ -243,11 +243,11 @@
 }
 .planner-remove {
   margin-left: auto;
-  color: #8e3427;
+  color: var(--danger-ink);
 }
 .planner-remove:hover {
-  background: #fff0ee;
-  color: #7a2418;
+  background: var(--danger-wash);
+  color: var(--danger-ink);
 }
 .planner-add-wrap {
   margin-block: 22px;
@@ -287,10 +287,10 @@
 }
 .planner-reset-btn:hover {
   color: var(--ink);
-  background: #f1f6f4;
+  background: var(--soft-fill);
 }
 .planner-preview {
-  background: #f4f8f6;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 14px 16px;
@@ -318,7 +318,7 @@
   gap: 12px;
   font-size: 0.93rem;
   padding: 4px 0;
-  border-bottom: 1px solid #e1eae6;
+  border-bottom: 1px solid var(--line);
 }
 .planner-preview-row:last-child {
   border-bottom: 0;
@@ -329,9 +329,9 @@
   color: var(--muted);
 }
 .planner-stale {
-  background: #fff8eb;
-  border: 1px solid #edd3a1;
-  color: #744900;
+  background: var(--amber-wash);
+  border: 1px solid var(--amber-line);
+  color: var(--amber-ink);
   padding: 10px 13px;
   border-radius: 10px;
   font-size: 0.88rem;

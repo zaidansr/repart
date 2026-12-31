@@ -1,9 +1,10 @@
 {
-  "origin": "https://live.staticflickr.com/65535/51994026883_99ee05e7eb_b.jpg",
-  "author": "pockethifi",
-  "source": "https://www.flickr.com/photos/31667440@N04/51994026883",
-  "license": "CC BY 2.0",
-  "link": "https://creativecommons.org/licenses/by/2.0/",
+  "origin": "https://cdn-learn.adafruit.com/assets/assets/000/135/812/original/3d_printing_hero-pineapple.jpg?1742310488",
+  "author": "Ruiz Brothers",
+  "source": "https://learn.adafruit.com/assets/135812",
+  "license": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
   "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
-  "webpSha256": "a81005d65d44b8fa4996e9456c498b2e2bd0325d89e986df056250afbb07e0cd"
+  "originalSha256": "0286d6be6c0f5a03faf1eecec2d3e5dde012890161439a0c75e1194d538224a0",
+  "webpSha256": "a1baaf73195f0508fd2f5fb2294ce794ce438c8d92bb011661e8aa07bc4039b5"
 }

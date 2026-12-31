@@ -1,23 +1,24 @@
-# FindHardware Singapore Launch Checklist
+# FindHardware launch checklist
 
-This checklist covers every step to complete before inviting real visitors in Singapore to use FindHardware at [https://findhardware.xyz/](https://findhardware.xyz/). Native app store preparation lives in [MOBILE.md](MOBILE.md).
+## 1. Try a local exchange
 
-## 1. Singapore Web Pilot vs Broader Launch
+[FindHardware](https://findhardware.xyz/) supports worldwide planning and local pickups. Start with a few builders and donors who can meet in the same area. Invite a club, class or repair group to try the planner even if the area has no listings yet.
 
-Start with a small Singapore web pilot before opening to wider sharing.
-
-- **Web pilot** — Invite 5 to 15 known builders, donors, and students in Singapore. Seed the exchange with real opt-in spare parts first. Check the moderation and support queue daily. Fix friction and broken flows before posting publicly.
-- **Broader launch** — Share in wider Singapore maker, polytechnic, and university channels only after the pilot meets every go/no-go criterion in Section 9. Keep the same moderation cadence and 30-day listing hygiene.
+- [ ] Pick a project, set a budget and confirm the cost falls when you mark a part you own.
+- [ ] Check the detected country. Use the globe to try another country and verify the currency and shop links. Return to Automatic.
+- [ ] Use a phone in dark mode to open an unpictured project and check its photo invitation.
+- [ ] Test the local exchange and the Worldwide filter. Confirm that only the selected pickup area appears publicly.
+- [ ] Check moderation and support daily while inviting more groups.
 
 ## 2. Owner Dry Runs on Production
 
 Run every flow yourself on [https://findhardware.xyz/](https://findhardware.xyz/) before inviting anyone else.
 
-- [ ] Open [https://findhardware.xyz/#/welcome](https://findhardware.xyz/#/welcome) in a fresh private window and confirm the onboarding flow loads cleanly.
-- [ ] Open and read [https://findhardware.xyz/#/privacy](https://findhardware.xyz/#/privacy), [https://findhardware.xyz/#/terms](https://findhardware.xyz/#/terms), [https://findhardware.xyz/#/support](https://findhardware.xyz/#/support), and [https://findhardware.xyz/#/delete](https://findhardware.xyz/#/delete) to verify every route renders and matches current behavior.
-- [ ] Publish one real test offer via **Give hardware** (`#/give`) with a photo (JPG, PNG, or WebP under 15 MB) and verify the image renders after upload.
-- [ ] Try submitting a listing or message containing a Singapore phone number, email address, unit number, or URL and confirm the server rejects it.
-- [ ] Open a second browser or private window, message your test listing, and confirm the thread appears in **Inbox** (`#/inbox`) on both sides.
+- [ ] Open [https://findhardware.xyz/welcome](https://findhardware.xyz/welcome) in a fresh private window and confirm the onboarding flow loads cleanly.
+- [ ] Open and read [https://findhardware.xyz/privacy](https://findhardware.xyz/privacy), [https://findhardware.xyz/terms](https://findhardware.xyz/terms), [https://findhardware.xyz/support](https://findhardware.xyz/support), and [https://findhardware.xyz/delete](https://findhardware.xyz/delete) to verify every route renders and matches current behavior.
+- [ ] Publish one real test offer via **Give hardware** (`/give`) with a photo (JPG, PNG, or WebP under 15 MB) and verify the image renders after upload.
+- [ ] Try submitting a listing or message containing a phone number, email address, unit number, or URL and confirm the server rejects it.
+- [ ] Open a second browser or private window, message your test listing, and confirm the thread appears in **Inbox** (`/inbox`) on both sides.
 - [ ] In **Inbox**, open **Guest access**, download the private key (`repart-private-key-*.txt`), restore it in a clean private window, and confirm your posts and messages reload.
 - [ ] Test **Reserve** and **Close** on your test listing, then test **Report** and **Block** from the second window.
 - [ ] Verify the report appears in your operator CLI, resolve it, and delete or close any throwaway test posts before onboarding visitors.
@@ -26,18 +27,18 @@ Run every flow yourself on [https://findhardware.xyz/](https://findhardware.xyz/
 
 Confirm these technical boundaries before sharing the link.
 
-- **HTTPS and CORS** — The production site is served over HTTPS on `https://findhardware.xyz/` and calls `https://repart-board.osmo-acks.workers.dev/v2`. Production CORS allows only `https://findhardware.xyz`. Local dev ports work only when `LOCAL_ONLY=true`.
+- **HTTPS and CORS** — The production site is served over HTTPS on `https://findhardware.xyz/` and calls `https://repart-board.osmo-acks.workers.dev/v2`. The API allows the production domains, legacy GitHub Pages origin and native app origins. Local dev ports work only when `LOCAL_ONLY=true`.
 - **Health check** — Confirm `https://repart-board.osmo-acks.workers.dev/v2/health` returns `{"version":2}` before onboarding.
 - **Payload and photo limits** — The `/v2` endpoint caps JSON bodies at 360 KB. Client-side photo processing re-encodes uploads to baseline JPEG (max 1200 px, up to 340 KB base64) and strips EXIF, ICC profiles, thumbnails, and comments.
 - **Production rate limits** — The Worker enforces 100 write requests per minute per network, 35 per minute per guest key, 25 new listings per hour per network, and 10 reports per hour per guest key. Shared school Wi-Fi networks share the per-network bucket, so avoid asking an entire classroom to post at the exact same minute.
-- **Browser-local limits** — The 64-character hex guest key is stored in `localStorage` (`repart-guest-v2`). Drafts, saved project plans, and manual price comparisons stay in `localStorage` (`repart-library-*`) and do not sync across devices. Clearing browser site data without a downloaded key backup permanently loses access to posts and inbox threads.
-- **Static indexed leads** — The curated Carousell snapshot in `src/listings.json` displays only until 20 Jan 2027. Plan to remove or refresh it before that date rather than leaving stale leads.
+- **Guest access** uses a private browser key. Guests can back up inbox access. Their saved projects and prices remain on the device. Signed-in account libraries sync.
+- **Static indexed leads** — The Singapore Carousell snapshot in `src/listings.json` displays only until 20 Jan 2027. Plan to remove or refresh it before that date rather than leaving stale leads.
 
 ## 4. Data Handling
 
 Keep data collection minimal and transparent.
 
-- No accounts, passwords, or email logins exist. The browser generates a 64-character hex guest key that the server hashes with SHA-256.
+- Accounts are optional. Guests can use the exchange without a password. The browser generates a 64-character hex guest key that the server hashes with SHA-256.
 - Active listings expire after 30 days. Closed listings are purged after 7 days, reports after 30 days, and completed handoff records after 90 days.
 - Network rate limiting uses a daily salted SHA-256 hash of the request IP rather than storing raw IP addresses.
 - Server-side validation blocks phone numbers, email addresses, unit numbers, and URLs in listings and messages.
@@ -74,7 +75,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/moderate.ps1 resol
 An empty board stalls first-time visitors, while fake listings destroy trust.
 
 - Seed the exchange with 5 to 8 real, genuinely available spare parts from your own bench and from 2 or 3 friends or club members who explicitly opt in.
-- Spread the initial supply across common maker categories (boards, motors, sensors, cables, tools) and at least 2 or 3 Singapore MRT areas.
+- Spread the initial supply across common maker categories (boards, motors, sensors, cables, tools) and at least two or three nearby pickup areas.
 - Label every item honestly (`Working`, `Partly working`, `Untested`, or `For parts`) and upload a real photo.
 - Respond promptly to pilot messages and mark items **Reserved** or **Closed** as soon as they are claimed.
 
@@ -82,15 +83,15 @@ An empty board stalls first-time visitors, while fake listings destroy trust.
 
 FindHardware is used by students and young makers, so keep physical and digital safety explicit.
 
-- Arrange all pickups in public or supervised campus spaces such as a school robotics club, makerspace, library foyer, or MRT station concourse.
+- Arrange all pickups in public or supervised campus spaces such as a school robotics club, makerspace, library foyer, or transit station concourse.
 - Keep all coordination inside FindHardware Inbox. Never ask for or share phone numbers, home addresses, unit numbers, or social handles.
 - Remind builders that **Salvage guide** entries are advisory only. Students should never open mains-powered appliances, damaged lithium batteries, or high-voltage capacitors without trained adult supervision.
 - Point new visitors to the **Report** and **Block** controls on every listing and thread.
 
 ## 8. No Personal Data Scraping
 
-- Never scrape Carousell, Facebook Marketplace, Shopee SG, Amazon.sg, Telegram groups, or school directories to populate listings or contact people.
-- Outbound shop links in the **Planner** remain plain search URLs only, and unit prices are entered manually by the user.
+- Never scrape Carousell, Facebook Marketplace, Shopee, Amazon, Telegram groups, or school directories to populate listings or contact people.
+- The **Planner** shows regional marketplace searches and links to selected price references. Confirm that manual quotes replace estimates and remain out of public wishlists.
 - Every listing on the Exchange must be posted voluntarily by the person giving or requesting the hardware.
 
 ## 9. Repeatable Manual Measurement and Go/No-Go Criteria
@@ -99,7 +100,7 @@ Avoid invasive tracking and never fabricate or cite unverified user numbers. Kee
 
 | Metric | How to check manually | Pilot target |
 | --- | --- | --- |
-| Live opt-in offers | Count active non-owner offers on `#/exchange` | At least 5 real offers |
+| Live opt-in offers | Count active non-owner offers on `/exchange` | At least 5 real offers |
 | Successful conversations | Ask pilot participants if messages delivered and loaded cleanly | Zero lost threads |
 | Completed handoffs | Confirm real part pickups with pilot participants | At least 2 completed handoffs |
 | Moderation turnaround | Check `tools/moderate.ps1 list` and `support` daily | Under 24 hours |
@@ -126,7 +127,7 @@ Give each of your first 5 real testers a clear, lightweight job so every core pa
 2. **Donor 2 (hobbyist with a whole device)** — Post 1 untested or for-parts device, test reserving it, and close the listing after handoff.
 3. **Builder 1 (student starting a project)** — Pick a starter project in **Planner**, check matching Exchange offers and shop search links, and message a donor.
 4. **Builder 2 (custom project maker)** — Create a custom parts list, post 1 part request (wishlist) on Exchange, and test the **Salvage guide**.
-5. **Mobile and key-backup tester** — Run the site on a phone browser, back up the guest key via **Inbox → Guest access**, restore it in a second browser, and test `#/support` plus `#/privacy`.
+5. **Mobile and key-backup tester** — Run the site on a phone browser, back up the guest key via **Inbox → Guest access**, restore it in a second browser, and test `/support` plus `/privacy`.
 
 ## 11. Pasteable Invitations
 
@@ -134,8 +135,8 @@ Replace the bracketed area or part details before sending.
 
 ### Builder Invitation
 
-> Hey, I am running a small Singapore web pilot for FindHardware, a free local hardware exchange and project parts planner at https://findhardware.xyz/#/welcome. No account is needed, and your browser creates a private guest key you can back up from Inbox. If you are building something right now, could you try picking a project in Planner, checking the free local offers, and messaging a donor if a part fits your build? Keep all coordination inside FindHardware Inbox and arrange pickups at a public MRT station or campus makerspace. Let me know anything that feels confusing or broken.
+> Building something on a small budget? Try a project at https://findhardware.xyz/welcome. Mark the parts you have, check what you could reuse and share a wishlist for the rest. I’d love to hear which parts are hard to find locally.
 
 ### Donor Invitation
 
-> Hey, I am running a small Singapore web pilot for FindHardware, a free local hardware exchange for students and makers at https://findhardware.xyz/#/welcome. No account is needed, and you can back up your private guest key from Inbox. If you have 1 or 2 real spare boards, sensors, motors, or old devices you are happy to give away, could you post them under Give hardware with a photo and your nearest MRT area? Please keep all chat inside FindHardware Inbox (no phone numbers or links) and meet in a public or campus spot. Let me know if anything feels clunky.
+> Have a spare board, sensor or old device someone could use? Offer it for free at https://findhardware.xyz/give. Include a photo and a general pickup area. Arrange a public handoff through the FindHardware inbox.

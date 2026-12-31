@@ -20,6 +20,8 @@ test('validatedLink accepts valid HTTPS Carousell, Facebook, Shopee SG, and Amaz
     'https://www.facebook.com/marketplace/item/123456789012345/',
     'https://m.facebook.com/share/1AbCdEfGh/',
     'https://shopee.sg/ESP32-DevKit-V1-i.123456.789012345',
+    'https://shopee.com.my/ESP32-i.123.456',
+    'https://www.amazon.com/dp/B08N5WRWNW',
     'https://www.shopee.sg/product/123456/789012345',
     'https://s.shopee.sg/9f1Ab2Cd3E',
     'https://shp.ee/abcd1234',
@@ -34,7 +36,7 @@ test('validatedLink accepts valid HTTPS Carousell, Facebook, Shopee SG, and Amaz
   }
 })
 
-test('validatedLink rejects non-HTTPS, non-SG, search/homepages, credentials, ports, and invalid URLs', () => {
+test('validatedLink rejects non-HTTPS, unrecognized stores, search/homepages, credentials, ports, and invalid URLs', () => {
   const invalid = [
     '',
     'not-a-url',
@@ -45,11 +47,11 @@ test('validatedLink rejects non-HTTPS, non-SG, search/homepages, credentials, po
     'https://shopee.sg/',
     'https://shopee.sg/search?keyword=esp32',
     'https://shopee.sg/shop/123456',
-    'https://shopee.com.my/ESP32-i.123.456',
+    'https://shopee.com.my/search?keyword=ESP32',
     'https://s.shopee.sg/',
     'https://www.amazon.sg/',
     'https://www.amazon.sg/s?k=esp32',
-    'https://www.amazon.com/dp/B08N5WRWNW',
+    'https://www.amazon.com.example.com/dp/B08N5WRWNW',
     'https://www.amazon.sg/dp/SHORT',
     'https://amzn.asia/d/',
     'https://evil.example/shopee.sg/ESP32-i.123.456',

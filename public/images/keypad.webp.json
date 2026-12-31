@@ -1,9 +1,10 @@
 {
-  "origin": "https://cdn-learn.adafruit.com/assets/assets/000/103/261/original/adafruit_products_MacroPad_top_angle.jpg",
-  "author": "Adafruit Industries / Kattni Rembor",
-  "source": "https://learn.adafruit.com/assets/103261",
-  "license": "CC BY-SA 3.0",
-  "link": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "origin": "https://raw.githubusercontent.com/ml8/3x3/040d3bbd0b865077e494ea5d36328bdc007d30b1/ml8_9.jpg",
+  "author": "Marion Lang",
+  "source": "https://github.com/ml8/3x3",
+  "license": "MIT License",
+  "link": "https://github.com/ml8/3x3/blob/040d3bbd0b865077e494ea5d36328bdc007d30b1/LICENSE",
   "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
-  "webpSha256": "71b075aab33092fa2c2dd24b46a0779bf853efc64aca523b210de867d78769e0"
+  "originalSha256": "29fb595dc9fa124428d93fdb97a0282ce2e53e03f9907e11f77bda033bbfa66c",
+  "webpSha256": "9b1bbffc44092ae67c184690681137be6ff6274bbeaec18e3e9126005014e950"
 }

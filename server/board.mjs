@@ -1,4 +1,5 @@
 import { reasons, lifetime } from '../shared/rules.mjs'
+import { isCountry } from '../shared/regions.mjs'
 import {
   Problem,
   insist,
@@ -523,7 +524,7 @@ export class Exchange {
       reservation: mine ? l.reserved : undefined,
     }
   }
-  read({ action, id, cursor }, me) {
+  read({ action, id, cursor, country }, me) {
     const cutoff = Date.now() - lifetime
     if (action === 'read') {
       const l = this.one('SELECT * FROM listings WHERE id=? AND created>?', String(id), cutoff)
@@ -532,8 +533,10 @@ export class Exchange {
     }
     const before = cursor?.created || Date.now() + 1
     insist(Number.isSafeInteger(before))
+    insist(country === undefined || isCountry(country), 400, 'Choose a supported country or region.')
     const rows = this.all(
       `SELECT * FROM listings WHERE closed IS NULL AND created>? AND (created<? OR (created=? AND id<?))
+    AND (? IS NULL OR COALESCE(json_extract(data, '$.country'), 'SG')=? OR owner=?)
     AND owner NOT IN (SELECT peer FROM blocks WHERE owner=?)
     AND owner NOT IN (SELECT owner FROM blocks WHERE peer=?)
     AND id NOT IN (SELECT target FROM reports WHERE reporter=?)
@@ -542,6 +545,9 @@ export class Exchange {
       before,
       before,
       String(cursor?.id || ''),
+      country ?? null,
+      country ?? null,
+      me,
       me,
       me,
       me,

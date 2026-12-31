@@ -82,7 +82,7 @@ const common: Record<string, string[]> = {
   dc: ['DC gear motor', 'Match the shaft, gearbox and rated voltage.', 'TT gear motor'],
   wheel: ['Drive wheel', 'Match the diameter and shaft to the motors.', 'robot wheel'],
   dual: ['Dual motor driver', 'Check the stall current of the motors.', 'TB6612FNG'],
-  power: ['Power adapter', 'Match the voltage and current to the selected parts.', 'DC power adapter'],
+  power: ['Power adapter', 'Check the build guide first. Match the voltage, polarity and plug. The current rating must cover the full load. Use only intact, labelled adapters.', 'DC power adapter'],
   pack: [
     'Battery holder with switch',
     'Match the motor driver and controller requirements.',
@@ -142,7 +142,7 @@ const common: Record<string, string[]> = {
     'resistor assortment kit',
   ],
   webcam: ['USB webcam', 'UVC-compatible USB camera module.', 'USB webcam'],
-  antenna: ['External Wi-Fi / RF antenna', 'SMA dipole antenna matching your radio band.', 'SMA antenna'],
+  antenna: ['LoRa antenna', 'Match the frequency band and connector to your radio.', 'LoRa antenna'],
 }
 
 export function part(key: string, qty = 1, name = '', spec = '', term = ''): Item {
@@ -167,7 +167,7 @@ const p = part
 
 export const projects: Project[] = [
   // =========================================================================
-  // FEATURED 12 (with real build photography)
+  // FEATURED 12
   // =========================================================================
   project(
     'arm',
@@ -200,6 +200,7 @@ export const projects: Project[] = [
       p('oled'),
       p('wires'),
       p('usb'),
+      p('power'),
       p('case'),
     ],
   ),
@@ -410,6 +411,7 @@ export const projects: Project[] = [
       p('driver', 2),
       p('wheel', 2),
       p('pack'),
+      p('regulator', 1, 'DC step-down regulator', 'Match the input range and current to the controller supply.', '5V buck module'),
       p('mount'),
       p('wires'),
     ],
@@ -474,9 +476,11 @@ export const projects: Project[] = [
     [
       p('esp'),
       p('dc', 4),
-      p('mecanum-wheel', 4, 'Mecanum wheel set', 'Two left-handed and two right-handed roller wheels.', 'mecanum wheels TT'),
+      p('mecanum-wheel', 4, 'Mecanum wheel', 'Two left-handed and two right-handed roller wheels.', 'mecanum wheels TT'),
       p('dual', 2),
       p('pack'),
+      p('regulator', 1, 'DC step-down regulator', 'Match the input range and current to the controller supply.', '5V buck module'),
+      p('base', 1, 'Robot chassis', 'A rigid platform for four motors and the battery pack.', '4WD robot chassis'),
       p('wires'),
       p('mount'),
     ],
@@ -539,7 +543,7 @@ export const projects: Project[] = [
     'Smart AC IR controller',
     2,
     1,
-    'Turn any Singapore split-unit aircon or fan into a Wi-Fi smart device using an ESP32 infrared transmitter.',
+    'Turn a compatible split-unit air conditioner or fan into a Wi-Fi smart device using an ESP32 infrared transmitter.',
     'aircon ac remote infrared smart home esp32',
     [
       p('esp'),
@@ -547,6 +551,7 @@ export const projects: Project[] = [
       p('bme'),
       p('resistors'),
       p('usb'),
+      p('power'),
       p('case'),
     ],
   ),
@@ -598,10 +603,10 @@ export const projects: Project[] = [
   ),
   project(
     'bus-display',
-    'SG bus arrival desk board',
+    'Bus arrival desk board',
     2,
     1,
-    'Show live Singapore bus arrival timings for your nearest bus stop on an e-paper or OLED desk display.',
+    'Show upcoming buses on an e-paper display. The guide uses Singapore’s LTA feed as an example.',
     'singapore lta bus arrival epaper oled esp32 smart home',
     [
       p('esp'),
@@ -624,6 +629,7 @@ export const projects: Project[] = [
       p('driver'),
       p('pulley', 1, 'Bead chain gear', '3D-printed or bought pulley matching your blind chain.', 'roller blind bead pulley'),
       p('power'),
+      p('regulator', 1, 'DC step-down regulator', 'Match the input range and current to the controller supply.', '5V buck module'),
       p('mount'),
     ],
   ),
@@ -640,6 +646,7 @@ export const projects: Project[] = [
     'midi daw music controller knobs pico audio',
     [
       p('pico'),
+      p('adc', 1, 'ADS1115 converter', 'Four analog channels for the knobs.', 'ADS1115 breakout'),
       p('pot', 4),
       p('buttons', 4),
       p('wires'),
@@ -676,6 +683,7 @@ export const projects: Project[] = [
       p('oled'),
       p('encoder'),
       p('usb'),
+      p('power'),
       p('case'),
     ],
   ),
@@ -688,6 +696,7 @@ export const projects: Project[] = [
     'drums percussion piezo midi music pico audio',
     [
       p('pico'),
+      p('adc', 1, 'MCP3008 converter', 'Eight-channel analog-to-digital converter.', 'MCP3008 DIP'),
       p('piezo', 4, 'Piezo transducer discs', '27 mm brass piezo elements for drum triggers.', '27mm piezo disc'),
       p('resistors'),
       p('board'),
@@ -704,6 +713,8 @@ export const projects: Project[] = [
     'guitar effects pedal dsp audio',
     [
       p('pico'),
+      p('adc', 1, 'MCP3008 converter', 'Eight-channel analog-to-digital converter.', 'MCP3008 DIP'),
+      p('opamp', 1, 'MCP6002 dual op-amp', 'Input buffer for the audio signal.', 'MCP6002 DIP'),
       p('pot', 3),
       p('jack', 2, '6.35 mm audio jack', 'Mono TS panel-mount instrument jacks.', '6.35mm audio jack panel'),
       p('footswitch', 1, '3PDT stomp switch', 'Metal latching footswitch.', '3PDT guitar footswitch'),
@@ -725,6 +736,7 @@ export const projects: Project[] = [
       p('pot', 1),
       p('buttons', 2),
       p('usb'),
+      p('power'),
       p('case'),
     ],
   ),
@@ -773,6 +785,7 @@ export const projects: Project[] = [
     'dashboard display calendar monitor raspberry pi computing',
     [
       p('pizero'),
+      p('display', 1, 'HDMI monitor', 'Reuse an intact monitor with a compatible HDMI input and its original power supply.', 'used HDMI monitor'),
       p('sd'),
       p('hdmi', 1, 'Mini-HDMI to HDMI cable', 'Connects the Pi to a spare monitor.', 'mini HDMI to HDMI cable'),
       p('power'),
@@ -823,6 +836,7 @@ export const projects: Project[] = [
       p('epaper'),
       p('frame', 1, 'Picture frame', 'A standard desk frame sized to your panel.', 'photo frame'),
       p('usb'),
+      p('power'),
     ],
   ),
 
@@ -889,6 +903,7 @@ export const projects: Project[] = [
       p('pot', 1),
       p('bearing', 1, 'Lazy Susan bearing', 'Smooth flat turntable ring.', 'lazy susan turntable bearing'),
       p('usb'),
+      p('power'),
       p('mount'),
     ],
   ),
@@ -921,6 +936,7 @@ export const projects: Project[] = [
     [
       p('nano'),
       p('loadcell', 1, 'Load cell & HX711 kit', '1 kg or 5 kg bar load cell with 24-bit ADC board.', 'HX711 load cell kit'),
+      p('panel', 2, 'Rigid platform', 'A pair of flat, stiff plates for the base and weighing platform.', 'acrylic sheet'),
       p('oled'),
       p('buttons', 2),
       p('mount'),
@@ -961,7 +977,7 @@ export const projects: Project[] = [
   ),
   project(
     'uv-index',
-    'Singapore UV index badge',
+    'Wearable UV index badge',
     6,
     0,
     'Check live outdoor UV intensity before sports or field work with a compact pocket UV sensor and OLED.',
@@ -980,7 +996,7 @@ export const projects: Project[] = [
     'Cycling GPS route logger',
     6,
     2,
-    'Record speed, elevation and GPX tracks on rides around Singapore without draining your phone battery.',
+    'Record speed, elevation and GPX tracks on bike rides without draining your phone battery.',
     'gps cycling tracker logger neo-6m sensor lab esp32',
     [
       p('esp'),
@@ -1030,16 +1046,16 @@ export const projects: Project[] = [
     'Off-grid LoRa text pager',
     6,
     2,
-    'Send short text messages kilometres away without cellular or Wi-Fi using license-free LoRa radio modules.',
+    'Build a pair of radio pagers to exchange short messages without cellular service or Wi-Fi.',
     'lora radio mesh pager offgrid sensor lab esp32',
     [
-      p('esp'),
-      p('lora', 1, 'LoRa SX1278 / SX1262 module', 'Check Singapore IMDA ISM band (920–925 MHz).', 'SX1262 LoRa 915MHz'),
-      p('antenna'),
-      p('oled'),
-      p('buttons', 3),
-      p('pack'),
-      p('case'),
+      p('esp', 2),
+      p('lora', 2, 'LoRa transceiver module', 'Match both modules and antennas to a band permitted in your country.', 'SX1262 LoRa module'),
+      p('antenna', 2),
+      p('oled', 2),
+      p('buttons', 6),
+      p('pack', 2),
+      p('case', 2),
     ],
   ),
 
@@ -1087,6 +1103,7 @@ export const projects: Project[] = [
     'lamp ambient lighting sunrise ws2812b esp32',
     [
       p('esp'),
+      p('mic-analog', 1, 'Microphone module', 'For sound-reactive mode. Skip it for a simple sunrise timer.', 'MAX9814 module'),
       p('leds'),
       p('pot', 1),
       p('power'),
@@ -1118,6 +1135,7 @@ export const projects: Project[] = [
     [
       p('esp'),
       p('imu'),
+      p('glove', 1, 'Lightweight glove', 'Reuse a comfortable fabric glove with room for the sensors.', 'fabric glove'),
       p('flex', 2, 'Flex bend sensors', 'Optional finger-bend sensors for extra gestures.', 'flex sensor 2.2 inch'),
       p('resistors'),
       p('pack'),
@@ -1134,6 +1152,7 @@ export const projects: Project[] = [
     [
       p('esp'),
       p('leds'),
+      p('stencil', 1, 'Letter stencil', 'An opaque print or cutout with a translucent diffuser behind it.', 'letter stencil'),
       p('power'),
       p('case'),
       p('wires'),
@@ -1166,6 +1185,7 @@ export const projects: Project[] = [
       p('nano'),
       p('leds'),
       p('mirror', 1, 'Two-way mirror acrylic', 'Circular semi-transparent acrylic disc.', 'two way mirror acrylic'),
+      p('glass', 1, 'Rear mirror', 'Match the front disc diameter. Use a finished mirror with protected edges.', 'round mirror'),
       p('buttons', 1),
       p('usb'),
       p('case'),
@@ -1216,7 +1236,7 @@ export const devices: Device[] = [
     finds: [
       ['Speaker driver', 'Look for an impedance marking and damage to the cone.', ['speaker']],
       ['Speaker wire', 'Look for intact insulation and enough length.', ['lead']],
-      ['Speaker cabinet', 'Check for cracks and compare the cutout to the driver.', ['case']],
+      ['Speaker cabinet', 'Check for cracks and compare the cutout to the driver.', ['cabinet']],
     ],
   },
   {
@@ -1265,8 +1285,8 @@ export const devices: Device[] = [
     title: 'Old laptop',
     note: 'Remove and recycle swollen lithium batteries safely. Never puncture a battery pouch.',
     finds: [
-      ['Power brick (19V)', 'Great input source for a DC-DC adjustable bench power supply.', ['power']],
-      ['Webcam module', 'Many laptop webcams are standard 5V USB cameras.', ['webcam']],
+      ['19 V power brick', 'For a compatible bench converter only. Check its input limits, plug and polarity. Never connect this directly to a 5 V board.', ['supply19']],
+      ['Webcam module', 'Identify the model, pinout and supply voltage first. Only a compatible USB camera will work.', ['webcam']],
       ['Compact speakers', 'Small 4–8 Ω speakers suited for desk gadgets.', ['speaker']],
       ['Wiped SSD & screws', 'M2/M2.5 screws and storage drives for Pi servers.', ['ssd', 'mount']],
     ],
@@ -1276,8 +1296,8 @@ export const devices: Device[] = [
     title: 'Wi-Fi router',
     note: 'External antennas and 12V DC wall adapters are among the most reusable parts in e-waste.',
     finds: [
-      ['12V DC power adapter', 'Check polarity (usually centre-positive) and current rating.', ['power']],
-      ['External SMA antennas', 'Reusable for Wi-Fi or ISM-band RF experiments.', ['antenna']],
+      ['12 V DC power adapter', 'Only for a matching 12 V load. Check plug, polarity and current rating.', ['supply12']],
+      ['External antennas', 'Keep these with compatible Wi-Fi equipment. The connector alone does not tell you the supported frequency.', []],
       ['Ethernet patch cable', 'Ready to wire up a Raspberry Pi server.', ['lan']],
       ['Vented plastic enclosure', 'Useful housing for smart home hubs.', ['case']],
     ],
@@ -1287,8 +1307,8 @@ export const devices: Device[] = [
     title: 'Spare desktop monitor',
     note: 'Never open an internal mains power board. Focus on external bricks, cables and intact displays.',
     finds: [
-      ['HDMI / video cable', 'Connects Raspberry Pi dashboards and retro builds.', ['hdmi', 'display']],
-      ['External 12V/19V brick', 'Clean DC power source for LEDs and bench tools.', ['power']],
+      ['HDMI monitor', 'Reuse the whole screen with its original supply. Check the inputs and mounting pattern. Leave the case closed.', ['monitor']],
+      ['HDMI cable', 'Check both ends. A Pi Zero needs a mini-HDMI plug or adapter.', ['hdmi']],
       ['VESA screws & stand', 'Sturdy mounting hardware for projects.', ['mount']],
     ],
   },
@@ -1297,7 +1317,7 @@ export const devices: Device[] = [
     title: 'USB hub or docking station',
     note: 'Test ports with a low-cost USB tester before wiring into a Raspberry Pi.',
     finds: [
-      ['5V power adapter', 'High-current 5V supply useful for LED strips and Pi boards.', ['power']],
+      ['5 V power adapter', 'Only for a matching 5 V load. Check the current rating, plug and polarity against the build guide.', ['supply5']],
       ['USB data cables', 'Check that data lines are connected, not charge-only.', ['usb']],
       ['Compact metal/plastic shell', 'Neat enclosure for desk tools.', ['case']],
     ],
@@ -1338,7 +1358,7 @@ export const devices: Device[] = [
     note: 'Battery-powered remotes are an easy source of IR emitters and tactile domes.',
     finds: [
       ['940 nm IR LED', 'Desolder the clear emitter LED for smart AC blasters.', ['irrx']],
-      ['Battery spring contacts', 'Helpful for DIY AA/AAA battery holders.', ['pack']],
+      ['Battery spring contacts', 'Keep clean, corrosion-free contacts for repairs to a matching holder.', []],
     ],
   },
 ]

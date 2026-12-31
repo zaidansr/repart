@@ -25,16 +25,12 @@ import { Report, ClosePost } from './actions'
 import { Access } from './Account'
 import { Chat, InboxPage } from './Inbox'
 import { projects } from './catalog'
+import { countryName, locationLabel } from './location'
+import { countryOf } from '../shared/regions.mjs'
+import { PickupFields, type Pickup, validPickup } from './Pickup'
+import { useRegion, LocationButton } from './Preferences'
+import { hasPhoto } from './Photos'
 
-function AreaOptions() {
-  return (
-    <>
-      {areas.map((x) => (
-        <option key={x}>{x}</option>
-      ))}
-    </>
-  )
-}
 function Offer({ listing }: { listing?: Listing }) {
   const agreement = useAgreement()
   const [error, fail] = useState('')
@@ -43,7 +39,9 @@ function Offer({ listing }: { listing?: Listing }) {
   const [busy, wait] = useState(false)
   const [processing, setProcessing] = useState(false)
   const [name, title] = useState(listing?.title || '')
-  const [area, setArea] = useState(listing?.area || '')
+  const { country } = useRegion()
+  const [chosen, change] = useState<Pickup | null>(listing ? { country: countryOf(listing), area: listing.area } : null)
+  const pickup = chosen || { country, area: '' }
   const [condition, setCondition] = useState(listing?.condition || '')
   const image = jpeg ? 'data:image/jpeg;base64,' + jpeg : keep && listing ? photoUrl(listing) : ''
   return (
@@ -55,6 +53,7 @@ function Offer({ listing }: { listing?: Listing }) {
           onSubmit={async (e) => {
             e.preventDefault()
             if (!agreement.ready || busy || processing) return
+            if (!validPickup(pickup)) return fail('Choose a country and enter a town or city without a street address or postcode.')
             wait(true)
             fail('')
             const data = Object.fromEntries(new FormData(e.currentTarget))
@@ -118,28 +117,11 @@ function Offer({ listing }: { listing?: Listing }) {
               </select>
             </label>
           </div>
-          <div className="pair">
-            <label>
-              Pickup area
-              <select value={area} onChange={(e) => setArea(e.target.value)} name="area" required>
-                <option disabled value="">
-                  Select area
-                </option>
-                <AreaOptions />
-              </select>
-            </label>
-            <label>
-              Units in this offer
-              <input
-                type="number"
-                min="1"
-                max="999"
-                required
-                name="quantity"
-                defaultValue={listing?.quantity || 1}
-              />
-            </label>
-          </div>
+          <PickupFields value={pickup} change={change} disabled={busy} />
+          <label>
+            Units in this offer
+            <input type="number" min="1" max="999" required name="quantity" defaultValue={listing?.quantity || 1} />
+          </label>
           <label>
             Details
             <textarea
@@ -213,7 +195,7 @@ function Offer({ listing }: { listing?: Listing }) {
           </div>
           <h2>{name || 'Your hardware'}</h2>
           <p>
-            {condition || 'Condition'} · {area || 'Pickup area'}
+            {condition || 'Condition'} · {pickup.area ? locationLabel(pickup) : 'Pickup area'}
           </p>
           <hr />
           <p>
@@ -231,7 +213,7 @@ function Picture({ l }: { l: Listing }) {
     <div className={'listing-image ' + (l.kind === 'wish' ? 'wish' : '')}>
       {l.photo ? (
         <img crossOrigin="anonymous" src={photoUrl(l)} alt={l.title} />
-      ) : l.template ? (
+      ) : l.template && hasPhoto(l.template) ? (
         <img src={img(l.template)} alt="Example build" />
       ) : l.kind === 'wish' ? (
         <ClipboardList />
@@ -242,16 +224,19 @@ function Picture({ l }: { l: Listing }) {
   )
 }
 function Market({ posts, start, loading }: { posts: Listing[]; start: () => void; loading: boolean }) {
+  const { country } = useRegion()
   const [tab, change] = useState('all')
   const [q, search] = useState('')
   const [region, filter] = useState('')
   const [cond, pick] = useState('')
+  const local = country && region !== 'world'
   const data = posts.filter(
     (l) =>
       (tab === 'all' || l.kind === tab) &&
-      (!region || regionsFor(l.area) === region || l.area === areas[0]) &&
+      (!local || countryOf(l) === country) &&
+      (!region || region === 'world' || regionsFor(l.area) === region || l.area === areas[0]) &&
       (!cond || l.condition === cond) &&
-      matches(q, [l.title, l.category, l.description, l.area, ...l.parts.map((p) => p.name)].join(' ')),
+      matches(q, [l.title, l.category, l.description, locationLabel(l), ...l.parts.map((p) => p.name)].join(' ')),
   )
   return (
     <div className="page wrap">
@@ -262,21 +247,22 @@ function Market({ posts, start, loading }: { posts: Listing[]; start: () => void
           Create wishlist
         </button>
       </div>
-      <p>Free hardware and parts wanted by makers in Singapore.</p>
+      <div className="market-intro"><p>Pass on spare hardware or find a free part for your next build.</p><LocationButton full /></div>
       <div className="market-tools">
         <div className="fieldIcon">
           <Search />
           <input
             aria-label="Search the exchange"
-            placeholder="Search items, parts or pickup areas"
+            placeholder="Search parts or places"
             type="search"
             value={q}
             onChange={(e) => search(e.target.value)}
           />
         </div>
         <select aria-label="Region" value={region} onChange={(e) => filter(e.target.value)}>
-          <option value="">All regions</option>
-          {Object.keys(regions).map((r) => (
+          <option value="">{countryName(country)}</option>
+          {country && <option value="world">Worldwide</option>}
+          {country === 'SG' && Object.keys(regions).map((r) => (
             <option key={r}>{r}</option>
           ))}
         </select>
@@ -328,7 +314,7 @@ function Market({ posts, start, loading }: { posts: Listing[]; start: () => void
               <p>{l.kind === 'wish' ? l.parts.map((p) => p.name).join(', ') : l.condition}</p>
               <small className="horizontal">
                 <MapPin size={15} />
-                {l.area}
+                {locationLabel(l)}
               </small>
             </a>
           ))}
@@ -342,6 +328,9 @@ function Market({ posts, start, loading }: { posts: Listing[]; start: () => void
               ? 'Try another pickup area or search term.'
               : 'No one has posted yet. Offer something you have or share a parts list to tell local makers what you need.'}
           </p>
+          {local && posts.some((post) => countryOf(post) !== country) && (
+            <button className="text" onClick={() => filter('world')}>Browse worldwide</button>
+          )}
           {posts.length ? (
             <button
               className="outline"
@@ -394,7 +383,7 @@ function ListingDetail({ post: l, inbox }: { post: Listing; inbox?: Inbox }) {
           <h1>{l.title}</h1>
           <p className="horizontal">
             <MapPin size={18} />
-            {l.area}
+            {locationLabel(l)}
           </p>
           {!wish && (
             <p>

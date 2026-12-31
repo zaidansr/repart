@@ -1,10 +1,10 @@
 {
-  "origin": "https://raw.githubusercontent.com/FlippinFinAdventures/workout-room-magicmirror/b4175c066847edf2bdc7b3fb5bced479b9e4fcc6/docs/images/photo-mirror-on-wall-timer.jpg",
-  "author": "FlippinFinAdventures",
-  "source": "https://github.com/FlippinFinAdventures/workout-room-magicmirror",
+  "origin": "https://raw.githubusercontent.com/twartzek/familyboard/3f264ee2157ff0ce10c69462837e6a8ae6c5c4f1/images/familyboard_mounted.jpg",
+  "author": "twartzek",
+  "source": "https://github.com/twartzek/familyboard",
   "license": "MIT License",
-  "link": "https://github.com/FlippinFinAdventures/workout-room-magicmirror/blob/b4175c066847edf2bdc7b3fb5bced479b9e4fcc6/LICENSE",
+  "link": "https://github.com/twartzek/familyboard/blob/3f264ee2157ff0ce10c69462837e6a8ae6c5c4f1/LICENSE",
   "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
-  "originalSha256": "aa4f5c99dc3d368967960c6e77bede07aac99ed23c099ee03f971a4b8f2ab5fd",
-  "webpSha256": "0f3c712d79184ef10c4bc9a83c63d2e924d9da23b76d20afa0f355a97feae6e4"
+  "originalSha256": "0011b4d7c9a42803854de6666b3c609dfb5c8ccf334d8004d6294a7feac9d67f",
+  "webpSha256": "ed2e96367e75c44cbd1743125ce360555ebbccd64712cb70c5fae036588762b0"
 }

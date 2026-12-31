@@ -29,7 +29,7 @@ small {
 }
 .leads .between,
 .quote {
-  border-bottom: 1px solid #d5e0db;
+  border-bottom: 1px solid var(--line);
   padding-block: 5px;
   font-size: 0.92rem;
 }
@@ -125,16 +125,16 @@ small {
 }
 .found a {
   padding: 10px;
-  background: #f0f9ff;
+  background: var(--pale);
   border: 0;
   min-width: 0;
   flex: 1 1 260px;
   border-radius: 12px;
 }
 .found a:hover {
-  background: #e0f2fe;
+  background: var(--tint);
 }
-@media (max-width: 950px) {
+@media (max-width: 1200px) {
   .toolrow > .categories {
     display: none;
   }
@@ -152,16 +152,16 @@ small {
   }
   .mobile-category select {
     padding: 0 12px 0 38px;
-    border: 1px solid #bccdc5;
+    border: 1px solid var(--control);
     font-weight: 600;
     min-height: 44px;
-    background: #f6faf8;
+    background: var(--surface);
   }
   .toolrow > .outline {
     min-height: 44px;
     font-size: 0.94rem;
     padding-inline: 16px;
-    border-color: #bccdc5;
+    border-color: var(--control);
   }
 }
 @media (max-width: 650px) {
@@ -177,16 +177,8 @@ small {
   .hero {
     position: relative;
     isolation: isolate;
-    background: #e0f2fe;
+    background: var(--tint);
     overflow: hidden;
-  }
-  .hero:before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    content: '';
-    background: url('/images/bench.webp') center top/120% auto no-repeat;
-    mask-image: linear-gradient(#000 0%, #000 16%, transparent 38%);
   }
   .hero h1 {
     max-width: 80%;
@@ -349,7 +341,7 @@ small {
 }
 .feature .cover {
   max-height: 400px;
-  background: #f5f6f5;
+  background: var(--surface);
 }
 .feature .photo-note small {
   display: block;

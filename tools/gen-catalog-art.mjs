@@ -1,11 +1,12 @@
 import { readFile } from 'node:fs/promises'
 import sharp from 'sharp'
+import { projects } from '../src/catalog.ts'
 
 const catalogSrc = await readFile('src/catalog.ts', 'utf8')
 
-// Never overwrite a credited photograph with generated artwork.
+// Unphotographed projects intentionally invite a community submission.
 const credits = JSON.parse(await readFile('src/credits.json', 'utf8'))
-const KEEP_EXISTING = new Set(['bench', ...Object.keys(credits)])
+const KEEP_EXISTING = new Set(['bench', ...Object.keys(credits), ...projects.map((p) => p.id)])
 
 const groupNames = [
   'All projects',

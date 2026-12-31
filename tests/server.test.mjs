@@ -62,6 +62,33 @@ function makeEnv(overrides = {}) {
   }
 }
 
+test('country filtering includes legacy posts and runs before pagination', async () => {
+  const { db, exchange } = makeExchange()
+  const create = async (country, area, owner) => {
+    const output = await exchange.dispatch({
+      identity: owner, network: 'test-network', local: true,
+      input: { action: 'create', kind: 'offer', country, area, title: 'Spare parts',
+        category: 'Boards', condition: 'Working', description: 'For collection' },
+    })
+    assert.ok(output.result?.id, JSON.stringify(output))
+    return output.result.id
+  }
+  const old = await create('SG', 'Clementi', 'old')
+  db.prepare("UPDATE listings SET data=json_remove(data, '$.country') WHERE id=?").run(old)
+  const local = await create('BR', 'São Paulo', 'local')
+  for (let i = 0; i < 62; i++) await create('DE', 'Berlin', 'guest-' + i)
+  const read = (country, user = 'reader') => exchange.read({ action: 'browse', country }, user)
+  assert.deepEqual(read('SG').list.map((p) => p.id), [old])
+  assert.deepEqual(read('BR').list.map((p) => p.id), [local])
+  assert.deepEqual(read('JP').list, [])
+  assert.deepEqual(read('JP', 'local').list.map((p) => p.id), [local])
+  assert.equal(read('DE').list.length, 60)
+  const { cursor } = read('DE')
+  assert.equal(exchange.read({ action: 'browse', country: 'DE', cursor }, 'reader').list.length, 2)
+  assert.throws(() => read('ZZ'), Problem)
+  db.close()
+})
+
 test('production CORS allows exact production and Capacitor origins', async () => {
   const env = makeEnv()
   for (const origin of [siteOrigin, wwwOrigin, legacyOrigin, 'https://localhost', 'capacitor://localhost']) {

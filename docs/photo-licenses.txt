@@ -10,9 +10,9 @@ Mini weather station (weather) — Mon‘tsang
 https://github.com/montsang/ESP32_Weather_Station
 MIT License — https://github.com/montsang/ESP32_Weather_Station/blob/3e87c170b8b2058e8103cff7593eab15e55cbf16/LICENSE
 
-Bluetooth speaker (speaker) — pockethifi
-https://www.flickr.com/photos/31667440@N04/51994026883
-CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+Bluetooth speaker (speaker) — Ruiz Brothers
+https://learn.adafruit.com/assets/135812
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
 
 Raspberry Pi home server (server) — Gareth Halfacree
 https://commons.wikimedia.org/wiki/File:Nextcloud_Box_(30968328210).png
@@ -30,9 +30,9 @@ Mini arcade cabinet (arcade) — Xeoteam2
 https://commons.wikimedia.org/wiki/File:Arcade_bartop.jpg
 CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
 
-Custom macro pad (keypad) — Adafruit Industries / Kattni Rembor
-https://learn.adafruit.com/assets/103261
-CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Custom macro pad (keypad) — Marion Lang
+https://github.com/ml8/3x3
+MIT License — https://github.com/ml8/3x3/blob/040d3bbd0b865077e494ea5d36328bdc007d30b1/LICENSE
 
 Mini pen plotter (plotter) — Daniel (DAguirreAg)
 https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/images/img1.jpg
@@ -41,10 +41,6 @@ MIT License — https://github.com/DAguirreAg/CNC-pen-plotter/blob/master/LICENS
 LED matrix clock (clock) — Noah Williamsson (noahwilliamsson)
 https://github.com/noahwilliamsson/lamatrix
 MIT License — https://github.com/noahwilliamsson/lamatrix/blob/master/LICENSE
-
-Pocket synthesizer (synth) — Doctor Popular
-https://commons.wikimedia.org/wiki/File:4093_NAND_Synth_-_angled_view,_Battery_Powered_Orchestra_Workshop.jpg
-CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
 
 Desktop fan (fan) — Dmytro
 https://www.printables.com/model/72449-120mm-desk-fan
@@ -94,25 +90,17 @@ Door & window open alert (door-sensor) — VexilonHacker
 https://github.com/VexilonHacker/DoorSecuirtyEsp8266
 MIT License — https://github.com/VexilonHacker/DoorSecuirtyEsp8266/blob/6565b4e8b176bedf1754de736729e84eb4ff28d3/LICENSE
 
-Motion-activated desk strip (motion-light) — MejezZZ
-https://github.com/Mejez6603/PIR-Sensor---Striplight
-MIT License — https://github.com/Mejez6603/PIR-Sensor---Striplight/blob/a2e843a9a7bdb5588907b1998f9118b0330a0535/LICENSE
-
 RFID locker & cabinet latch (rfid-lock) — Rahul Ramteke
 https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock
 MIT License — https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock/blob/3a597edb3a24d3a6232fb792c13eecc49955cbe3/LICENSE
 
-SG bus arrival desk board (bus-display) — Lionel Tan
+Bus arrival desk board (bus-display) — Lionel Tan
 https://github.com/awesomelionel/singapore-bus-timing-edisplay
 MIT License — https://github.com/awesomelionel/singapore-bus-timing-edisplay/blob/d84f005d5a84ce3a7f054bc376ddc7181734da39/README.md
 
 Motorized roller blind opener (smart-blinds) — se1exin
 https://github.com/se1exin/ESPBlinds
 MIT License — https://github.com/se1exin/ESPBlinds/blob/e028124ed53ee51f9c7e39df228ebd4d4292f6d7/LICENSE.md
-
-USB MIDI knob controller (midi-deck) — c-g.
-https://commons.wikimedia.org/wiki/File:MIDI_Fighter_DIY_copy_merging_with_Knob_Grid_-_replaced_with_8_knobs_-_Some_temporary_knobs_for_now_(2014-10-23_15.32.49_by_c-g.).jpg
-CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
 
 LED decibel level meter (sound-meter) — Ruiz Brothers
 https://learn.adafruit.com/assets/108515
@@ -121,10 +109,6 @@ CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
 Wi-Fi internet radio (internet-radio) — makepkg
 https://github.com/makepkg/ESP32-C3-Internet-Radio
 MIT License — https://github.com/makepkg/ESP32-C3-Internet-Radio/blob/d530889b6e01e02256ae96113a2c2c7ec38f5a60/LICENSE
-
-Piezo MIDI drum pad (drum-pad) — Leandro SQ
-https://github.com/LeandroSQ/arduino-midi-drum
-MIT License — https://github.com/LeandroSQ/arduino-midi-drum/blob/727d3fbe20e2529e37fbb47956378aa311f85bd9/LICENSE
 
 Digital multi-effects pedal (guitar-pedal) — Keith Bloemer
 https://github.com/GuitarML/FunBox
@@ -138,17 +122,9 @@ Network ad-blocker (Pi-hole) (pihole) — Kitsor Lab
 https://github.com/kitsor/ZeroDash
 MIT License — https://github.com/kitsor/ZeroDash/blob/a2870870d055915297ac5b1bfb67cf62b71d788b/LICENSE.txt
 
-Portable Linux cyberdeck (cyberdeck) — Zitao
-https://github.com/ZitaoTech/HackberryPiCM5
-MIT License — https://github.com/ZitaoTech/HackberryPiCM5/blob/479b852055ee31c6611b50ff1d67851e9b29ee4a/LICENSE
-
-Smart desk dashboard screen (magic-mirror) — FlippinFinAdventures
-https://github.com/FlippinFinAdventures/workout-room-magicmirror
-MIT License — https://github.com/FlippinFinAdventures/workout-room-magicmirror/blob/b4175c066847edf2bdc7b3fb5bced479b9e4fcc6/LICENSE
-
-3D printer OctoPrint hub (print-server) — Ruiz Brothers
-https://learn.adafruit.com/assets/32757
-CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Smart desk dashboard screen (magic-mirror) — twartzek
+https://github.com/twartzek/familyboard
+MIT License — https://github.com/twartzek/familyboard/blob/3f264ee2157ff0ce10c69462837e6a8ae6c5c4f1/LICENSE
 
 PC hardware telemetry screen (status-screen) — moomdate
 https://github.com/moomdate/CYD-Resource-Monitor
@@ -165,10 +141,6 @@ MIT License — https://github.com/Pharez-Ajibade/DIY-SOLDERING-FUME-EXTRACTOR/b
 Adjustable bench power supply (bench-psu) — Kushal Gollen
 https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit
 MIT License — https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit/blob/f2b4127d5ed049bfc9eb59015f74ccd224004b13/LICENSE
-
-Component & resistor tester (component-tester) — KP1533TM2
-https://github.com/ioRobertus/transistor-tester-case
-MIT License — https://github.com/ioRobertus/transistor-tester-case/blob/829beb59a021d7625ac9ab379e90e181047b28c1/LICENSE
 
 Motorized photography turntable (turntable) — Ruiz Brothers
 https://learn.adafruit.com/assets/134555
@@ -190,7 +162,7 @@ Solar panel power logger (solar-logger) — Karl Berger
 https://github.com/W4KRL/SolarPowerMonitor
 MIT License — https://github.com/W4KRL/SolarPowerMonitor/blob/406794bd89ed8b771cb99a192a2f5020387e5668/LICENSE
 
-Singapore UV index badge (uv-index) — Sharmitha Ganesan
+Wearable UV index badge (uv-index) — Sharmitha Ganesan
 https://github.com/sharmithag/UV_wearable
 MIT License — https://github.com/sharmithag/UV_wearable/blob/156b859016292902c32fafa399762b3760598858/LICENSE
 
@@ -198,45 +170,25 @@ Cycling GPS route logger (gps-tracker) — Maxwell Jay
 https://github.com/MaxwellJay256/Bike-Computer
 MIT License — https://github.com/MaxwellJay256/Bike-Computer/blob/31a39151a05b1a640f99874e0f766e5d0f7e8e05/LICENSE
 
-Aquarium water quality monitor (water-tds) — Lynxie
-https://github.com/lnx13/spectra-watermaker-monitor
-MIT License — https://github.com/lnx13/spectra-watermaker-monitor/blob/4337e621e36a253ada11815543918a1b9326c7ee/LICENSE
+Aquarium water quality monitor (water-tds) — Akira Miyakoda
+https://github.com/AkiraMiyakoda/cobitis-esp32c3
+MIT License — https://github.com/AkiraMiyakoda/cobitis-esp32c3/blob/da00ff4249b342686111aebc37cbfb8962ee1a29/LICENSE.md
 
 Vibration & earthquake monitor (seismic-node) — Islam Yekiya and Nurtas Nazarbayev
 https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-
 MIT License — https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-/blob/b6b73d1c7301b76d6faf6eaadcab8bc2153a623d/LICENSE
 
-Off-grid LoRa text pager (lora-pager) — Mike (its-mike-dev)
-https://github.com/its-mike-dev/core-lora-pager
-MIT License — https://github.com/its-mike-dev/core-lora-pager/blob/b5e8fed2868365594020a4e137e011c5db6e8dda/LICENSE
-
 LED Pomodoro study timer (pomodoro) — TFJune2025
 https://github.com/TFJune2025/pomodoro-led-timer
 MIT License — https://github.com/TFJune2025/pomodoro-led-timer/blob/cc8e7961a21521cb842c4c4ca7d7238f94fc32a7/LICENSE
-
-Smart brake-sensing bike light (bike-tail) — Dustin Westaby
-https://github.com/thatdecade/eBike-Brake-Light
-MIT License — https://github.com/thatdecade/eBike-Brake-Light/blob/84191f1fb25321a9dee7b1341b9709c24349990d/LICENSE
-
-Sound-reactive sunrise lamp (ambient-lamp) — Sentouka008
-https://github.com/Sentouka008/camper-van-sunset-lamp
-MIT License — https://github.com/Sentouka008/camper-van-sunset-lamp/blob/9855e8f5b0ac1b05cd532a595cd6d4794d576cb2/LICENSE
-
-Scrolling hackathon LED badge (name-badge) — Kattni Rembor
-https://learn.adafruit.com/assets/88865
-CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
 
 Gesture-control smart glove (gesture-glove) — devika-lakshmi
 https://github.com/devika-lakshmi/ESP32-Smart-Glove
 MIT License — https://github.com/devika-lakshmi/ESP32-Smart-Glove/blob/fb3332fd5305b5155d13a6bcdaafe4ec3a5ab8b3/LICENSE
 
-Mini illuminated word clock (word-clock) — Qlocktwo
-https://commons.wikimedia.org/wiki/File:Qlocktwo_Touch_mit_rotem_Frontcover.JPG
-CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
-
-DIY pocket pedometer (step-counter) — Liz Clark
-https://learn.adafruit.com/assets/90300
-CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Mini illuminated word clock (word-clock) — schaererurs
+https://github.com/schaererurs/ESP-WordClock
+MIT License — https://github.com/schaererurs/ESP-WordClock/blob/b05790f2b697d31c67d2e151355bda0497422662/LICENSE
 
 LED infinity mirror coaster (infinity-mirror) — Ruiz Brothers
 https://learn.adafruit.com/assets/87257
@@ -297,6 +249,30 @@ plant — https://github.com/Levon24/ch32-auto-watering
 MIT License
 
 Copyright (c) 2025 Lev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+keypad — https://github.com/ml8/3x3
+
+MIT License
+
+Copyright (c) 2024 Marion Lang
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -580,30 +556,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-motion-light — https://github.com/Mejez6603/PIR-Sensor---Striplight
-
-MIT License
-
-Copyright (c) 2025 MejezZZ
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
 rfid-lock — https://github.com/Rahul-Ramteke-11/rfid-smart-door-lock
 
 MIT License
@@ -669,30 +621,6 @@ internet-radio — https://github.com/makepkg/ESP32-C3-Internet-Radio
 MIT License
 
 Copyright (c) 2025 makepkg
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-drum-pad — https://github.com/LeandroSQ/arduino-midi-drum
-
-MIT License
-
-Copyright (c) 2022 Leandro SQ
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -784,35 +712,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-cyberdeck — https://github.com/ZitaoTech/HackberryPiCM5
+magic-mirror — https://github.com/twartzek/familyboard
 
 MIT License
 
-Copyright (c) 2025 Zitao
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-magic-mirror — https://github.com/FlippinFinAdventures/workout-room-magicmirror
-
-MIT License
-
-Copyright (c) 2026 FlippinFinAdventures
+Copyright (c) 2026 twartzek
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -909,30 +813,6 @@ bench-psu — https://github.com/kushalgollen/DIY-Benchtop-Power-Supply-Unit
 MIT License
 
 Copyright (c) 2026 Kushal Gollen
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-component-tester — https://github.com/ioRobertus/transistor-tester-case
-
-The MIT License (MIT)
-
-Copyright (c) 2015 KP1533TM2
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1096,59 +976,38 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-water-tds — https://github.com/lnx13/spectra-watermaker-monitor
+water-tds — https://github.com/AkiraMiyakoda/cobitis-esp32c3
 
-MIT License
+# The MIT License (MIT)
 
-Copyright (c) 2025 Lynxie
+Copyright © 2025 Akira Miyakoda
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the “Software”), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
 
 seismic-node — https://github.com/Qk-crypto/Project-HomeSeismograph-with-Arduino-
 
 MIT License
 
 Copyright (c) 2026 Islam Yekiya and Nurtas Nazarbayev
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-lora-pager — https://github.com/its-mike-dev/core-lora-pager
-
-MIT License
-
-Copyright (c) 2026 Mike (its-mike-dev)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1192,59 +1051,35 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-bike-tail — https://github.com/thatdecade/eBike-Brake-Light
-
-MIT License
-
-Copyright (c) 2021 Dustin Westaby
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-ambient-lamp — https://github.com/Sentouka008/camper-van-sunset-lamp
-
-MIT License
-
-Copyright (c) 2026 Sentouka008
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
 gesture-glove — https://github.com/devika-lakshmi/ESP32-Smart-Glove
 
 MIT License
 
 Copyright (c) 2026 devika-lakshmi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+word-clock — https://github.com/schaererurs/ESP-WordClock
+
+MIT License
+
+Copyright (c) 2026 schaererurs
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -1,10 +1,10 @@
 {
-  "origin": "https://raw.githubusercontent.com/lnx13/spectra-watermaker-monitor/4337e621e36a253ada11815543918a1b9326c7ee/docs/1.jpeg",
-  "author": "Lynxie",
-  "source": "https://github.com/lnx13/spectra-watermaker-monitor",
+  "origin": "https://raw.githubusercontent.com/AkiraMiyakoda/cobitis-esp32c3/da00ff4249b342686111aebc37cbfb8962ee1a29/images/board.webp",
+  "author": "Akira Miyakoda",
+  "source": "https://github.com/AkiraMiyakoda/cobitis-esp32c3",
   "license": "MIT License",
-  "link": "https://github.com/lnx13/spectra-watermaker-monitor/blob/4337e621e36a253ada11815543918a1b9326c7ee/LICENSE",
+  "link": "https://github.com/AkiraMiyakoda/cobitis-esp32c3/blob/da00ff4249b342686111aebc37cbfb8962ee1a29/LICENSE.md",
   "change": "Resized and converted to static WebP. Thumbnails are cropped in the browser.",
-  "originalSha256": "c58500ffe422bffdc5a5e07a36d0d41ae07907cce595c20a3a613edc4400f0e3",
-  "webpSha256": "060e6d00a7f8b291ece8260eebdb883849008f0a85da9e3fb494681d5a8d51aa"
+  "originalSha256": "97c39fe71b03ae134c52f7b98d402d6ca1ce4a62c18e27b8ef5bcb4e77b4cccf",
+  "webpSha256": "a862f76291224ef2d62b43edad7f73dfd9fecc226f6e3339576a1bc4b2e55dc1"
 }

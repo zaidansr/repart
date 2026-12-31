@@ -25,6 +25,7 @@ async function run() {
   const browser = await webkit.launch({ headless: true })
   const context = await browser.newContext({
     ...iPhone,
+    timezoneId: 'Asia/Singapore',
     hasTouch: true,
     isMobile: true,
   })
@@ -62,7 +63,7 @@ async function run() {
     const searchInput = page.locator('input[aria-label="Search projects and parts"]')
     await searchInput.tap()
     await searchInput.fill('Robotic arm')
-    await page.getByRole('heading', { name: 'Search results' }).waitFor({ state: 'visible' })
+    await page.getByRole('heading', { name: /matching project/i }).waitFor({ state: 'visible' })
     const resultCard = page.locator('.grid .card', { hasText: 'Robotic arm' }).first()
     await resultCard.waitFor({ state: 'visible' })
     await assertNoOverflow(page, 'search-results')
@@ -73,7 +74,7 @@ async function run() {
     await resultCard.locator('button[aria-label="Unsave Robotic arm"]').waitFor({ state: 'visible' })
 
     await page.locator('a[aria-label="Saved projects"]').tap()
-    await page.waitForURL(/#\/saved/, { waitUntil: 'commit' })
+    await page.waitForURL(/\/saved/, { waitUntil: 'commit' })
     await page.getByRole('heading', { name: 'Saved projects' }).waitFor({ state: 'visible' })
     const savedCard = page.locator('.grid .card', { hasText: 'Robotic arm' }).first()
     await savedCard.waitFor({ state: 'visible' })
@@ -83,7 +84,7 @@ async function run() {
 
     // 4. Open planner & choose parts
     await savedCard.locator('a').first().tap()
-    await page.waitForURL(/#\/plan\//, { waitUntil: 'commit' })
+    await page.waitForURL(/\/plan\//, { waitUntil: 'commit' })
     await page.getByRole('heading', { name: 'Parts list' }).waitFor({ state: 'visible' })
     await assertNoOverflow(page, 'planner')
 
@@ -154,15 +155,15 @@ async function run() {
     const unitPrice = 12.5
     await missingLine.getByLabel('Listing link').fill(shopeeUrl)
     await missingLine.getByLabel('Listing name').fill(quoteLabel)
-    await missingLine.getByLabel('Price per unit (S$)').fill(unitPrice.toFixed(2))
+    await missingLine.getByLabel('Price per unit (SGD)').fill(unitPrice.toFixed(2))
     await missingLine.getByRole('button', { name: 'Save listing' }).tap()
 
     const quoteRow = missingLine.locator('.quote', { hasText: quoteLabel })
     await quoteRow.waitFor({ state: 'visible' })
     const expectedTotal = (unitPrice * updatedQty).toFixed(2)
-    const estimateText = (await page.locator('.estimate').textContent()) || ''
+    const estimateText = (await missingLine.locator('.part-price').textContent()) || ''
     assert.ok(
-      estimateText.includes(`$${expectedTotal}`),
+      estimateText.includes(`${Number(expectedTotal)}`),
       `Expected estimate to include $${expectedTotal}, got: ${estimateText}`,
     )
 
@@ -181,11 +182,11 @@ async function run() {
     await page.getByRole('heading', { name: 'Wishlist published' }).waitFor({ state: 'visible' })
 
     const viewLink = page.getByRole('link', { name: /View wishlist/i })
-    const listingHash = (await viewLink.getAttribute('href')) || ''
-    assert.match(listingHash, /^#\/listing\/.+/, `Unexpected wishlist link: ${listingHash}`)
+    const listingPath = (await viewLink.getAttribute('href')) || ''
+    assert.match(listingPath, /^\/listing\/.+/, `Unexpected wishlist link: ${listingPath}`)
 
     await viewLink.tap()
-    await page.waitForURL(new RegExp(listingHash.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), { waitUntil: 'commit' })
+    await page.waitForURL(new RegExp(listingPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), { waitUntil: 'commit' })
     await page.locator('.listing-side').waitFor({ state: 'visible' })
     const sideText = (await page.locator('.listing-side').textContent()) || ''
     for (const owned of ownedNames) {
@@ -197,10 +198,10 @@ async function run() {
     await page.getByRole('button', { name: 'Close listing' }).tap()
     await page.getByRole('heading', { name: 'Close this listing?' }).waitFor({ state: 'visible' })
     await page.getByRole('button', { name: 'Pickup completed' }).tap()
-    await page.waitForURL(/#\/inbox/, { waitUntil: 'commit' })
+    await page.waitForURL(/\/inbox/, { waitUntil: 'commit' })
 
     // Verify closed state on shared link
-    await page.goto(`${BASE_URL}${listingHash}`, { waitUntil: 'commit' })
+    await page.goto(new URL(listingPath, BASE_URL).href, { waitUntil: 'commit' })
     await page.reload({ waitUntil: 'networkidle' })
     await page.getByText('This listing has closed.').waitFor({ state: 'visible' })
 

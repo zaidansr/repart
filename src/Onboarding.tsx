@@ -97,7 +97,7 @@ export default function Onboarding({ start }: { start: () => void }) {
     {
       id: 'build',
       title: 'Build a project',
-      desc: 'Plan parts from a template or start a custom list.',
+      desc: 'Set a budget and price the parts you still need.',
       photo: 'arm',
       alt: 'Robotic arm electronics project',
       Icon: Wrench,
@@ -105,7 +105,7 @@ export default function Onboarding({ start }: { start: () => void }) {
     {
       id: 'give',
       title: 'Give spare hardware',
-      desc: 'Pass working or broken gear to Singapore makers.',
+      desc: 'Keep spare electronics in use with a local handoff.',
       photo: 'computer',
       alt: 'Desktop computer with reusable parts',
       Icon: Gift,
@@ -141,7 +141,7 @@ export default function Onboarding({ start }: { start: () => void }) {
       alt: 'Robotic arm electronics project',
       steps: [
         'Pick a project or start your own parts list.',
-        'Tick what you have. Choose Find to compare salvage options, free offers and shop prices.',
+        'Tick what you own to lower the estimate. Choose Find for reusable parts, free offers and shops.',
         'Share a wishlist of only the missing parts. Replies go to your Inbox.',
       ],
       primaryLabel: 'Open robotic arm plan',
@@ -197,7 +197,7 @@ export default function Onboarding({ start }: { start: () => void }) {
               <span>
                 <b>New to FindHardware?</b>{' '}
                 <span className="onboard-note">
-                  See how to build or give away hardware without an account.
+                  Learn to save on parts or give old hardware a second life.
                 </span>
               </span>
             </p>

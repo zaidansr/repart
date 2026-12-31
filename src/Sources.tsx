@@ -10,9 +10,12 @@ import {
   BookmarkPlus,
 } from 'lucide-react'
 import { devices } from './catalog'
-import { type Device, type Plan, type Item, type Listing, type Lead, img, money } from './model'
-import { offersFor, sourcesFor } from '../shared/match.mjs'
-import { marketplace, validatedLink } from '../shared/shops.mjs'
+import { type Device, type Plan, type Item, type Listing, type Lead, img } from './model'
+import { offersFor, recoveryKey, sourcesFor } from '../shared/match.mjs'
+import { marketplace, shopLabel, validatedLink } from '../shared/shops.mjs'
+import { useRegion } from './Preferences'
+import { locationLabel } from './location'
+import { countryOf } from '../shared/regions.mjs'
 import indexed from './listings.json'
 import './Sources.css'
 
@@ -29,20 +32,38 @@ export function Sources({
   save: (plan: Plan) => void
   posts: Listing[]
 }) {
-  const [term, query] = useState(item.term)
+  const { country, budget } = useRegion()
+  const { money, currency } = budget
+  const { price: unitPrice, reference, quote } = budget.line(item, plan.template, plan.links)
+  const displayPrice = (lead: Lead) => {
+    const local = budget.convertQuote(lead)
+    return local === null ? 'Price unavailable' : money(local)
+  }
+  const salvageKey = recoveryKey(item.key, plan.template)
+  const [term, query] = useState(
+    salvageKey.startsWith('supply') ? salvageKey.slice(6) + 'V ' + item.term : item.term,
+  )
   const [adding, add] = useState(false)
   const [url, setUrl] = useState('')
   const [label, setLabel] = useState('')
   const [price, setPrice] = useState('')
   const [error, fail] = useState('')
 
-  const offers: { post: Listing; type: string }[] = offersFor(item, posts, devices)
-  const salvage: Device[] = sourcesFor(item, devices)
-  const links = marketplace(term || item.name)
-  const listings = plan.links[item.key] || []
+  const offers: { post: Listing; type: string }[] = offersFor(
+    item,
+    posts.filter((l) => !country || countryOf(l) === country),
+    devices,
+    plan.template,
+  )
+  const salvage: Device[] = sourcesFor(item, devices, plan.template)
+  const links = marketplace(term.trim() || item.name, country)
+  const listings = (plan.links[item.key] || []).filter((l) => !l.url || validatedLink(l.url))
   const missing = Math.max(0, item.qty - item.have)
   const change = (values: Lead[]) => save({ ...plan, links: { ...plan.links, [item.key]: values } })
-  const results = Date.now() < Date.parse('2027-01-20T00:00:00+08:00') ? leads[item.key] : null
+  const results =
+    country === 'SG' && Date.now() < Date.parse('2027-01-20T00:00:00+08:00')
+      ? leads[item.key]
+      : null
 
   function closeForm() {
     add(false)
@@ -54,6 +75,24 @@ export function Sources({
 
   return (
     <>
+      {unitPrice !== null && (
+        <p className="unit-price">
+          {quote === null ? 'Est. per unit' : 'Selected price per unit'} ·{' '}
+          <b>
+            {money(unitPrice)} {currency}
+          </b>
+          {reference && quote === null && (
+            <>
+              {' '}
+              ·{' '}
+              <a href={reference[2]} rel="noreferrer" target="_blank">
+                {reference[1]} reference
+              </a>{' '}
+              (Dec 2026)
+            </>
+          )}
+        </p>
+      )}
       {offers.length > 0 && (
         <div className="planner-sources-section">
           <h4>Free on FindHardware</h4>
@@ -62,7 +101,7 @@ export function Sources({
               <span>
                 {l.title}
                 <small>
-                  {type} · {l.area}
+                  {type} · {locationLabel(l)}
                 </small>
               </span>
               <ArrowRight aria-hidden="true" />
@@ -78,7 +117,7 @@ export function Sources({
               <img src={img(d.id)} alt="" />
               <span>
                 {d.title}
-                <small>{d.finds.find((f) => f[2].includes(item.key))?.[1] || d.note}</small>
+                <small>{d.finds.find((f) => f[2].includes(salvageKey))?.[1] || d.note}</small>
               </span>
               <ArrowRight aria-hidden="true" />
             </a>
@@ -98,22 +137,12 @@ export function Sources({
           />
         </div>
         <div className="sources-shops">
-          <a target="_blank" rel="noreferrer" className="sources-shop" href={links.carousell}>
-            <span>Carousell</span>
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <a target="_blank" rel="noreferrer" className="sources-shop" href={links.facebook}>
-            <span>Facebook Marketplace</span>
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <a target="_blank" rel="noreferrer" className="sources-shop" href={links.shopee}>
-            <span>Shopee SG</span>
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <a target="_blank" rel="noreferrer" className="sources-shop" href={links.amazon}>
-            <span>Amazon.sg</span>
-            <ArrowUpRight aria-hidden="true" />
-          </a>
+          {Object.entries(links).map(([key, href]) => (
+            <a key={key} target="_blank" rel="noreferrer" className="sources-shop" href={href}>
+              <span>{shopLabel(key, href)}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </div>
       {results && results.length > 0 && (
@@ -153,28 +182,41 @@ export function Sources({
           <h4>Price comparison</h4>
           <small>Select a unit price to count it towards your estimate.</small>
           {listings.map((l, j) => (
-            <div className="between quote" key={l.url}>
+            <div className="between quote" key={l.url || l.label}>
               <button
                 type="button"
                 className={'outline' + (l.chosen ? ' chosen' : '')}
                 aria-pressed={l.chosen}
                 aria-label={
-                  (l.chosen ? 'Unselect ' : 'Select ') + l.label + ' at ' + money(l.price) + ' each'
+                  (l.chosen ? 'Unselect ' : 'Select ') +
+                  l.label +
+                  ' at ' +
+                  displayPrice(l) +
+                  ' each'
                 }
                 onClick={() =>
                   change(listings.map((other, n) => ({ ...other, chosen: n === j && !l.chosen })))
                 }
               >
                 {l.chosen && <Check aria-hidden="true" />}
-                {money(l.price)}
+                {displayPrice(l)}
               </button>
               <div className="planner-quote-meta">
-                <a href={l.url} rel="noreferrer" target="_blank">
-                  {l.label} <ExternalLink size={14} aria-hidden="true" />
-                </a>
-                {l.chosen && missing > 1 && (
+                {l.url ? (
+                  <a href={l.url} rel="noreferrer" target="_blank">
+                    {l.label} <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span>{l.label}</span>
+                )}
+                {(l.currency || 'SGD') !== currency && (
+                  <small>
+                    Originally {l.price} {l.currency || 'SGD'}
+                  </small>
+                )}
+                {l.chosen && quote !== null && missing > 1 && (
                   <span className="planner-quote-total">
-                    {money(l.price * missing)} for {missing}
+                    {money(quote * missing)} for {missing}
                   </span>
                 )}
               </div>
@@ -197,20 +239,25 @@ export function Sources({
           onSubmit={(e) => {
             e.preventDefault()
             const safe = validatedLink(url.trim())
-            if (!safe)
+            if (url.trim() && !safe)
               return fail(
-                'Paste an HTTPS Carousell, Facebook Marketplace, Shopee SG, or Amazon.sg listing link.',
+                'Use an HTTPS product link from a supported shop or leave the link blank.',
               )
-            if (listings.some((l) => l.url === safe)) return fail('This link is already saved.')
+            if (safe && listings.some((l) => l.url === safe))
+              return fail('This link is already saved.')
+            const name = label.trim() || (safe ? new URL(safe).hostname : 'Local price')
+            if (!safe && listings.some((l) => !l.url && l.label === name))
+              return fail('Give this price a different listing name.')
             const parsed = Number(price.trim())
-            if (!price.trim() || !Number.isFinite(parsed) || parsed < 0 || parsed > 999999)
-              return fail('Enter a valid price per unit in S$ (0 or more).')
+            if (!price.trim() || !Number.isFinite(parsed) || parsed < 0 || parsed > 9999999999)
+              return fail('Enter a price from 0 to 9,999,999,999 in ' + currency + '.')
             change([
               ...listings,
               {
                 url: safe,
-                label: label.trim() || new URL(safe).hostname,
-                price: Math.round(parsed * 100) / 100,
+                label: name,
+                price: budget.round(parsed),
+                currency,
                 chosen: !listings.length,
               },
             ])
@@ -218,12 +265,11 @@ export function Sources({
           }}
         >
           <label>
-            Listing link
+            Listing link (optional)
             <input
               type="url"
-              required
               maxLength={1500}
-              placeholder="https://www.carousell.sg/p/... or shopee.sg / amazon.sg"
+              placeholder="https://… or leave blank for a local price"
               value={url}
               onChange={(e) => {
                 setUrl(e.target.value)
@@ -241,14 +287,14 @@ export function Sources({
             />
           </label>
           <label>
-            Price per unit (S$)
+            Price per unit ({currency})
             <input
               type="number"
               inputMode="decimal"
               required
               min="0"
-              step="0.01"
-              max="999999"
+              step={1 / 10 ** budget.digits}
+              max="9999999999"
               value={price}
               onChange={(e) => {
                 setPrice(e.target.value)

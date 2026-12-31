@@ -1,3 +1,4 @@
+import { locationLabel } from './location'
 import { useAgreement } from './Agreement'
 import { useEffect, useState, useRef } from 'react'
 import {
@@ -103,7 +104,7 @@ export function InboxPage({
                 <span>
                   {l.title}
                   <small>
-                    {l.kind === 'wish' ? 'Wishlist' : l.reserved ? 'Reserved' : 'Free offer'} · {l.area}
+                    {l.kind === 'wish' ? 'Wishlist' : l.reserved ? 'Reserved' : 'Free offer'} · {locationLabel(l)}
                   </small>
                 </span>
                 <ChevronRight />
@@ -220,7 +221,7 @@ export function Chat({ id, refresh }: { id: string; refresh: () => void }) {
             )}
           </div>
           <p>
-            {l.area} · Conversation {id.slice(0, 5)} · Singapore time
+            {locationLabel(l)} · Conversation {id.slice(0, 5)} · your local time
           </p>
           <div className="notice">
             <ShieldCheck />

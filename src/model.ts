@@ -18,7 +18,7 @@ export type Device = {
   finds: [string, string, string[]][]
   reference?: [string, string]
 }
-export type Lead = { url: string; price: number; label: string; chosen: boolean }
+export type Lead = { url: string; price: number; currency?: string; label: string; chosen: boolean }
 export type Plan = {
   id: string
   template: string | null
@@ -41,6 +41,7 @@ export type Draft = {
   title: string
   description: string
   area: string
+  country?: string
   category?: string | null
   condition?: string | null
   quantity?: number
@@ -74,22 +75,19 @@ export type Thread = {
   messages: { id: number; text: string; at: number; mine: boolean }[]
 }
 // Bump the photo revision when replacing images at the same public paths.
-export const img = (id: string) => import.meta.env.BASE_URL + 'images/' + id + '.webp?v=2'
+export const img = (id: string) => import.meta.env.BASE_URL + 'images/' + id + '.webp?v=3'
 export const uid = () => crypto.randomUUID()
-export const money = (n: number) => 'S$' + n.toFixed(2)
 export const date = (t: number) =>
-  new Intl.DateTimeFormat('en-SG', {
+  new Intl.DateTimeFormat(undefined, {
     day: 'numeric',
     month: 'short',
-    timeZone: 'Asia/Singapore',
   }).format(t)
 export const time = (t: number) =>
-  new Intl.DateTimeFormat('en-SG', {
+  new Intl.DateTimeFormat(undefined, {
     day: 'numeric',
     month: 'short',
     hour: 'numeric',
     minute: '2-digit',
-    timeZone: 'Asia/Singapore',
   }).format(t)
 export const href = (path: string) => '/' + path.replace(/^\/+/, '')
 export const go = (path: string) => {

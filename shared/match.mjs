@@ -174,11 +174,28 @@ export function direct(item, title) {
   const sets = Object.hasOwn(aliases, item.key) ? aliases[item.key] : [words(item.name)]
   return sets.some((a) => a.length && a.every((x) => tokens.includes(x)))
 }
-export function sourcesFor(item, devices) {
-  return devices.filter((d) => d.finds.some((f) => f[2].includes(item.key) || matches(item.name, f[0])))
+// Only offer reclaimed supplies for the input type in the guide. High current,
+// multi-rail and model-specific supplies need individual checks.
+const supplyTypes = {
+  weather: 'supply5', plant: 'supply5', clock: 'supply5', 'pan-tilt': 'supply5',
+  feeder: 'supply5', 'ir-blaster': 'supply5', 'rfid-lock': 'supply5',
+  'internet-radio': 'supply5', 'white-noise': 'supply5', turntable: 'supply5',
+  plotter: 'supply12', fan: 'supply12', 'smart-blinds': 'supply12', 'fume-extractor': 'supply12',
+  'bench-psu': 'supply19',
 }
-export function offersFor(item, posts, devices) {
-  const candidates = sourcesFor(item, devices)
+export function recoveryKey(key, template) {
+  if (key === 'power') return supplyTypes[template] || ''
+  if (key === 'display') return template === 'magic-mirror' ? 'monitor' : ''
+  if (key === 'case' && template === 'speaker') return 'cabinet'
+  if (key === 'pack' && !['rover', 'obstacle-bot', 'bt-car', 'sumo-bot'].includes(template)) return ''
+  return key
+}
+export function sourcesFor(item, devices, template) {
+  const key = recoveryKey(item.key, template)
+  return key ? devices.filter((d) => d.finds.some((f) => f[2].includes(key))) : []
+}
+export function offersFor(item, posts, devices, template) {
+  const candidates = sourcesFor(item, devices, template)
   return posts
     .filter((p) => p.kind === 'offer' && !p.closed && !p.reserved && !p.mine)
     .map((post) => {
@@ -195,30 +212,7 @@ export function offersFor(item, posts, devices) {
     .filter((x) => x.type)
     .sort((a, b) => Number(b.type === 'Title match') - Number(a.type === 'Title match'))
 }
-export function marketplace(term) {
-  const q = encodeURIComponent(term.trim())
-  return {
-    carousell: 'https://www.carousell.sg/search/' + q + '/',
-    facebook: 'https://www.facebook.com/marketplace/singapore/search/?query=' + q,
-  }
-}
-export function validatedLink(text) {
-  let url
-  try {
-    url = new URL(text)
-  } catch {
-    return ''
-  }
-  if (url.protocol !== 'https:' || url.username || url.password || url.port) return ''
-  const host = url.hostname.replace(/^(www|m)\./, '')
-  if (!(
-    (host === 'carousell.sg' && url.pathname.startsWith('/p/')) ||
-    host === 'carousell.app.link' ||
-    (host === 'facebook.com' && /^\/(marketplace\/item\/|share\/)/.test(url.pathname))
-  ))
-    return ''
-  return url.href
-}
+export { marketplace, validatedLink } from './shops.mjs'
 export function total(plan) {
   let cost = 0,
     quoted = 0

@@ -27,6 +27,13 @@ export const regions = {
   ],
 }
 export const areas = ['Anywhere in Singapore', ...Object.values(regions).flat().sort()]
+// Only a general locality is public. Allow non-Latin place names and punctuation,
+// excluding house numbers, contact details and links.
+export const isLocality = (value) =>
+  typeof value === 'string' &&
+  value.length <= 64 &&
+  /^[\p{L}][\p{L}\p{M} ,.'’()\-·]*$/u.test(value) &&
+  !/\.[\p{L}]{2,}(?:\s|$)/u.test(value)
 export const conditions = ['Working', 'Partly working', 'Untested', 'For parts']
 export const categories = [
   'Boards',
@@ -44,6 +51,7 @@ export const maxLines = 24
 export const regionsFor = (area) =>
   Object.entries(regions).find(([, names]) => names.includes(area))?.[0]
 export const contactInfo = (s) =>
+  /(?:^|[^\p{L}\d])(?:\+\s*)?\(?(?:\d[(). -]{0,3}){8,14}\d(?![\p{L}\d])/u.test(s) ||
   /(?:https?:\/\/|www\.|[\p{L}\d._%+-]+@[\p{L}\d.-]+\.[a-z]{2,}|(?:^|\D)(?:\+?65[ -]?)?[689]\d{3}[ -]?\d{4}(?!\d)|#\d{1,3}[-–]\d{2,5})/iu.test(
     s,
   )

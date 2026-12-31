@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --ink: #102235;
+  --muted: #475f73;
+  --heading: #0c4365;
+  --hero-sub: #315873;
+  --green: #006b9f;
+  --dark: #07567d;
+  --button: #0077af;
+  --button-hover: #005f92;
+  --paper: #fff;
+  --page: #fff;
+  --header: #fff;
+  --surface: #f7fafc;
+  --pale: #eff8fe;
+  --tint: #dff3fe;
+  --line: #d6e4ee;
+  --blue-line: #add9f2;
+  --control: #839aab;
+  --soft-fill: #ecf2f7;
+  --image-dark: #0c4a6e;
+  --danger-ink: #902a21;
+  --danger-wash: #fff2f0;
+  --danger-line: #efbcb7;
+  --amber-ink: #70410b;
+  --amber-wash: #fff8e8;
+  --amber-line: #edd39d;
+  --reuse-ink: #166550;
+  --reuse-wash: #eaf8f1;
+  --reuse-line: #c1e6d7;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #eef6ff;
+  --muted: #b0c4d6;
+  --heading: #deefff;
+  --hero-sub: #c1d8e9;
+  --green: #75ceff;
+  --dark: #a2ddff;
+  --button: #006fa5;
+  --button-hover: #007bb6;
+  --page: #0b1420;
+  --paper: #142333;
+  --header: #0f1d2b;
+  --surface: #102030;
+  --pale: #152d42;
+  --tint: #173a54;
+  --line: #2c4357;
+  --blue-line: #315976;
+  --control: #607f99;
+  --soft-fill: #20364a;
+  --danger-ink: #ffb6a9;
+  --danger-wash: #3c2429;
+  --danger-line: #76444a;
+  --amber-ink: #ffd497;
+  --amber-wash: #342b20;
+  --amber-line: #6d5634;
+  --reuse-ink: #87e4bd;
+  --reuse-wash: #133431;
+  --reuse-line: #28544c;
+  scrollbar-color: #416680 var(--page);
+}
+body {
+  background: var(--page);
+}
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+}
+input,
+select,
+textarea,
+option {
+  color: var(--ink);
+  background-color: var(--paper);
+}
+:root[data-theme='dark'] .hero {
+  background: linear-gradient(145deg, #122e47, var(--page) 83%);
+}
+:root[data-theme='dark'] .hero::before {
+  display: none;
+}
+:root[data-theme='dark'] .level b {
+  background: #63dcb2;
+}
+:root[data-theme='dark'] .l1 b {
+  background: #ffc168;
+}
+:root[data-theme='dark'] .l2 b {
+  background: #ff9676;
+}
+:root[data-theme='dark'] :is(.l0 b + b, .l1 b + b + b) {
+  background: #3e5669;
+}
+:root[data-theme='dark'] dialog::backdrop {
+  background: rgb(1 7 13 / 72%);
+}
+:root[data-theme='dark'] .card .bookmark {
+  border: 1px solid var(--line);
+}
+:root[data-theme='dark'] .bookmark.active {
+  color: #9cdeff;
+}
+:root[data-theme='dark'] input[type='checkbox'] {
+  accent-color: #55c2fa;
+}
+:root[data-theme='dark'] :focus-visible {
+  outline-color: #74d3ff;
+}

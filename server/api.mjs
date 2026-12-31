@@ -1,5 +1,7 @@
 import { siteOrigin, wwwOrigin, legacyOrigin } from '../shared/rules.mjs'
 import { constantTimeEqual } from './auth.mjs'
+import { isCountry } from '../shared/regions.mjs'
+import { exchangeRates } from './rates.mjs'
 const allowedOrigins = new Set([
   siteOrigin,
   wwwOrigin,
@@ -37,7 +39,7 @@ export async function api(req, env) {
   const isLocal = env.LOCAL_ONLY === 'true'
   const local = isLocal && /^http:\/\/(?:localhost|127\.0\.0\.1):(?:8000|5190|5191|4173)$/.test(origin)
   const publicGet =
-    req.method === 'GET' && (path === '/v2/health' || /^\/v2\/photos\/[a-f0-9-]{36}$/.test(path))
+    req.method === 'GET' && (['/v2/health', '/v2/region', '/v2/rates'].includes(path) || /^\/v2\/photos\/[a-f0-9-]{36}$/.test(path))
   if (!allowedOrigins.has(origin) && !local && !(!origin && (authorized || publicGet)))
     return new Response(null, { status: 403 })
   const headers = common(origin)
@@ -45,6 +47,15 @@ export async function api(req, env) {
   const fail = (error, status) => send({ error }, status)
   if (req.method === 'OPTIONS') return send({})
   if (path === '/v2/health') return send({ version: 2 })
+  if (req.method === 'GET' && path === '/v2/region') {
+    // Never infer location from a user-supplied header. Development uses the browser fallback.
+    const country = !isLocal && req.cf?.country
+    return send({ country: isCountry(country) ? country : null })
+  }
+  if (req.method === 'GET' && path === '/v2/rates') {
+    const snapshot = isLocal ? null : await exchangeRates()
+    return Response.json(snapshot, { headers: { ...headers, 'Cache-Control': 'private, max-age=' + (snapshot ? 21600 : 300) } })
+  }
   const board = env.BOARD.getByName('public')
   if (req.method === 'GET') {
     if (path === '/') return send(await board.list())

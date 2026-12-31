@@ -3,7 +3,7 @@ import { cp, mkdir, readdir, readFile, writeFile, unlink } from 'node:fs/promise
 const index = await readFile('dist/index.html', 'utf8')
 if (!index.includes('/assets/')) throw new Error('Build the site first')
 await mkdir('docs', { recursive: true })
-for (const path of ['assets', 'images', 'icon.svg', 'photo-licenses.txt']) {
+for (const path of ['assets', 'images', 'icon.svg', 'appearance.js', 'photo-licenses.txt', 'Unicode-LICENSE.txt']) {
   await cp('dist/' + path, 'docs/' + path, {
     recursive: true,
     filter: (source) => !source.endsWith('.json'),

@@ -1,58 +1,35 @@
-# RePart Singapore
+# FindHardware
 
-**Live site:** https://zaidansr.github.io/repart/
+[Open FindHardware](https://findhardware.xyz/) to plan an electronics project on a student budget, reuse old hardware or find a local maker who needs spare parts. Guests can plan, share a wishlist and offer hardware without creating an account.
 
-RePart is a free local hardware exchange and project parts planner for makers and students in Singapore. Browse or post spare hardware offers and part requests, plan project bills of materials, check advisory salvage guides, and coordinate pickups without creating an account.
+## Try it
 
-## Quick Start
+1. Choose **Plan a project** and enter the parts you have, or browse the catalogue using **Lowest cost** and **Filters & budget**.
+2. Open a build. Check off parts or enter the exact quantity you already have. **Find** shows possible donor devices, matching free offers and regional shop searches.
+3. Choose **Compare a listing** to enter a price per unit. The link is optional. Select a price to use it in the total.
+4. Share a wishlist to publish only the missing quantities, or choose **Give hardware** to offer an item for local pickup. Coordinate in **Inbox**.
+5. The globe changes your shopping region and currency. The sun or moon switches the theme. Both choices stay on this device.
 
-1. Open https://zaidansr.github.io/repart/.
-2. Browse **Exchange** for free local hardware offers and part requests, or open **Planner** to pick a starter project and track missing parts.
-3. Publish an offer or request directly—no sign-in is required.
-4. Open **Inbox → Guest access** to download a private backup of your guest key if you want to keep access to your posts and messages across browsers or after clearing site data.
+## How estimates work
 
-## How It Works
+- Each project uses the parts in its editable checklist. `shared/budget.mjs` contains entry-level USD unit allowances, exceptions for specific builds, and source links for selected local prices. The reference prices were checked in December 2026. These are planning estimates. Tools, shipping, additional taxes and materials outside the checklist are excluded.
+- For each line we multiply the missing quantity by the selected unit quote, regional reference or converted allowance, in that order. A zero quote is valid. Custom parts without prices show an incomplete subtotal and are excluded from maximum-budget results until priced. Earlier quotes without a currency are SGD.
+- The site asks the Worker for a country code from Cloudflare’s request metadata. The fallback uses the browser time zone, then language region, then worldwide USD. A manual choice overrides detection. The app never asks for GPS. A general pickup country and area appear publicly only when a user publishes a listing.
+- `GET /v2/rates` provides [Frankfurter exchange rates](https://frankfurter.dev/). The Worker fetches a common table without passing visitor data to the provider. It caches valid responses for six hours. The client can also use the dated snapshot in `src/rates.json`.
+- Run `node tools/refresh-regions.mjs` to refresh the offline table, [Unicode CLDR](https://github.com/unicode-org/cldr-json) currency assignments, [IANA](https://www.iana.org/time-zones) time zones and the [Unicode licence](public/Unicode-LICENSE.txt). Review changes and run the tests before publishing.
+- `shared/shops.mjs` maps each country to marketplace search URLs. Search results, delivery and stock are controlled by the seller. Singapore also has dated Carousell examples until 20 January 2027. Marketplace prices are never scraped when visitors open the planner.
 
-### Guest Key & Local Data
+## Reuse and photos
 
-- **Guest access key:** Your browser automatically generates a 64-character hex access key stored in `localStorage` (`repart-guest-v2`). The backend hashes this bearer token to identify your posts and private message threads without requiring accounts or passwords.
-- **Backup & restore:** Download your key from **Inbox → Guest access** (`repart-private-key-*.txt`) and keep it private—anyone with the key can manage your posts and read your inbox. Clearing site data without a backup permanently loses access to your posts and threads.
-- **Browser-local data:** Drafts, saved project plans, and price comparisons are stored locally in your browser (`repart-library-*`) and are not synced by the guest key.
+Keep working hardware intact if possible. Device guides describe what you might recover. Check the actual model, ratings, connectors, size and condition before counting a part. The app cannot verify that a recovered component is suitable.
 
-### Direct Indexed Leads vs. 4 Shop Searches
+[Project photos](https://findhardware.xyz/photos) are credited examples. Their components may differ from the suggested build. If no suitable photo is available, the project invites its builder to submit a photo link for review. Only use a photo you took or have permission to share. The [licence notices](public/photo-licenses.txt) travel with the app. Donors provide their own exchange photos.
 
-In the **Planner**, each missing part can be sourced in three ways:
+## Accounts and privacy
 
-1. **Free on RePart:** Matches against active community offers by title, description, or possible salvage device.
-2. **4 Singapore shop searches:** Generates live search links for **Carousell**, **Facebook Marketplace**, **Shopee SG**, and **Amazon.sg** using your search term. You can also paste validated HTTPS product links from any of those four marketplaces into the planner to compare unit prices.
-3. **Direct indexed leads:** A small curated snapshot of Carousell listings (`src/listings.json`, gathered via web search on 30 Dec 2026) is shown directly as a convenience until 20 Jan 2027. These are static leads—always verify fit, price, and availability directly with the seller.
+Guests can back up the private access key in **Inbox**. Anyone with that key can manage the guest’s posts and read their messages. The key does not copy a guest’s local project library. Signed-in users can sync their account library across devices. Public offers and wishlists expire after 30 days. Share a broad pickup area, coordinate in the app and use a public meeting place.
 
-### Advisory Salvage Guides
-
-The **Guides** section lists common household or campus devices and the parts they *may* contain, alongside safety and inspection notes. Salvage guides are strictly advisory: internal components vary by model and revision, and RePart cannot verify what is inside a specific device or whether it is safe to open.
-
-### Photos and illustrations
-
-- **Project templates** show real builds. See the [photo credits](https://zaidansr.github.io/repart/#/photos) and [licence notices](public/photo-licenses.txt). Parts lists are suggested configurations. The search banner and device guides use AI-generated illustrations.
-- **Exchange offers** display real photos uploaded by the person posting the item (when provided).
-
-### Retention & TTL
-
-- **Listings:** Exchange listings have a 30-day TTL (`lifetime = 30 days` in `shared/rules.mjs`).
-- **Indexed Carousell leads:** Displayed only until `2027-01-20T00:00:00+08:00`.
-
-### Real Limitations
-
-- Search and matching rely on a small keyword/alias dictionary (`shared/match.mjs`). RePart cannot verify part availability inside a donor device, electrical compatibility, or working condition.
-- Marketplace links do not scrape live inventory or prices; unit prices in the planner are entered manually by the user.
-- Guest access is bound to the browser unless you back up and restore your key.
-
-## Security & Safety
-
-- **No personal contact info in posts:** Server-side validation rejects phone numbers, email addresses, unit numbers, and URLs in listings and messages so handoffs stay inside RePart.
-- **Photo sanitization:** Uploaded images (JPG, PNG, WebP up to 15 MB) are re-encoded client-side to baseline JPEG (max 1280 px, ≤ 340 KB base64) and validated server-side with EXIF, ICC profiles, thumbnails, and comments stripped.
-- **Origin & transport controls:** The API enforces strict CORS (allowing `https://zaidansr.github.io`, plus local dev ports only when `LOCAL_ONLY=true`), `Content-Security-Policy`, and `no-store` caching.
-- **Safe handoffs:** Arrange pickups in public or supervised campus locations (such as a robotics club, makerspace, or MRT station) and keep personal details private.
+See the [launch checklist](LAUNCH.md), [privacy notice](https://findhardware.xyz/privacy) and [support page](https://findhardware.xyz/support).
 
 ## Local Development
 
@@ -82,6 +59,7 @@ npm.cmd run test:api
 
 # End-to-end UI tests (Playwright)
 npm.cmd run test:ui
+node tests/phone.webkit.mjs
 
 # Type-check and production build (outputs to dist/)
 npm.cmd run build
@@ -89,14 +67,14 @@ npm.cmd run build
 
 ## Publishing to GitHub Pages
 
-GitHub Pages serves the static site from `docs/` on `main`. Always build first, then run the publish script so only built assets, images, `index.html`, `.nojekyll`, and font licenses are copied into `docs/`:
+GitHub Pages serves the site from `docs/` on `main`. The publish script copies built assets, the theme bootstrap, the site shell and licence notices. It excludes the image provenance JSON.
 
 ```powershell
 npm.cmd run build
 npm.cmd run publish:pages
 ```
 
-Review `git status` / `git diff`, then commit and push `docs/` to `main`.
+Review the diff, commit the source and generated site, and push to `main`. Run `node tests/live.mjs` once the Pages release is available.
 
 ## Backend (Cloudflare Workers & Wrangler)
 

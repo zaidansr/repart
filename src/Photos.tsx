@@ -2,10 +2,63 @@ import credits from './credits.json'
 import { devices, projects } from './catalog'
 import { img } from './model'
 import { Back } from './ui'
+import { useState } from 'react'
+import { Camera, CameraOff, ArrowUpRight } from 'lucide-react'
+
+export function hasPhoto(id: string) {
+  return Object.hasOwn(credits, id)
+}
 
 export function photoAlt(id: string) {
   const credit = credits[id as keyof typeof credits]
   return credit && 'alt' in credit ? credit.alt : ''
+}
+
+export function ProjectImage({
+  id,
+  mode = 'card',
+}: {
+  id: string
+  mode?: 'card' | 'plan' | 'thumb'
+}) {
+  const [failed, fail] = useState('')
+  const available = hasPhoto(id) && failed !== id
+  if (available)
+    return (
+      <img
+        className={mode === 'plan' ? 'cover' : mode === 'thumb' ? 'match-thumb' : undefined}
+        src={img(id)}
+        alt={mode === 'plan' ? photoAlt(id) : ''}
+        loading={mode === 'plan' ? 'eager' : 'lazy'}
+        onError={() => fail(id)}
+      />
+    )
+  if (mode === 'thumb')
+    return (
+      <span className="match-thumb no-photo" aria-hidden="true">
+        <Camera />
+      </span>
+    )
+  return (
+    <span className={'build-invite ' + (mode === 'plan' ? 'build-invite-large' : '')}>
+      {failed === id ? (
+        <>
+          <CameraOff />
+          <span>Photo unavailable</span>
+        </>
+      ) : (
+        <>
+          <Camera />
+          <span>Your build could go here</span>
+          {mode === 'plan' && (
+            <a className="text" href={'/support?project=' + id}>
+              Share a photo <ArrowUpRight size={16} />
+            </a>
+          )}
+        </>
+      )}
+    </span>
+  )
 }
 
 export function Credit({ id }: { id: string }) {
@@ -36,7 +89,12 @@ export function Photos() {
       <p>
         Photos are resized, converted to WebP and cropped to fit on screen. Each stays under its
         original licence.{' '}
-        <a className="text" href={import.meta.env.BASE_URL + 'photo-licenses.txt'}>
+        <a
+          className="text"
+          href={import.meta.env.BASE_URL + 'photo-licenses.txt'}
+          target="_blank"
+          rel="noreferrer"
+        >
           Read photo licences
         </a>
       </p>
@@ -46,22 +104,22 @@ export function Photos() {
       ].map(({ title, path, items }) => (
         <section key={path}>
           <h2>{title}</h2>
-          {items.map(({ id, title }) => (
-            <div key={id} className="rowlink">
-              <a href={path + id}>
-                <img src={img(id)} alt={title} loading="lazy" width="70" height="60" />
-              </a>
-              <div>
-                <b>{title}</b>
-                <Credit id={id} />
+          {items
+            .filter(({ id }) => hasPhoto(id))
+            .map(({ id, title }) => (
+              <div key={id} className="rowlink">
+                <a href={path + id}>
+                  <img src={img(id)} alt={title} loading="lazy" width="70" height="60" />
+                </a>
+                <div>
+                  <b>{title}</b>
+                  <Credit id={id} />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </section>
       ))}
-      <p>
-        People posting free offers supply their own photos.
-      </p>
+      <p>People posting free offers supply their own photos.</p>
     </div>
   )
 }

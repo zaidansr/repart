@@ -21,20 +21,20 @@
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 650;
 }
 
 .trust-nav a:hover {
-  background: #f0f9ff;
+  background: var(--pale);
   color: var(--green);
 }
 
 .trust-nav a[aria-current='page'] {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: var(--button);
+  border-color: var(--green);
   color: #fff;
 }
 
@@ -100,7 +100,7 @@
 }
 
 .trust-card {
-  background: #f0f9ff;
+  background: var(--pale);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 18px 20px;
@@ -119,7 +119,7 @@
   padding: 14px 16px;
   border-radius: 12px;
   background: var(--pale);
-  color: #0c4a6e;
+  color: var(--heading);
   font-size: 0.93rem;
   line-height: 1.5;
 }
@@ -132,18 +132,18 @@
 }
 
 .trust-warn {
-  background: #fff4f2;
-  border: 1px solid #f2cbc5;
-  color: #7d2519;
+  background: var(--danger-wash);
+  border: 1px solid var(--danger-line);
+  color: var(--danger-ink);
 }
 
 .trust-warn svg {
-  color: #b43222;
+  color: var(--danger-ink);
 }
 
 .trust-danger-box {
-  background: #fff8f7;
-  border: 1px solid #efc6c0;
+  background: var(--danger-wash);
+  border: 1px solid var(--danger-line);
   border-radius: 14px;
   padding: 20px;
   display: grid;
@@ -152,7 +152,7 @@
 
 .trust-danger-box h2 {
   font-size: 1.2rem;
-  color: #7d2519;
+  color: var(--danger-ink);
   margin: 0;
 }
 
@@ -196,7 +196,7 @@
   display: inline-block;
   padding: 6px 10px;
   border-radius: 8px;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.92rem;

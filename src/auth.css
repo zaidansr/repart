@@ -5,7 +5,7 @@
   max-width: 720px;
 }
 .auth-card {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 26px;
@@ -14,7 +14,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  background: #f0f9ff;
+  background: var(--pale);
   padding: 5px;
   border-radius: 11px;
   margin-bottom: 22px;
@@ -31,7 +31,7 @@
   color: var(--muted);
 }
 .auth-tabs a[aria-current='page'] {
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   box-shadow: 0 1px 3px rgba(17, 36, 32, 0.08);
 }
@@ -75,7 +75,7 @@
   color: var(--muted);
 }
 .auth-eye:hover {
-  background: #f0f9ff;
+  background: var(--pale);
   color: var(--ink);
 }
 .auth-hint {
@@ -102,7 +102,7 @@
   padding: 12px 14px;
   border-radius: 10px;
   background: var(--pale);
-  color: #0c4a6e;
+  color: var(--heading);
   font-size: 0.92rem;
   font-weight: 550;
 }
@@ -113,14 +113,14 @@
   padding: 20px 22px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #f8fcff;
+  background: var(--surface);
   margin-bottom: 22px;
 }
 .account-avatar {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--button);
   color: #fff;
   font-family: Manrope, DM, sans-serif;
   font-weight: 800;
@@ -154,7 +154,7 @@
   border-radius: 999px;
 }
 .account-section {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 22px;
@@ -178,11 +178,11 @@
   align-items: center;
 }
 .account-danger {
-  border-color: #f0c9c6;
-  background: #fffafa;
+  border-color: var(--danger-line);
+  background: var(--danger-wash);
 }
 .account-danger h2 {
-  color: #8f221b;
+  color: var(--danger-ink);
 }
 .account-btn {
   display: inline-flex;
@@ -193,14 +193,14 @@
   border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 650;
-  color: #172321;
+  color: var(--ink);
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
   max-width: 150px;
 }
 .account-btn:hover {
-  background: #f0f9ff;
-  border-color: #7dd3fc;
+  background: var(--pale);
+  border-color: var(--blue-line);
 }
 .account-btn[aria-current='page'] {
   border-color: var(--green);

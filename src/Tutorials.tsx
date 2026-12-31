@@ -310,8 +310,7 @@ export default function Tutorials() {
         <div>
           <h1>Robotics tutorials</h1>
           <p>
-            A clean, step-by-step directory of YouTube courses, software docs and hands-on guides
-            for every stage of building a robot.
+            Learn to wire, program and test a robot with free videos and hands-on guides.
           </p>
         </div>
         <Mascot size={78} />
@@ -325,7 +324,7 @@ export default function Tutorials() {
             aria-label="Search tutorials"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search Arduino, ESP32, KiCad, PID, ROS 2…"
+            placeholder="Search tutorials"
           />
         </label>
         <div className="tut-tabs" role="group" aria-label="Filter by robotics stage">

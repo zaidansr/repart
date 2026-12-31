@@ -16,8 +16,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #fff;
-  border: 1px solid #aabbb4;
+  background: var(--paper);
+  border: 1px solid var(--control);
   border-radius: 12px;
   padding: 4px 8px 4px 14px;
   color: var(--muted);
@@ -57,8 +57,8 @@
   margin-bottom: 20px;
 }
 .guides-safety {
-  background: #fff8eb;
-  border: 1px solid #f0d7a8;
+  background: var(--amber-wash);
+  border: 1px solid var(--amber-line);
   border-radius: 14px;
   padding: 16px 18px;
   margin-bottom: 18px;
@@ -67,7 +67,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #8a4f08;
+  color: var(--amber-ink);
   margin-bottom: 8px;
 }
 .guides-safety-head h2 {
@@ -76,14 +76,14 @@
 }
 .guides-safety p {
   margin: 0;
-  color: #4e3a1c;
+  color: var(--amber-ink);
   font-size: 0.94rem;
   line-height: 1.55;
 }
 .guides-safety .guides-safety-tip {
   margin-top: 8px;
   font-size: 0.86rem;
-  color: #6e5227;
+  color: var(--amber-ink);
 }
 .guides-ref {
   display: inline-flex;
@@ -115,7 +115,7 @@
   font-weight: 600;
 }
 .guides-pill:hover {
-  background: #d7f1e5;
+  background: var(--reuse-wash);
   color: var(--dark);
   text-decoration: none;
 }

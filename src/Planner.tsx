@@ -20,19 +20,20 @@ import {
   type Item,
   type Listing,
   type Lead,
-  img,
   uid,
   pending,
   shareUrl,
   labelOf,
-  money,
 } from './model'
 import { Sources } from './Sources'
-import { total } from '../shared/match.mjs'
+import { useRegion } from './Preferences'
+import { PickupFields, validPickup, type Pickup } from './Pickup'
+import { countryOf } from '../shared/regions.mjs'
+import { CostSummary, PartCost } from './Costs'
 import { projects, part } from './catalog'
 import { projectInstructions } from './instructions'
 import { Back, Modal, CopyLink, Save } from './ui'
-import { Credit, photoAlt } from './Photos'
+import { Credit, hasPhoto, ProjectImage } from './Photos'
 import { api } from './api'
 import './planner.css'
 
@@ -203,7 +204,8 @@ export default function Planner({
   const [resetting, setResetting] = useState(false)
 
   const [share, setShare] = useState(false)
-  const [area, setArea] = useState(areas[0])
+  const { country } = useRegion()
+  const [pickup, setPickup] = useState<Pickup>({ country, area: '' })
   const [desc, setDesc] = useState('')
   const agreement = useAgreement()
   const [busy, setBusy] = useState(false)
@@ -215,7 +217,6 @@ export default function Planner({
   const matched = posted || posts.find((l) => l.id === plan.post && l.mine)
   const active = matched && !matched.closed ? matched : undefined
   const staleClosed = Boolean(matched && matched.closed)
-  const { cost, quoted } = total(plan)
 
   const collectedCount = plan.items.filter((i) => i.have === i.qty).length
   const partialCount = plan.items.filter((i) => i.have > 0 && i.have < i.qty).length
@@ -298,14 +299,18 @@ export default function Planner({
   function openShareModal() {
     setLink('')
     setError('')
-    if (active?.area && areas.includes(active.area)) setArea(active.area)
-    else if (!areas.includes(area)) setArea(areas[0])
+    setPickup(active ? { country: countryOf(active), area: active.area } :
+      { country, area: country === 'SG' ? areas[0] : '' })
     if (active) setDesc(active.description || '')
     setShare(true)
   }
 
   async function publish() {
     if (busy || !needs.length || !agreement.ready) return
+    if (!validPickup(pickup)) {
+      setError('Choose a country and enter a town or city without a street address or postcode.')
+      return
+    }
     const cleanDesc = desc.trim()
     if (cleanDesc && contactInfo(cleanDesc)) {
       setError(
@@ -327,7 +332,7 @@ export default function Planner({
       const payload = {
         ...(canEdit ? existing : {}),
         title: plan.title,
-        area,
+        ...pickup,
         kind: 'wish' as const,
         description: cleanDesc,
         parts: needs,
@@ -351,7 +356,7 @@ export default function Planner({
       <div className="split">
         <div>
           <div className="feature">
-            {p && <img className="cover" src={img(p.id)} alt={photoAlt(p.id)} />}
+            {p && <ProjectImage id={p.id} mode="plan" />}
             <div className="between">
               <h1>{plan.title}</h1>
               {p && <Save active={saved} onClick={toggle} name={p.title} />}
@@ -360,7 +365,7 @@ export default function Planner({
               {p?.desc ||
                 'Add each part you need, track what you already have, and share your missing parts with local makers.'}
             </p>
-            {p && (
+            {p && hasPhoto(p.id) && (
               <div className="photo-note">
                 <Credit id={p.id} />
                 <small>Example build. Parts may differ from this plan.</small>
@@ -390,12 +395,7 @@ export default function Planner({
             </div>
           </div>
 
-          {quoted > 0 && (
-            <div className="estimate" aria-live="polite">
-              <b>{money(cost)} estimated</b> · {quoted} of {needs.length} missing part{' '}
-              {needs.length === 1 ? 'type' : 'types'} priced
-            </div>
-          )}
+          {plan.items.length > 0 && <CostSummary plan={plan} openPart={setOpen} />}
 
           {plan.items.length > 0 && (
             <>
@@ -473,7 +473,7 @@ export default function Planner({
             const isPartial = i.have > 0 && i.have < i.qty
             const isOpen = open === i.key
             return (
-              <div className="line" key={i.key}>
+              <div className="line" id={'part-' + i.key} key={i.key}>
                 <div className="part">
                   <PartCheckbox item={i} onToggle={() => change(i, { have: isDone ? 0 : i.qty })} />
                   <button
@@ -485,6 +485,7 @@ export default function Planner({
                       {i.name} <small>{isPartial ? `${i.have} / ${i.qty}` : `× ${i.qty}`}</small>
                       {isPartial && <span className="planner-badge partial">Partial</span>}
                       {isDone && <span className="planner-badge done">Done</span>}
+                      {!isDone && <PartCost item={i} plan={plan} />}
                     </span>
                     <span className="text">
                       {isOpen ? 'Less' : 'Find'}
@@ -522,7 +523,7 @@ export default function Planner({
                         <Trash2 aria-hidden="true" />
                       </button>
                     </div>
-                    <Sources key={i.key} item={i} plan={plan} save={save} posts={posts} />
+                    <Sources key={i.key + country} item={i} plan={plan} save={save} posts={posts} />
                   </div>
                 )}
               </div>
@@ -625,8 +626,8 @@ export default function Planner({
           ) : (
             <div className="stack" aria-busy={busy}>
               <p>
-                Only missing quantities will appear on the public exchange for 30 days. Collected parts
-                and saved price comparisons stay private on your device.
+                Only missing quantities will appear on the public exchange for 30 days. Your collected parts
+                and saved prices stay out of the public wishlist.
               </p>
               {staleClosed && (
                 <p className="planner-stale">
@@ -650,16 +651,7 @@ export default function Planner({
                 </div>
                 <span className="planner-preview-note">Showing remaining needed quantity only.</span>
               </div>
-              <label>
-                Pickup area
-                <select value={area} disabled={busy} onChange={(e) => setArea(e.target.value)}>
-                  {areas.map((a) => (
-                    <option key={a} value={a}>
-                      {a}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <PickupFields value={pickup} change={setPickup} disabled={busy} />
               <label>
                 Notes for makers (optional)
                 <textarea
@@ -670,7 +662,7 @@ export default function Planner({
                     setDesc(e.target.value)
                     if (error) setError('')
                   }}
-                  placeholder="e.g. Flexible on brand, can meet near MRT on weekends"
+                  placeholder="e.g. Flexible on brand, can meet at the library on weekends"
                 />
               </label>
               {error && (

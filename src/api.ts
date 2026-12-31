@@ -1,5 +1,5 @@
 import { type Library, type Listing, type User } from './model'
-const base = import.meta.env.DEV
+export const base = import.meta.env.DEV
   ? 'http://127.0.0.1:8791/v2'
   : 'https://repart-board.osmo-acks.workers.dev/v2'
 export const tokenName = 'repart-guest-v2'
@@ -148,11 +148,11 @@ export async function saveCloudLibrary(library: Library) {
   return api<{ updated: number }>('saveLibrary', { library })
 }
 
-export async function browse() {
+export async function browse(country?: string) {
   const list: Listing[] = []
   let cursor: unknown
   do {
-    const res = await api<{ list: Listing[]; cursor: unknown }>('browse', { cursor })
+    const res = await api<{ list: Listing[]; cursor: unknown }>('browse', { cursor, country })
     list.push(...res.list)
     cursor = res.cursor
   } while (cursor)
