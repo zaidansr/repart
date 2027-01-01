@@ -68,11 +68,10 @@ import { ChatToasts } from './ChatToasts'
 import { FAQ } from './faq'
 import { titles as seo } from './seoTitles'
 import Matcher from './Matcher'
-import { Mascot } from './Mascot'
+import { PartShowcase } from './PartShowcase'
 import { usePresence } from './presence'
 import { RoverTrack } from './RoverTrack'
 
-const Mascot3D = React.lazy(() => import('./Mascot3D'))
 const Planner = React.lazy(() => import('./Planner'))
 
 const icons = [LayoutGrid, Bot, House, AudioLines, Cpu, Wrench, Activity, Sparkles]
@@ -738,11 +737,7 @@ function Catalog({
                 </a>
               </div>
             </div>
-            <div className="hero-mascot">
-              <Suspense fallback={<Mascot size={172} />}>
-                <Mascot3D size={208} interactive />
-              </Suspense>
-            </div>
+            <PartShowcase />
           </div>
           <RoverTrack count={online} />
         </div>
@@ -870,7 +865,7 @@ function Catalog({
         </div>
         {!rows.length && !(saved && plans.length > 0) && (
           <div className="empty">
-            <Mascot size={92} />
+            {saved ? <Bookmark /> : <Search />}
             <h3>{saved ? 'No saved projects yet' : 'No projects match'}</h3>
             <p>
               {saved

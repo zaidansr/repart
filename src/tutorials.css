@@ -193,10 +193,6 @@
   .tut-head {
     align-items: flex-start;
   }
-  .tut-head .mascot {
-    width: 64px;
-    height: auto;
-  }
   .tut-row {
     flex-direction: column;
     align-items: flex-start;

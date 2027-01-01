@@ -67,7 +67,7 @@ try {
       (await response.text()).includes(expected),
       'Waiting for GitHub Pages release ' + expected,
     )
-    await page.locator('.hero-mascot .mascot3d').waitFor()
+    await page.locator('.showcase canvas').waitFor()
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light')
     await page.locator('.rover-badge').waitFor()
     assert.ok((await page.locator('.rover').count()) >= 1)

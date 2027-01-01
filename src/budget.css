@@ -113,9 +113,6 @@ footer .location-button {
 .hero {
   padding-block: 24px;
 }
-.hero-mascot .mascot3d-stage {
-  max-width: 178px;
-}
 .hero-copy p {
   margin-block: 8px 17px;
 }
@@ -403,7 +400,7 @@ footer .location-button {
   .hero-inner {
     width: 91%;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(88px, 24vw, 142px);
+    grid-template-columns: minmax(0, 1fr);
     gap: 0 8px;
     text-align: left;
   }
@@ -428,13 +425,6 @@ footer .location-button {
     grid-column: 1 / -1;
     width: 100%;
     max-width: none;
-  }
-  .hero-mascot {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .hero-mascot .mascot3d-caption {
-    display: none;
   }
   .hero-shortcuts {
     justify-content: flex-start;

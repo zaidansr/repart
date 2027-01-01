@@ -35,7 +35,7 @@ for (const file of await readdir('dist')) {
 }
 for (const file of await readdir('docs/assets')) {
   if (
-    /^(?:index|web|Mascot3D|Planner)-[\w-]+\.(?:js|css)$/.test(file) &&
+    /^(?:index|web|Mascot3D|PartStage|Planner)-[\w-]+\.(?:js|css)$/.test(file) &&
     !index.includes('/' + file) &&
     !(await readdir('dist/assets')).includes(file)
   )

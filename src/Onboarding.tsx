@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,20 +13,11 @@ import {
 } from 'lucide-react'
 import { go, img } from './model'
 import { Modal } from './ui'
-import { Mascot } from './Mascot'
 import './onboarding.css'
 
-const Mascot3D = lazy(() => import('./Mascot3D'))
 const STORAGE_KEY = 'repart-onboard-dismissed'
 
 type RoleId = 'build' | 'give' | 'salvage'
-
-const greetings = {
-  welcome: 'What would you like to do? You can start without an account.',
-  build: 'Let’s find the parts for your first build!',
-  give: 'A spare motor could give someone’s robot a lift!',
-  salvage: 'I bet that old printer has a motor like mine!',
-}
 
 function readDismissed(): boolean {
   try {
@@ -46,13 +37,8 @@ export default function Onboarding({ start }: { start: () => void }) {
   const [dismissed, setDismissed] = useState(readDismissed)
   const [open, setOpen] = useState(false)
   const [role, setRole] = useState<RoleId | null>(null)
-  const [hovered, setHovered] = useState<RoleId | null>(null)
-  const [focused, setFocused] = useState<RoleId | null>(null)
-  const mood = role ?? hovered ?? focused ?? 'welcome'
 
   function chooseRole(value: RoleId | null) {
-    setHovered(null)
-    setFocused(null)
     setRole(value)
   }
 
@@ -237,21 +223,13 @@ export default function Onboarding({ start }: { start: () => void }) {
                 <span className="onboard-step-tag">Step 2 of 2</span>
               </div>
             )}
-            <div className={active ? 'onboard-guide onboard-guide-detail' : 'onboard-guide'}>
-              <Suspense fallback={<Mascot size={156} />}>
-                <Mascot3D
-                  size={active ? 94 : 194}
-                  mood={mood}
-                  speech={greetings[mood]}
-                  hint={active ? '' : undefined}
-                />
-              </Suspense>
-              {active && (
-                <div className="onboard-banner">
-                  <img src={img(active.photo)} alt={active.alt} />
-                </div>
-              )}
-            </div>
+            {active ? (
+              <div className="onboard-banner">
+                <img src={img(active.photo)} alt={active.alt} />
+              </div>
+            ) : (
+              <p className="onboard-intro">What would you like to do? You can start without an account.</p>
+            )}
             {!active ? (
               <>
                 <div className="onboard-roles">
@@ -260,12 +238,6 @@ export default function Onboarding({ start }: { start: () => void }) {
                       key={id}
                       type="button"
                       className="onboard-role"
-                      onPointerEnter={(event) => {
-                        if (event.pointerType !== 'touch') setHovered(id)
-                      }}
-                      onPointerLeave={() => setHovered(null)}
-                      onFocus={() => setFocused(id)}
-                      onBlur={() => setFocused(null)}
                       onClick={() => chooseRole(id)}
                     >
                       <img className="onboard-role-img" src={img(photo)} alt={alt} />

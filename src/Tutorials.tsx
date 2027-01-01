@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { ArrowUpRight, BookOpen, Play, Search } from 'lucide-react'
-import { Mascot } from './Mascot'
 import './tutorials.css'
 import { STAGES, TUTORIALS } from './tutorials-data'
 
@@ -27,7 +26,6 @@ export default function Tutorials() {
             Learn to wire, program and test a robot with free videos and hands-on guides.
           </p>
         </div>
-        <Mascot size={78} />
       </div>
 
       <div className="tut-controls">
@@ -109,7 +107,7 @@ export default function Tutorials() {
 
       {!filtered.length && (
         <div className="empty">
-          <Mascot size={84} />
+          <Search />
           <h3>No tutorials match</h3>
           <p>Try a simpler term like Arduino, CAD, KiCad or PID.</p>
           <button

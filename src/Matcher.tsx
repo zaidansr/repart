@@ -5,7 +5,6 @@ import { type Plan, type Project, go, planFor } from './model'
 import { ProjectImage } from './Photos'
 import { ProjectCost } from './Costs'
 import { matches, recoveryKey } from '../shared/match.mjs'
-import { Mascot } from './Mascot'
 import './matcher.css'
 
 const PRESET_GROUPS: [string, [string, string][]][] = [
@@ -171,7 +170,6 @@ export default function Matcher({
             part’s specifications before using it.
           </p>
         </div>
-        <Mascot size={78} />
       </div>
 
       <div className="match-box">
