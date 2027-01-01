@@ -459,6 +459,12 @@ ${devices.map((d) => `- [${d.title}](${abs('/guides/' + d.id)}): ${d.note}`).joi
 - [Terms and community rules](${abs('/terms')})
 `,
 )
-await sharp('public/icon.svg', { density: 384 }).resize(512, 512).png().toFile('dist/icon-512.png')
+// Solid white with a margin: iOS paints transparent home-screen icons black.
+await sharp('public/icon.svg', { density: 576 })
+  .resize(416, 416)
+  .extend({ top: 48, bottom: 48, left: 48, right: 48, background: '#ffffff' })
+  .flatten({ background: '#ffffff' })
+  .png()
+  .toFile('dist/icon-512.png')
 await rm('dist-seo', { recursive: true, force: true })
 console.log(`SEO: ${pages.length} pages, sitemap, robots.txt, llms.txt and 404 fallback written.`)

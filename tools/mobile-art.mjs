@@ -5,23 +5,17 @@ import sharp from 'sharp';
 const ROOT = process.cwd();
 const ICON_SVG_PATH = path.join(ROOT, 'public', 'icon.svg');
 
-const BRAND_BG = '#006957';
-const BRAND_DOT = '#adf5af';
+const BRAND_BG = '#ffffff';
 
 /**
- * Extract the inner mark elements (path + circle) from public/icon.svg
- * so generated mobile art always stays in sync with the canonical brand SVG.
+ * Take the whole drawing from public/icon.svg (centred on 32,32) so mobile art stays in sync
+ * with the site logo, and scale it to sit inside the 40x40 virtual mark box.
  */
 async function loadBrandMark() {
   const raw = await fs.readFile(ICON_SVG_PATH, 'utf8');
-  const pathMatch = raw.match(/<path\b[^>]*\/>/);
-  const circleMatch = raw.match(/<circle\b[^>]*\/>/);
-  if (!pathMatch || !circleMatch) {
-    throw new Error(`Could not extract brand mark from ${ICON_SVG_PATH}`);
-  }
-  // Optical centering nudge within the 40x40 viewBox:
-  // Mark bounds with stroke (~4.3) are x:[7.85..31.15] (cx=19.5), y:[7.85..33.15] (cy=20.5).
-  return `<g transform="translate(0.5 -0.5)">${pathMatch[0]}${circleMatch[0]}</g>`;
+  const inner = raw.match(/<svg\b[^>]*>([\s\S]*)<\/svg>/)?.[1];
+  if (!inner) throw new Error(`Could not read ${ICON_SVG_PATH}`);
+  return `<g transform="translate(20 20) scale(0.52) translate(-32 -32)">${inner}</g>`;
 }
 
 /**
@@ -120,7 +114,7 @@ async function main() {
         markSvg,
       })
     );
-    // Adaptive icon foreground (safe zone is inner 66/108 = 61.1%; markBox 64% keeps the R+dot well inside)
+    // Adaptive icon foreground (safe zone is inner 66/108 = 61.1%; markBox 64% keeps the mark well inside)
     jobs.push(
       renderPng({
         dest: path.join(dirPath, 'ic_launcher_foreground.png'),
@@ -134,7 +128,7 @@ async function main() {
     );
   }
 
-  // 3. Android splash screens (opaque full-bleed deep teal)
+  // 3. Android splash screens (opaque, full-bleed white)
   const androidSplashes = [
     { dir: 'drawable', width: 480, height: 320 },
     { dir: 'drawable-land-mdpi', width: 480, height: 320 },
@@ -211,7 +205,7 @@ async function main() {
   );
 
   await Promise.all(jobs);
-  console.log(`Generated ${jobs.length} mobile art PNGs and updated ic_launcher_background.xml (bg=${BRAND_BG}, dot=${BRAND_DOT}).`);
+  console.log(`Generated ${jobs.length} mobile art PNGs and updated ic_launcher_background.xml (bg=${BRAND_BG}).`);
 }
 
 main().catch((err) => {
