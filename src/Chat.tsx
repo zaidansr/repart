@@ -523,7 +523,7 @@ export default function Chat({ room: requested, user }: { room?: string; user: U
               ) : (
                 <span>
                   <UserRound aria-hidden="true" />
-                  Chatting as <strong>{chat.me?.name || guestName || 'Maker'}</strong> (guest) ·{' '}
+                  Chatting as <strong>{chat.me?.name || guestName || '…'}</strong> (guest) ·{' '}
                   <button
                     type="button"
                     className="text"

@@ -57,11 +57,39 @@ export class Exchange {
     this.run('DELETE FROM tickets WHERE created<=?', now - lifetime)
     this.run('DELETE FROM sessions WHERE expires<=?', now)
     this.run('DELETE FROM chat_tickets WHERE expires<=?', now)
+    this.run('DELETE FROM chat_names WHERE seen<=?', now - 90 * day)
+  }
+  // Every guest gets their own chat name: Maker1, Maker2… or the name they chose,
+  // with a number added when another guest already has it. Numbers are never reused.
+  guestName(identity, raw) {
+    const chosen = sanitizeGuestAuthor(raw)
+    const key = (s) => s.normalize('NFKC').toLowerCase()
+    // "Maker" plus a number is reserved, so nobody can pose as another guest.
+    const wanted = /^maker[\s._-]*\d*$/.test(key(chosen)) ? '' : chosen
+    const now = Date.now()
+    return this.store.transactionSync(() => {
+      const row =
+        this.one('SELECT * FROM chat_names WHERE identity=?', identity) ||
+        this.one("INSERT INTO chat_names(identity,wanted,name,seen) VALUES(?,'','',?) RETURNING *", identity, now)
+      let name = row.name
+      if (!name || row.wanted !== wanted) {
+        name = wanted || 'Maker' + row.n
+        for (
+          let i = 2;
+          this.one('SELECT 1 FROM chat_names WHERE name_key=? AND identity<>?', key(name), identity);
+          i++
+        )
+          // After a few tries use this guest's own number, which ends the search quickly.
+          name = wanted.slice(0, 20) + (i < 20 ? i : '-' + (row.n + i - 20))
+      }
+      this.run('UPDATE chat_names SET wanted=?,name=?,name_key=?,seen=? WHERE identity=?', wanted, name, key(name), now, identity)
+      return name
+    })
   }
   // A one-time, one-minute pass that lets the Worker attach a verified name to a
   // chat socket. Browsers can't send Authorization headers on WebSockets.
   async chatTicket(input, identity, account) {
-    const name = account ? '@' + account.username : sanitizeGuestAuthor(input.name)
+    const name = account ? '@' + account.username : this.guestName(identity, input.name)
     const ticket = 'c_' + randomHex(32)
     this.run(
       'INSERT INTO chat_tickets(hash,identity,name,verified,expires) VALUES(?,?,?,?,?)',
@@ -129,6 +157,7 @@ export class Exchange {
     this.run('DELETE FROM forum_replies WHERE owner=? OR post_id IN (SELECT id FROM forum_posts WHERE owner=?)', me, me)
     this.run('DELETE FROM forum_posts WHERE owner=?', me)
     this.run('DELETE FROM chat_tickets WHERE identity=?', me)
+    this.run('DELETE FROM chat_names WHERE identity=?', me)
   }
   migrateGuest(guestId, accountId) {
     if (!guestId || guestId === accountId || guestId.startsWith('acct:')) return false
@@ -147,6 +176,7 @@ export class Exchange {
     moved += this.run('UPDATE forum_replies SET owner=? WHERE owner=?', accountId, guestId)
     moved += this.run('UPDATE OR IGNORE forum_votes SET voter=? WHERE voter=?', accountId, guestId)
     this.run('DELETE FROM forum_votes WHERE voter=?', guestId)
+    this.run('DELETE FROM chat_names WHERE identity=?', guestId)
     return moved > 0
   }
   async register(input, guestId, network, local) {

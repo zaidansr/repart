@@ -149,7 +149,9 @@ function Privacy() {
         <h2>Live maker chat</h2>
         <p>
           Chat messages are public. Anyone viewing a room can read them along with your display name,
-          a guest or verified label and the time you sent them. Guests choose their own display name.
+          a guest or verified label and the time you sent them. Guests get a
+          numbered name such as Maker12, which stays with their guest key until it goes unused for 90
+          days, and can choose a different one. If a name is taken, a number is added to it.
           Signed-in members appear as their @username. Messages are deleted after 7 days. You can
           delete your own messages at any time, and deleting your account or guest data removes them.
         </p>

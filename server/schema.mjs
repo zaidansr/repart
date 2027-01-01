@@ -65,6 +65,10 @@ export function setup(sql) {
   hash TEXT PRIMARY KEY, identity TEXT NOT NULL, name TEXT NOT NULL,
   verified INTEGER NOT NULL, expires INTEGER NOT NULL
  );
+ CREATE TABLE IF NOT EXISTS chat_names(
+  n INTEGER PRIMARY KEY AUTOINCREMENT, identity TEXT NOT NULL UNIQUE,
+  wanted TEXT NOT NULL, name TEXT NOT NULL, name_key TEXT UNIQUE, seen INTEGER NOT NULL
+ );
  CREATE TABLE IF NOT EXISTS forum_votes(
   post_id TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY(post_id, voter)
  );

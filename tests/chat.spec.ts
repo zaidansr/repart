@@ -12,10 +12,17 @@ test('live chat delivers between visitors, blocks contact details and supports d
   await b.goto(room)
   for (const page of [a, b]) await expect(page.locator('.chat-status.live')).toBeVisible()
 
+  const names = []
+  for (const page of [a, b]) {
+    await expect(page.locator('.chat-identity strong')).toHaveText(/^Maker\d+$/)
+    names.push(await page.locator('.chat-identity strong').textContent())
+  }
+  expect(names[0]).not.toBe(names[1])
+
   await b.getByRole('button', { name: 'Change name' }).click()
   await b.getByLabel('Display name').fill('Priya')
   await b.getByRole('button', { name: 'Save' }).click()
-  await expect(b.locator('.chat-identity')).toContainText('Priya')
+  await expect(b.locator('.chat-identity')).toContainText(/Priya\d*/)
   await expect(b.locator('.chat-status.live')).toBeVisible()
 
   await a.getByLabel('Message #Show & tell').fill(text)

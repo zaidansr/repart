@@ -679,12 +679,28 @@ test('Security hardening: weak passwords, chat names, one-time tickets, retired 
   // Guests cannot impersonate @handles or reserved names in chat
   const reserved = await call({ action: 'chatTicket', name: '@admin' })
   assert.equal(reserved.status, undefined)
-  assert.equal(reserved.result.name, 'Maker')
+  assert.equal(reserved.result.name, 'Maker1')
   assert.equal(reserved.result.verified, false)
   const stripped = await call({ action: 'chatTicket', name: '@real_user' })
   assert.equal(stripped.result.name, 'real_user')
   assert.match(stripped.result.ticket, /^c_[a-f0-9]{64}$/)
   assert.equal((await call({ action: 'chatTicket', name: 'call 91234567' })).status, 400)
+
+  // Every guest has a unique name that sticks to them and can't be copied
+  const named = async (identity, name) => (await call({ action: 'chatTicket', name }, { identity })).result.name
+  assert.equal(await named('guest-2'), 'Maker2')
+  assert.equal(await named('guest-3', 'maker 2'), 'Maker3')
+  assert.equal(await named('guest-2'), 'Maker2')
+  assert.equal(await named('guest-2', 'Priya'), 'Priya')
+  assert.equal(await named('guest-3', 'priya'), 'priya2')
+  assert.equal(await named('guest-2', 'Ben'), 'Ben')
+  assert.equal(await named('guest-3', 'priya'), 'priya2')
+  assert.equal(await named('guest-2', ''), 'Maker2')
+  const crowd = new Set()
+  for (let i = 0; i < 30; i++) crowd.add(await named('crowd-' + i, 'Sam'))
+  assert.equal(crowd.size, 30)
+  await call({ action: 'deleteGuest', confirm: 'DELETE' }, { identity: 'guest-3' })
+  assert.equal(await named('guest-4'), 'Maker34')
 
   // Tickets are stored hashed, redeem once, and expire
   assert.equal(db.prepare('SELECT count(*) AS n FROM chat_tickets WHERE hash=?').get(stripped.result.ticket).n, 0)
